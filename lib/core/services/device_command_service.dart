@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'local_reminder_service.dart';
 
 /// Runs Android actions locally. These commands do not require an AI API key.
 class DeviceCommandService {
@@ -197,14 +198,17 @@ class DeviceCommandService {
     if (time == null) return 'Eslatma yaratish bekor qilindi.';
 
     final start = DateTime(date.year, date.month, date.day, time.hour, time.minute);
-    final end = start.add(const Duration(hours: 1));
-    await _channel.invokeMethod<bool>('createCalendarEvent', {
-      'title': title,
-      'description': 'ERES orqali yaratilgan eslatma',
-      'beginMillis': start.millisecondsSinceEpoch,
-      'endMillis': end.millisecondsSinceEpoch,
-    });
-    return '“$title” uchun Calendar tadbir oynasi ochildi. Saqlashni Calendar ilovasida tasdiqlang.';
+    if (!start.isAfter(DateTime.now())) {
+      return 'Eslatma vaqti o‘tib ketgan. Kelajakdagi vaqtni tanlang.';
+    }
+    final id = start.millisecondsSinceEpoch.remainder(2147483647);
+    await LocalReminderService.instance.schedule(
+      id: id,
+      title: title,
+      body: 'ERES eslatmasi',
+      scheduledAt: start,
+    );
+    return '“$title” eslatmasi qurilmaga saqlandi. Belgilangan vaqtda ERES bildirishnoma chiqaradi.';
   }
 
   Future<String> _dial(BuildContext context, String text) async {
