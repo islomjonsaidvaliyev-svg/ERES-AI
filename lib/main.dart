@@ -230,7 +230,7 @@ class HomePage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 13),
-        const Row(
+        Row(
           children: [
             Expanded(child: ActionTile(icon: Icons.mic_none_rounded, title: 'Voice', subtitle: 'Talk to ERES', onTap: onOpenChat)),
             SizedBox(width: 11),
@@ -238,7 +238,7 @@ class HomePage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 11),
-        const Row(
+        Row(
           children: [
             Expanded(child: ActionTile(icon: Icons.notifications_active_outlined, title: 'Reminders', subtitle: 'Upcoming alerts', onTap: onOpenReminders)),
             SizedBox(width: 11),
