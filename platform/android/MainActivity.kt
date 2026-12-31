@@ -15,6 +15,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     private val channelName = "ai.eres/native"
     private val microphoneRequestCode = 4102
+    private val notificationRequestCode = 4103
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -26,6 +27,15 @@ class MainActivity : FlutterActivity() {
                         result.success("granted")
                     } else {
                         ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), microphoneRequestCode)
+                        result.success("requested")
+                    }
+                }
+                "requestNotifications" -> {
+                    if (Build.VERSION.SDK_INT < 33 ||
+                        ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+                        result.success("granted")
+                    } else {
+                        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), notificationRequestCode)
                         result.success("requested")
                     }
                 }
