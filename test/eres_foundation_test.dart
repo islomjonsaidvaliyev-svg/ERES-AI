@@ -36,6 +36,8 @@ void main() {
 
     testWidgets('reduced-motion preference renders the Core without pulsing',
         (tester) async {
+      final semantics = tester.ensureSemantics();
+      addTearDown(semantics.dispose);
       await tester.pumpWidget(
         MaterialApp(
           home: MediaQuery(
