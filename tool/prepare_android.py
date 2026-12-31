@@ -27,6 +27,7 @@ text = manifest.read_text()
 if 'android:networkSecurityConfig=' not in text:
     text = text.replace("<application", '<application android:networkSecurityConfig="@xml/eres_network_security_config"', 1)
 permissions = [
+    '    <uses-permission android:name="android.permission.INTERNET" />',
     '    <uses-permission android:name="android.permission.RECORD_AUDIO" />',
     '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
     '    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />',
