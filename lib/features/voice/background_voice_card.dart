@@ -59,6 +59,8 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
     setState(() {
       if (type == 'status') {
         _status = event['message']?.toString() ?? _status;
+      } else if (type == 'wake') {
+        _status = event['message']?.toString() ?? 'ERES uyg‘ondi. Buyruqni ayting.';
       } else if (type == 'command') {
         _lastCommand = event['text']?.toString();
         _status = 'Buyruq qurilmada tanildi.';
@@ -74,7 +76,7 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
       widget.onCoreStateChanged?.call(EresCoreState.error);
     } else if (type == 'stopped') {
       widget.onCoreStateChanged?.call(EresCoreState.paused);
-    } else if (type == 'status') {
+    } else if (type == 'wake' || type == 'status') {
       widget.onCoreStateChanged?.call(
         _running ? EresCoreState.listening : EresCoreState.idle,
       );
