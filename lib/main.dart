@@ -11,6 +11,7 @@ import 'features/tools/quick_tools_page.dart';
 import 'features/productivity/productivity_hub_page.dart';
 import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
+import 'core/motion/eres_motion.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -78,9 +79,8 @@ class _EresShellState extends State<EresShell> {
     return Scaffold(
       body: SafeArea(
         child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 320),
-          switchInCurve: Curves.easeOutCubic,
-          switchOutCurve: Curves.easeInCubic,
+          duration: EresMotion.duration(context, EresMotion.page),
+          transitionBuilder: eresMotionTransition,
           child: KeyedSubtree(
             key: ValueKey(selected),
             child: pages[selected],
@@ -362,7 +362,18 @@ class _EresAvatarState extends State<EresAvatar> with SingleTickerProviderStateM
   late final AnimationController _motion = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 4200),
-  )..repeat();
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (EresMotion.reduced(context)) {
+      _motion.stop();
+      _motion.value = 0;
+    } else if (!_motion.isAnimating) {
+      _motion.repeat();
+    }
+  }
 
   @override
   void dispose() {
@@ -498,7 +509,18 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
   late final AnimationController controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 5200),
-  )..repeat();
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (EresMotion.reduced(context)) {
+      controller.stop();
+      controller.value = 0;
+    } else if (!controller.isAnimating) {
+      controller.repeat();
+    }
+  }
 
   @override
   void dispose() {
