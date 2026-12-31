@@ -67,7 +67,7 @@ class DeviceCommandService {
 
   MapEntry<String, String>? _findApp(String text) {
     for (final app in _apps.entries) {
-      return app;
+      if (text.contains(app.key)) return app;
     }
     return null;
   }
