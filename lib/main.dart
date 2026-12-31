@@ -15,6 +15,7 @@ import 'core/theme/eres_colors.dart';
 import 'core/theme/eres_theme.dart';
 import 'core/motion/eres_motion.dart';
 import 'core/motion/eres_core_visual.dart';
+import 'core/motion/eres_core_fallback.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -274,7 +275,7 @@ class HomePage extends StatelessWidget {
               Center(
                 child: EresCoreVisual(
                   state: coreState,
-                  fallback: const EresOrb(),
+                  fallback: EresCoreFallback(state: coreState),
                 ),
               ),
               Center(
@@ -511,108 +512,6 @@ class _CartoonAvatarPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _CartoonAvatarPainter oldDelegate) =>
       oldDelegate.progress != progress;
-}
-
-class EresOrb extends StatefulWidget {
-  const EresOrb({super.key});
-
-  @override
-  State<EresOrb> createState() => _EresOrbState();
-}
-
-class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
-  late final AnimationController controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 5200),
-  );
-
-  void _syncMotion() {
-    if (EresMotion.reduced(context)) {
-      if (controller.isAnimating) controller.stop();
-      controller.value = 0;
-    } else if (!controller.isAnimating) {
-      controller.repeat();
-    }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _syncMotion();
-  }
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 270,
-      height: 270,
-      child: AnimatedBuilder(
-        animation: controller,
-        builder: (context, child) {
-          final t = controller.value * math.pi * 2;
-          final scale = 1 + math.sin(t) * .025;
-          return Transform.scale(
-            scale: scale,
-            child: CustomPaint(
-              painter: OrbPainter(t),
-              child: Center(
-                child: Container(
-                  width: 112,
-                  height: 112,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: const RadialGradient(
-                      colors: [Color(0xFFFFFFFF), EresColors.electricViolet, EresColors.deepIndigoViolet],
-                      stops: [0, .48, 1],
-                    ),
-                    boxShadow: [
-                      BoxShadow(color: blue.withValues(alpha: .25), blurRadius: 38, spreadRadius: 5),
-                      const BoxShadow(color: Color(0x339B30FF), blurRadius: 12, spreadRadius: -2),
-                    ],
-                  ),
-                  child: const Icon(Icons.auto_awesome_rounded, size: 37, color: EresColors.pureWhite),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-class OrbPainter extends CustomPainter {
-  OrbPainter(this.time);
-  final double time;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final paint = Paint()..style = PaintingStyle.stroke;
-    for (var i = 0; i < 4; i++) {
-      final radius = 75.0 + i * 19;
-      paint
-        ..strokeWidth = i == 0 ? 1.5 : 1
-        ..color = blue.withValues(alpha: .22 - i * .035);
-      canvas.drawCircle(center, radius + math.sin(time + i) * 3, paint);
-    }
-    final dotPaint = Paint()..color = EresColors.electricViolet;
-    for (var i = 0; i < 9; i++) {
-      final angle = time * .35 + i * math.pi * 2 / 9;
-      final radius = 112.0 + math.sin(time + i) * 5;
-      final point = center + Offset(math.cos(angle) * radius, math.sin(angle) * radius);
-      canvas.drawCircle(point, i % 3 == 0 ? 3 : 1.8, dotPaint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant OrbPainter oldDelegate) => oldDelegate.time != time;
 }
 
 class ActionTile extends StatelessWidget {
