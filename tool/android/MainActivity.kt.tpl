@@ -1,7 +1,7 @@
 package __PACKAGE__
 
 import android.Manifest
-import android.app.AlarmClock
+import android.provider.AlarmClock
 import android.content.Intent
 import android.app.SearchManager
 import android.content.pm.PackageManager
