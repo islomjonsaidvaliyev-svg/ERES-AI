@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../core/services/ai_service.dart';
 import '../../core/services/voice_service.dart';
+import '../../core/services/background_voice_service.dart';
+import '../../core/services/device_command_service.dart';
 import 'data/chat_history_store.dart';
 import 'models/chat_message.dart';
 
@@ -21,6 +24,8 @@ class _AiChatPageState extends State<AiChatPage> {
   final _ai = AiService();
   final _history = ChatHistoryStore();
   final _voice = VoiceService();
+  final _backgroundVoice = BackgroundVoiceService();
+  StreamSubscription<Map<String, dynamic>>? _backgroundSubscription;
   final List<ChatMessage> _messages = [];
   bool _loading = true;
   bool _sending = false;
@@ -31,6 +36,15 @@ class _AiChatPageState extends State<AiChatPage> {
   void initState() {
     super.initState();
     _loadHistory();
+    _backgroundSubscription = _backgroundVoice.events.listen((event) {
+      if (event['type'] == 'command') {
+        final command = event['text']?.toString().trim() ?? '';
+        if (command.isNotEmpty && mounted) {
+          _input.text = command;
+          _send();
+        }
+      }
+    });
   }
 
   Future<void> _loadHistory() async {
@@ -40,12 +54,18 @@ class _AiChatPageState extends State<AiChatPage> {
       _messages.addAll(saved);
       _loading = false;
     });
+    final pendingCommand = await _backgroundVoice.takePendingCommand();
+    if (pendingCommand != null && pendingCommand.trim().isNotEmpty && mounted) {
+      _input.text = pendingCommand.trim();
+      await _send();
+    }
   }
 
   @override
   void dispose() {
     _input.dispose();
     _scroll.dispose();
+    _backgroundSubscription?.cancel();
     _voice.dispose();
     super.dispose();
   }
@@ -115,7 +135,8 @@ class _AiChatPageState extends State<AiChatPage> {
     _jumpToBottom();
 
     try {
-      final reply = await _ai.generateReply(_messages);
+      final localReply = await DeviceCommandService().handle(context, prompt);
+      final reply = localReply ?? await _ai.generateReply(_messages);
       if (!mounted) return;
       setState(() {
         _messages.add(ChatMessage(text: reply, isUser: false, createdAt: DateTime.now()));
