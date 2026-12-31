@@ -72,7 +72,7 @@ class EresVoiceService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
             stopEngine()
-            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopForegroundCompat()
             stopSelf()
             return START_NOT_STICKY
         }
@@ -102,8 +102,9 @@ class EresVoiceService : Service() {
             }
 
             LibVosk.setLogLevel(LogLevel.WARNINGS)
-            model = Model(modelDir.absolutePath)
-            recognizer = Recognizer(model, SAMPLE_RATE.toFloat(), WAKE_GRAMMAR)
+            val loadedModel = Model(modelDir.absolutePath)
+            model = loadedModel
+            recognizer = Recognizer(loadedModel, SAMPLE_RATE.toFloat(), WAKE_GRAMMAR)
             emit("status", "Model tayyor. “Hey ERES” deb chaqiring.")
             updateNotification("“Hey ERES” uyg‘otuvchi so‘zi kutilmoqda")
 
@@ -165,8 +166,16 @@ class EresVoiceService : Service() {
             emit("error", error.message ?: "Ovoz xizmatida noma’lum xatolik")
             alive.set(false)
             running = false
-            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopForegroundCompat()
             stopSelf()
+        } finally {
+            runCatching { audioRecord?.stop() }
+            runCatching { audioRecord?.release() }
+            audioRecord = null
+            runCatching { recognizer?.close() }
+            recognizer = null
+            runCatching { model?.close() }
+            model = null
         }
     }
 
@@ -282,7 +291,7 @@ class EresVoiceService : Service() {
             .setOngoing(true)
             .setCategory(Notification.CATEGORY_SERVICE)
             .setContentIntent(openPending)
-            .addAction(Notification.Action.Builder(null, "STOP", stopIntent).build())
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "STOP", stopIntent)
             .build()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -322,16 +331,15 @@ class EresVoiceService : Service() {
         MainActivity.emitVoiceEvent(type, message)
     }
 
+    private fun stopForegroundCompat() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) stopForeground(STOP_FOREGROUND_REMOVE)
+        else @Suppress("DEPRECATION") stopForeground(true)
+    }
+
     private fun stopEngine() {
         alive.set(false)
         running = false
         runCatching { audioRecord?.stop() }
-        runCatching { audioRecord?.release() }
-        audioRecord = null
-        runCatching { recognizer?.close() }
-        recognizer = null
-        runCatching { model?.close() }
-        model = null
         emit("stopped", "Fon tinglashi to‘xtatildi.")
     }
 
