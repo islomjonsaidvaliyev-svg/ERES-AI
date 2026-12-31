@@ -10,6 +10,7 @@ import 'features/focus/focus_timer_page.dart';
 import 'features/tools/quick_tools_page.dart';
 import 'features/productivity/productivity_hub_page.dart';
 import 'features/automation/automation_hub_page.dart';
+import 'features/fun_tools/eres_fun_tools_page.dart';
 import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
 import 'core/theme/eres_colors.dart';
@@ -207,6 +208,8 @@ class HomePage extends StatelessWidget {
 
   void _openAutomation(BuildContext context) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AutomationHubPage()));
 
+  void _openFunTools(BuildContext context) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const EresFunToolsPage()));
+
   void _openTools(BuildContext context) {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const QuickToolsPage()));
   }
@@ -358,6 +361,8 @@ class HomePage extends StatelessWidget {
         ActionTile(icon: Icons.bolt_rounded, title: 'ERES Productivity', subtitle: 'Clipboard, Notes, Voice, Routines va boshqalar', onTap: () => _openProductivity(context)),
         const SizedBox(height: 11),
         ActionTile(icon: Icons.auto_mode_rounded, title: 'Smart Automation', subtitle: 'Avtomatik rejimlar, xavfsizlik va tarix', onTap: () => _openAutomation(context)),
+        const SizedBox(height: 11),
+        ActionTile(icon: Icons.extension_rounded, title: 'Fun & Focus', subtitle: 'Kayfiyat DJ, xotira, qur’a va zakovat', onTap: () => _openFunTools(context)),
         const SizedBox(height: 20),
         Container(
           padding: const EdgeInsets.all(16),
