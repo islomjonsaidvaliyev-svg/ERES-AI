@@ -1,0 +1,32 @@
+name: ERES Stage 1 Flutter Preview
+on:
+  push:
+    branches: [rebuild/eres-v2-zero]
+    paths:
+      - 'prototype/flutter_preview/**'
+      - '.github/workflows/eres-stage1-preview.yml'
+  pull_request:
+    branches: [rebuild/eres-v2-zero]
+    paths:
+      - 'prototype/flutter_preview/**'
+      - '.github/workflows/eres-stage1-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prototype/flutter_preview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
