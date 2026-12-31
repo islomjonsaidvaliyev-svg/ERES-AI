@@ -1,7 +1,11 @@
 package __PACKAGE__
 
 import android.Manifest
+import android.app.AlarmClock
+import android.content.Intent
+import android.app.SearchManager
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -38,7 +42,70 @@ class MainActivity : FlutterActivity() {
                         result.success(null)
                     }
                     "isRunning" -> result.success(EresVoiceService.running)
+                    "takePendingCommand" -> {
+                        val prefs = getSharedPreferences("eres_background_voice", MODE_PRIVATE)
+                        val text = prefs.getString("pending_command", null)
+                        prefs.edit().remove("pending_command").remove("pending_command_at").apply()
+                        result.success(text)
+                    }
                     else -> result.notImplemented()
+                }
+            }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "eres/device_actions")
+            .setMethodCallHandler { call, result ->
+                try {
+                    when (call.method) {
+                        "setAlarm" -> {
+                            val hour = call.argument<Int>("hour") ?: error("Soat ko‘rsatilmagan")
+                            val minute = call.argument<Int>("minute") ?: 0
+                            val label = call.argument<String>("label") ?: "ERES budilnik"
+                            val intent = Intent(AlarmClock.ACTION_SET_ALARM).apply {
+                                putExtra(AlarmClock.EXTRA_HOUR, hour)
+                                putExtra(AlarmClock.EXTRA_MINUTES, minute)
+                                putExtra(AlarmClock.EXTRA_MESSAGE, label)
+                                putExtra(AlarmClock.EXTRA_SKIP_UI, false)
+                            }
+                            launchIfAvailable(intent)
+                            result.success(true)
+                        }
+                        "searchWeb" -> {
+                            val query = call.argument<String>("query")?.trim().orEmpty()
+                            require(query.isNotEmpty()) { "Qidiruv matni bo‘sh." }
+                            val intent = Intent(Intent.ACTION_WEB_SEARCH).putExtra(SearchManager.QUERY, query)
+                            if (!canResolve(intent)) {
+                                launchIfAvailable(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=" + Uri.encode(query))))
+                            } else {
+                                launchIfAvailable(intent)
+                            }
+                            result.success(true)
+                        }
+                        "openApp" -> {
+                            val packageName = call.argument<String>("packageName") ?: error("Ilova aniqlanmadi")
+                            val intent = packageManager.getLaunchIntentForPackage(packageName)
+                                ?: error("Bu ilova qurilmada topilmadi.")
+                            launchIfAvailable(intent)
+                            result.success(true)
+                        }
+                        "dial" -> {
+                            val number = call.argument<String>("number")?.trim().orEmpty()
+                            require(number.isNotEmpty()) { "Telefon raqami kiritilmagan." }
+                            launchIfAvailable(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(number))))
+                            result.success(true)
+                        }
+                        "composeSms" -> {
+                            val number = call.argument<String>("number")?.trim().orEmpty()
+                            val body = call.argument<String>("body")?.trim().orEmpty()
+                            require(number.isNotEmpty()) { "Telefon raqami kiritilmagan." }
+                            val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Uri.encode(number)))
+                                .putExtra("sms_body", body)
+                            launchIfAvailable(intent)
+                            result.success(true)
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (error: Exception) {
+                    result.error("DEVICE_ACTION_FAILED", error.message ?: "Amalni bajarib bo‘lmadi.", null)
                 }
             }
 
@@ -51,6 +118,14 @@ class MainActivity : FlutterActivity() {
                     voiceEventSink = null
                 }
             })
+    }
+
+    private fun canResolve(intent: Intent): Boolean =
+        intent.resolveActivity(packageManager) != null
+
+    private fun launchIfAvailable(intent: Intent) {
+        if (!canResolve(intent)) error("Bu amal uchun mos Android ilovasi topilmadi.")
+        startActivity(intent)
     }
 
     companion object {
@@ -66,7 +141,6 @@ class MainActivity : FlutterActivity() {
         }
 
         private fun runOnMainThread(action: () -> Unit) {
-            // EventChannel's sink is consumed on the platform main thread.
             android.os.Handler(android.os.Looper.getMainLooper()).post(action)
         }
     }
