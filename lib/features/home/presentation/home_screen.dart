@@ -31,52 +31,63 @@ class HomeScreen extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 620),
                 child: EresStaggeredColumn(
-                  gap: 0,
+                  stagger: 0.10,
+                  itemDuration: 0.42,
                   children: [
                     _HomeHeader(onOpenSettings: onOpenSettings),
-                    const SizedBox(height: 34),
-                    Text(
-                      'Xush kelibsiz.',
-                      style: theme.textTheme.headlineLarge,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 34),
+                        Text(
+                          'Xush kelibsiz.',
+                          style: theme.textTheme.headlineLarge,
+                        ),
+                        const SizedBox(height: 7),
+                        Text(
+                          'Fikrlaringiz va kundalik ishlaringiz uchun\nyagona shaxsiy makon.',
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 7),
-                    Text(
-                      'Fikrlaringiz va kundalik ishlaringiz uchun\nyagona shaxsiy makon.',
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: colors.onSurfaceVariant,
+                    const Padding(
+                      padding: EdgeInsets.only(top: 24),
+                      child: _CoreHero(),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.only(top: 30, bottom: 13),
+                      child: _SectionHeading(
+                        title: 'Tez boshlash',
+                        subtitle: 'Birinchi qadamingizni tanlang',
                       ),
                     ),
-                    const SizedBox(height: 24),
-                    const _CoreHero(),
-                    const SizedBox(height: 30),
-                    _SectionHeading(
-                      title: 'Tez boshlash',
-                      subtitle: 'Birinchi qadamingizni tanlang',
-                    ),
-                    const SizedBox(height: 13),
                     _ChatLaunchCard(onTap: onOpenChat),
-                    const SizedBox(height: 28),
-                    const _SectionHeading(
-                      title: 'ERES modullari',
-                      subtitle: 'Keyingi bosqichlarda faollashtiriladi',
+                    const Padding(
+                      padding: EdgeInsets.only(top: 28, bottom: 13),
+                      child: _SectionHeading(
+                        title: 'ERES modullari',
+                        subtitle: 'Keyingi bosqichlarda faollashtiriladi',
+                      ),
                     ),
-                    const SizedBox(height: 13),
                     const _ModuleGrid(),
-                    const SizedBox(height: 22),
-                    Center(
-                      child: Text(
-                        'ERES • SHAXSIY YORDAMCHI',
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: colors.onSurfaceVariant,
-                          letterSpacing: 1.25,
-                          fontWeight: FontWeight.w600,
+                    Padding(
+                      padding: const EdgeInsets.only(top: 22),
+                      child: Center(
+                        child: Text(
+                          'ERES • SHAXSIY YORDAMCHI',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                            letterSpacing: 1.25,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
                   ],
-                ),
-              ),
+                ),,
             ),
           ),
         ),
@@ -193,7 +204,7 @@ class _CoreHero extends StatelessWidget {
               : const [
                   Color(0xFFFFFFFF),
                   Color(0xFFEAF5FC),
-                  Color(0xFFF0EFFA),
+                  EresPalette.lightLavender,
                 ],
           stops: const [0, 0.58, 1],
         ),
