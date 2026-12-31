@@ -26,7 +26,9 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
     super.initState();
     _refresh();
     _subscription = _service.events.listen(_onEvent, onError: (Object error) {
-      if (mounted) setState(() => _status = 'Voice event xatosi: $error');
+      if (!mounted) return;
+      setState(() => _status = 'Voice event xatosi: $error');
+      widget.onCoreStateChanged?.call(EresCoreState.error);
     });
   }
 
@@ -72,9 +74,7 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
       widget.onCoreStateChanged?.call(EresCoreState.error);
     } else if (type == 'stopped') {
       widget.onCoreStateChanged?.call(EresCoreState.paused);
-    } else if (type == 'status') {
-      widget.onCoreStateChanged?.call(_running ? EresCoreState.listening : EresCoreState.idle);
-    }
+
   }
 
   Future<void> _toggle(bool value) async {
