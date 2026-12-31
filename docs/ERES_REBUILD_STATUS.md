@@ -1,29 +1,30 @@
-# ERES v2 Rebuild — Phase 3 Voice, Vision and Memory
+# ERES v2 Rebuild — Phase 4 Planner, Productivity, Tools and Android Control
 
 Date: 2026-12-31
-Branch: rebuild/phase-3-voice-vision-memory
-Base: rebuild/phase-2-chat-settings
+Branch: rebuild/phase-4-planner-productivity-control
+Base: rebuild/phase-3-voice-vision-memory
 
 ## Implemented
-- Applied the shared Obsidian Violet palette to the Home background voice card, including last-command text and status hierarchy.
-- Migrated Vision page background, app bar, image preview surface, empty state, analyze action, error text, result panel, and supporting privacy note.
-- Added a restrained AnimatedSwitcher transition for Vision analysis results.
-- Migrated Memory Timeline background, heading, helper text, add action, empty state, timeline markers, memory surfaces, note/date text, and delete icon to shared theme tokens.
-- Preserved existing wake-word/background service calls, image picker and Gemini image analysis flow, and SharedPreferences memory serialization/add/delete behavior.
-- No new runtime dependencies or permission changes.
+- Migrated Daily Planner page backgrounds, progress summary, task cards, empty state, completion states, and actions to the shared Obsidian Violet palette.
+- Migrated Focus Timer surfaces, focus/break progress indicator, timer typography, duration chips, controls, and information panel.
+- Migrated Quick Tools calculator display, keypad, operator keys, copy action surfaces, and helper text.
+- Migrated Productivity Hub tabs, clipboard, quick actions, app shortcuts, voice command panel, notes, routines, and notification center surfaces to shared tokens.
+- Migrated Android App Control screen and app shortcut tiles to the same dark visual system.
+- Preserved existing local task/note/routine storage, timer logic, clipboard operations, speech-to-text flow, reminders, and app-launch calls.
+- No new runtime dependencies, Android permissions, or new device-control capabilities were added.
 
 ## Scope boundary
-This phase is a visual migration of Voice card, Vision page, and Memory page. It does not add always-on microphone capabilities, new image providers, cloud memory sync, or new AI behavior.
+This phase is a visual consistency migration. It does not grant broad device-control permissions, read notifications from other apps, launch apps automatically from scheduled routines, or add background timer guarantees. Existing Android and plugin restrictions remain.
 
 ## Verification
-- Updated source files were re-fetched from the phase branch.
-- A source scan found no remaining legacy light-palette hex values or hard-coded white/red colors in the three migrated files.
+- Re-fetched and reviewed all five changed feature files.
+- Source scan found no remaining hard-coded legacy color literals or direct white/black/red/blue Material colors in the five migrated files.
 - Flutter/Dart SDK execution was not available through this GitHub-only operation.
 - dart format, flutter analyze, flutter test, APK build, screenshot review, and physical-device checks are NOT VERIFIED.
-- No claim of runtime success is made until CI/device verification.
+- Runtime correctness must be confirmed in CI and on Android devices before release.
 
 ## Next gate
 1. Run dart format, flutter analyze, and flutter test in a Flutter environment.
-2. Review Voice, Vision, and Memory at compact Android widths, text scaling, and keyboard-open states.
-3. Fix any compile/layout regressions.
-4. Continue with Planner, Productivity, Tools, and Android Control.
+2. Review compact Android layouts, keyboard-open states, large text, and tab overflow.
+3. Test reminder scheduling/cancellation, speech permissions, app-launch failure handling, clipboard permissions, and timer lifecycle on device.
+4. Proceed to the shared motion system and accessibility pass.

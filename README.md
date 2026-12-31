@@ -201,3 +201,8 @@ Branch: `rebuild/phase-2-chat-settings` (based on `rebuild/phase-1-app-foundatio
 ## Phase 3 — Voice, Vision and Memory
 
 Branch: `rebuild/phase-3-voice-vision-memory` (based on `rebuild/phase-2-chat-settings`). The Home voice card, Vision page, and Memory Timeline have been migrated to Obsidian Violet tokens while preserving their existing service, image-analysis, and local-storage flows. See `docs/ERES_REBUILD_STATUS.md` for scope and verification status.
+
+
+## Phase 4 — Planner, Productivity, Tools and Android Control
+
+Branch: `rebuild/phase-4-planner-productivity-control` (based on `rebuild/phase-3-voice-vision-memory`). Daily Planner, Focus Timer, Quick Tools, Productivity Hub, and App Control have been migrated to the shared Obsidian Violet palette while preserving their existing local storage, timer, clipboard, speech, reminder, and app-launch flows. See `docs/ERES_REBUILD_STATUS.md` for scope and verification status.

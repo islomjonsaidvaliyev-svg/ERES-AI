@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../core/theme/eres_colors.dart';
 
 class FocusTimerPage extends StatefulWidget {
   const FocusTimerPage({super.key});
@@ -103,15 +104,15 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
   Widget build(BuildContext context) {
     final progress = _totalSeconds == 0 ? 0.0 : _remainingSeconds / _totalSeconds;
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F8FC),
-      appBar: AppBar(backgroundColor: const Color(0xFFF3F8FC), title: const Text('Focus Timer', style: TextStyle(fontWeight: FontWeight.w800))),
+      backgroundColor: EresColors.obsidianBlack,
+      appBar: AppBar(backgroundColor: EresColors.obsidianBlack, title: const Text('Focus Timer', style: TextStyle(fontWeight: FontWeight.w800))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: _isBreak ? const [Color(0xFFE0F7ED), Color(0xFFE6F2FF)] : const [Color(0xFFE2F1FF), Color(0xFFEDEAFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+              gradient: LinearGradient(colors: _isBreak ? const [EresColors.charcoalSurface, EresColors.elevatedSurface] : const [EresColors.charcoalSurface, EresColors.subtleViolet], begin: Alignment.topLeft, end: Alignment.bottomRight),
               borderRadius: BorderRadius.circular(28),
             ),
             child: Column(children: [
@@ -128,13 +129,13 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                 width: 238,
                 height: 238,
                 child: Stack(alignment: Alignment.center, children: [
-                  SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 11, strokeCap: StrokeCap.round, backgroundColor: Colors.white, color: _isBreak ? const Color(0xFF4BA987) : const Color(0xFF4E9BCB))),
+                  SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 11, strokeCap: StrokeCap.round, backgroundColor: EresColors.slateBorder, color: _isBreak ? EresColors.success : EresColors.electricViolet)),
                   Column(mainAxisSize: MainAxisSize.min, children: [
-                    Icon(_isBreak ? Icons.spa_rounded : Icons.center_focus_strong_rounded, color: const Color(0xFF567D9A), size: 27),
+                    Icon(_isBreak ? Icons.spa_rounded : Icons.center_focus_strong_rounded, color: EresColors.electricViolet, size: 27),
                     const SizedBox(height: 9),
-                    AnimatedSwitcher(duration: const Duration(milliseconds: 180), child: Text(_timeLabel, key: ValueKey(_timeLabel), style: const TextStyle(fontSize: 43, fontWeight: FontWeight.w900, letterSpacing: -1.8, color: Color(0xFF172B3A))),
+                    AnimatedSwitcher(duration: const Duration(milliseconds: 180), child: Text(_timeLabel, key: ValueKey(_timeLabel), style: const TextStyle(fontSize: 43, fontWeight: FontWeight.w900, letterSpacing: -1.8, color: EresColors.pureWhite)),
                     ),
-                    Text(_running ? 'VAQT HISOBLANMOQDA' : _remainingSeconds == 0 ? 'YAKUNLANDI' : 'TAYYOR', style: const TextStyle(fontSize: 9, letterSpacing: 1.4, fontWeight: FontWeight.w800, color: Color(0xFF6D879A))),
+                    Text(_running ? 'VAQT HISOBLANMOQDA' : _remainingSeconds == 0 ? 'YAKUNLANDI' : 'TAYYOR', style: const TextStyle(fontSize: 9, letterSpacing: 1.4, fontWeight: FontWeight.w800, color: EresColors.mutedGray)),
                   ]),
                 ]),
               ),
@@ -146,14 +147,14 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                   onPressed: _running ? _pause : _start,
                   icon: Icon(_running ? Icons.pause_rounded : Icons.play_arrow_rounded),
                   label: Text(_running ? 'Pauza' : 'Boshlash'),
-                  style: FilledButton.styleFrom(backgroundColor: const Color(0xFF397FA9), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 14)),
+                  style: FilledButton.styleFrom(backgroundColor: EresColors.electricViolet, foregroundColor: EresColors.pureWhite, padding: const EdgeInsets.symmetric(vertical: 14)),
                 )),
               ]),
             ]),
           ),
           if (!_isBreak) ...[
             const SizedBox(height: 22),
-            const Text('FOKUS DAVOMIYLIGI', style: TextStyle(color: Color(0xFF526C82), fontSize: 12, letterSpacing: 1.3, fontWeight: FontWeight.w900)),
+            const Text('FOKUS DAVOMIYLIGI', style: TextStyle(color: EresColors.mutedGray, fontSize: 12, letterSpacing: 1.3, fontWeight: FontWeight.w900)),
             const SizedBox(height: 10),
             Wrap(spacing: 9, children: [15, 25, 45].map((minutes) => ChoiceChip(
               label: Text(minutes.toString() + ' daqiqa'),
@@ -164,11 +165,11 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
           const SizedBox(height: 18),
           Container(
             padding: const EdgeInsets.all(15),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFE4EDF3))),
+            decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(18), border: Border.all(color: EresColors.slateBorder)),
             child: const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(Icons.info_outline_rounded, color: Color(0xFF4E9BCB)),
+              Icon(Icons.info_outline_rounded, color: EresColors.electricViolet),
               SizedBox(width: 11),
-              Expanded(child: Text('Taymer ilova ochiq turganda ishlaydi. Telefon fon rejimida yoki o‘chirilganda signal berishi kafolatlanmaydi.', style: TextStyle(color: Color(0xFF718797), fontSize: 12, height: 1.45))),
+              Expanded(child: Text('Taymer ilova ochiq turganda ishlaydi. Telefon fon rejimida yoki o‘chirilganda signal berishi kafolatlanmaydi.', style: TextStyle(color: EresColors.mutedGray, fontSize: 12, height: 1.45))),
             ]),
           ),
         ],
