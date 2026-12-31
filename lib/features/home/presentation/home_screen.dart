@@ -375,50 +375,50 @@ class _ChatLaunchCard extends StatelessWidget {
         color: colors.surface,
         borderRadius: BorderRadius.circular(22),
         child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
-        child: Ink(
-          padding: const EdgeInsets.all(17),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(
-              color: colors.primary.withValues(alpha: 0.2),
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(22),
+          child: Ink(
+            padding: const EdgeInsets.all(17),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(
+                color: colors.primary.withValues(alpha: 0.2),
+              ),
             ),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: colors.primary.withValues(alpha: 0.11),
-                  borderRadius: BorderRadius.circular(16),
+            child: Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: colors.primary.withValues(alpha: 0.11),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Icon(
+                    Icons.chat_rounded,
+                    color: colors.primary,
+                    size: 23,
+                  ),
                 ),
-                child: Icon(
-                  Icons.chat_rounded,
-                  color: colors.primary,
-                  size: 23,
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('AI Chat', style: theme.textTheme.titleMedium),
-                    const SizedBox(height: 3),
-                    Text(
-                      'Yangi suhbat oynasini ochish',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('AI Chat', style: theme.textTheme.titleMedium),
+                      const SizedBox(height: 3),
+                      Text(
+                        'Yangi suhbat oynasini ochish',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              Icon(Icons.arrow_forward_rounded, color: colors.primary),
-            ],
-          ),
+                Icon(Icons.arrow_forward_rounded, color: colors.primary),
+              ],
+            ),
           ),
         ),
       ),
