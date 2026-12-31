@@ -1,6 +1,5 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
-import 'package:google_generative_ai/google_generative_ai.dart';
 import '../../features/chat/models/chat_message.dart';
 
 class AiService {
