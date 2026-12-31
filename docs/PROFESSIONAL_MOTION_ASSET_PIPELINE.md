@@ -69,6 +69,12 @@ Every shipped animation, icon, and model must have a recorded source, license, a
 5. Add Lottie for short, non-interactive feedback sequences.
 6. Test startup, memory, thermal behavior, and frame pacing on Android before expanding to more 3D scenes.
 
-## Current phase boundary
+## Current implementation status
 
-This commit adds the runtime packages and pipeline specification only. It does not include fabricated `.riv`, Lottie, or `.glb` assets, and it does not claim a completed 3D scene.
+- Rive `0.14.11` and Lottie `3.2.0` runtimes are registered in Flutter.
+- `EresCoreVisual` loads `assets/animations/rive/eres_core.riv`, binds the default View Model String property `state`, and maps the seven app states into that property.
+- Home uses the Rive adapter and retains the existing orb as a loading/failure/reduced-motion fallback.
+- The authored `.riv` file and its editable Rive source are not yet present. Until that artwork is created and exported, the Home screen will continue to show the fallback orb.
+- No `.glb` model renderer or 3D asset is integrated yet. The 3D renderer decision remains gated on a real Android device benchmark.
+
+The integration tests cover the state-name contract and reduced-motion fallback. Flutter dependency resolution, analyzer, test execution, APK build, and physical-device profiling still need to run in CI or on a development device.
