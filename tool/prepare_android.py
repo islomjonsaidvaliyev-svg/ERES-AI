@@ -9,6 +9,13 @@ if not Path("android/app/src/main/AndroidManifest.xml").exists():
     raise SystemExit("Android platform scaffold is missing; run flutter create --platforms=android --org ai.eres . first")
 target.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(source, target)
+network_source = Path("platform/android/eres_network_security_config.xml")
+network_target = Path("android/app/src/main/res/xml/eres_network_security_config.xml")
+if not network_source.exists():
+    raise SystemExit("Missing platform/android/eres_network_security_config.xml")
+network_target.parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(network_source, network_target)
+
 service_source = Path("platform/android/EresCompanionService.kt")
 service_target = target.parent / "EresCompanionService.kt"
 if not service_source.exists():
@@ -17,6 +24,8 @@ shutil.copyfile(service_source, service_target)
 
 manifest = Path("android/app/src/main/AndroidManifest.xml")
 text = manifest.read_text()
+if 'android:networkSecurityConfig=' not in text:
+    text = text.replace("<application", '<application android:networkSecurityConfig="@xml/eres_network_security_config"', 1)
 permissions = [
     '    <uses-permission android:name="android.permission.RECORD_AUDIO" />',
     '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
