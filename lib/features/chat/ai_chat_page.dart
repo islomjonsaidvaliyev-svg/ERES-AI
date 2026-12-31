@@ -273,7 +273,7 @@ class _AiChatPageState extends State<AiChatPage> {
                     decoration: InputDecoration(
                       hintText: 'ERES’dan so‘rang...',
                       filled: true,
-                      fillColor: Colors.white,
+                      fillColor: EresColors.charcoalSurface,
                       contentPadding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(20),
@@ -317,7 +317,7 @@ class _AiChatPageState extends State<AiChatPage> {
                       padding: EdgeInsets.zero,
                     ),
                     child: _sending
-                        ? const SizedBox(width: 19, height: 19, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                        ? const SizedBox(width: 19, height: 19, child: CircularProgressIndicator(strokeWidth: 2, color: EresColors.pureWhite))
                         : const Icon(Icons.arrow_upward_rounded),
                   ),
                 ),
