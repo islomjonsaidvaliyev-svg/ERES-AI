@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/motion/eres_motion.dart';
+import '../../../core/theme/eres_theme.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -369,10 +370,11 @@ class _ChatLaunchCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final theme = Theme.of(context);
-    return Material(
-      color: colors.surface,
-      borderRadius: BorderRadius.circular(22),
-      child: InkWell(
+    return EresPressScale(
+      child: Material(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(22),
+        child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),
         child: Ink(
@@ -416,6 +418,7 @@ class _ChatLaunchCard extends StatelessWidget {
               ),
               Icon(Icons.arrow_forward_rounded, color: colors.primary),
             ],
+          ),
           ),
         ),
       ),
