@@ -49,9 +49,17 @@ Project skills read from `.agents/skills/*/SKILL.md` on main:
 - `eres-ui-layout`
 - `eres-ui-navigation`
 - `eres-ui-performance`
+- `eres-ui-micro-interactions`
+- `eres-ui-feedback-states`
+- `eres-ui-buttons`
+- `eres-ui-typography`
+- `eres-ui-visual-qa`
 - `eres-android-security`
 - `eres-flutter-release-qa`
 - `eres-ai-integration`
+- `eres-zero-rebuild`
+
+The design, micro-interaction, accessibility, navigation, typography, and visual-QA skills were read directly before the Home/motion implementation.
 
 The project skills are guidance authored for ERES. No source code or binary assets were copied from the external projects below.
 
@@ -72,11 +80,11 @@ The architecture sources converge on clear UI/data separation, repositories as t
 
 - Replaced the root entry point with a small app bootstrap.
 - Added a dedicated Material 3 app root with paired light/dark themes.
-- Added semantic Arctic Blue palette tokens.
-- Added an adaptive navigation shell for compact and wide layouts.
-- Added a new Home screen with a clearly labeled idle Core visual.
-- Added explicit placeholders for modules not yet connected.
-- Added smoke tests for theme creation, app startup, and Home-to-Chat navigation.
+- Added paired semantic Arctic Blue / restrained Lavender light and dark tokens, typography, button, and navigation themes.
+- Added shared motion tokens, a reduced-motion-aware staggered entrance, and a low-amplitude idle Core pulse.
+- Added a responsive Home composition with a real Chat navigation action and visibly future-stage module previews.
+- Added animated page transitions and an accessible settings entry point.
+- Added widget tests for Home, Chat navigation, Settings navigation, Core semantics, and reduced-motion rendering.
 - No new runtime dependency or Android permission added.
 
 ## Phase 1 acceptance
@@ -89,6 +97,18 @@ The architecture sources converge on clear UI/data separation, repositories as t
 - [ ] Small-screen and large-screen screenshots reviewed.
 - [ ] Light/dark and text scaling reviewed.
 - [ ] Physical-device testing reported separately from CI.
+
+### Phase 1 motion inventory
+
+| Element | Motion | Trigger | Reduced-motion behavior |
+|---|---|---|---|
+| Home sections | Fade + short upward slide, staggered | First Home mount | Immediate visible state |
+| ERES Core | Low-amplitude scale and halo breath | Idle state only | Static orb |
+| Navigation pages | Fade + slight horizontal shift | Destination selection | Instant page change |
+| System theme | Material theme interpolation | Android theme changes | Flutter/platform behavior |
+| Buttons/cards | Material ink/ripple feedback | User press | No custom movement |
+
+The Core pulse is explicitly an idle visual identity; it does not indicate microphone, network, or AI activity.
 
 ## Roadmap
 
