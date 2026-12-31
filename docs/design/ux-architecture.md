@@ -98,3 +98,43 @@ Provide a dedicated, searchable permission dashboard. Each capability row must s
 - Offer “Not now” and a usable fallback wherever possible.
 - Provide a route to Android App info/settings to revoke permissions.
 - Do not request call-log, SMS, background-location, broad photo, or accessibility access unless the corresponding feature is implemented, necessary, policy-compliant, and clearly explained.
+
+
+## AI Capability Center and Live Island settings parity
+
+The app and Live Island must use one shared capability registry and one source of truth for status. Settings changed in either surface must be reflected in the other. The expanded Live Island may expose quick controls and concise diagnostics; detailed enrollment, permissions, model configuration, privacy explanations, and troubleshooting open the full in-app settings screen.
+
+### Capability inventory
+The following is the user's initial example state, not a hard-coded claim about runtime:
+1. Microphone — permission required.
+2. Speech recognition (GigaAM) — offline model marked ready; verify model files and runtime before showing Ready.
+3. Owner voice profile (CAM++) — voice sample enrollment required.
+4. Speech output (“Gapiring”) — Uzbek offline output marked ready; verify installed voice/model and successful playback.
+5. Wake phrase (“Yujin eshit”) — voice adaptation/calibration required; do not show active until setup and explicit enablement are complete.
+6. Noise suppression (GTCRN) — currently disabled; enable only after model availability and audio pipeline checks.
+7. Voice separation — owner sample/enrollment required; do not claim speaker separation until tested.
+8. Screen control — Android Accessibility service must be manually enabled by the user; explain scope and limitations.
+9. On-screen text (OCR) — marked ready; verify the OCR engine is available and returns results.
+10. Online AI — currently disabled; configure a provider/model and clearly disclose when user content will be sent to a cloud service.
+
+### Status model
+- Ready: runtime dependency and required permission are verified and a capability health check succeeds.
+- Setup required: a concrete user action remains (permission, voice enrollment, calibration, or configuration).
+- Off: user has disabled an optional feature.
+- Unavailable: device, model, Android version, or policy does not support it.
+- Error: a previously configured capability failed its latest health check.
+- Never infer Ready from a static preference flag or display a success count from the example inventory.
+- Dashboard totals are computed from live registry states; the example 3 Ready / 5 Setup required / 2 Off is illustrative only.
+
+### Shared controls and data
+- Capability state, selected local/cloud route, voice enrollment completion, and user preference are shared between the full app and Live Island.
+- Live Island quick actions: open capability settings, enable/disable eligible optional processing, mute/unmute active voice session, pause/end voice session, and show the current agent state.
+- Sensitive setup flows (microphone permission, voice enrollment, Accessibility, screen capture, provider credentials) must open the full app or Android system UI; do not attempt to collect these through a cramped overlay.
+- Changes take effect in both surfaces immediately after the authoritative state is verified.
+- If the app is minimized, show only concise state and safe controls. Do not expose voice samples, credentials, full logs, or private conversation content by default.
+
+### Voice profile safety and privacy
+- CAM++ owner-voice matching and wake phrase personalization are convenience features, not reliable identity authentication or a substitute for device lock/security.
+- Voice samples are sensitive biometric-like data: explain purpose, store locally where possible, provide delete/reset controls, and never upload without separate explicit disclosure and consent.
+- Do not enroll or identify other people without their informed consent.
+- Microphone capture must be visibly active only during an explicitly enabled session; no covert always-listening behavior.
