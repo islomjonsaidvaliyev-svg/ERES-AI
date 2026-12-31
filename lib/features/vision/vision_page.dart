@@ -54,8 +54,18 @@ class _VisionPageState extends State<VisionPage> {
         children: [
           Container(
             height: 280,
-            decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(22), border: Border.all(color: EresColors.slateBorder)),
-            boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 20, offset: Offset(0, 8))],
+            decoration: BoxDecoration(
+              color: EresColors.charcoalSurface,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: EresColors.slateBorder),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x22000000),
+                  blurRadius: 20,
+                  offset: Offset(0, 8),
+                ),
+              ],
+            ),
             clipBehavior: Clip.antiAlias,
             child: _image == null
                 ? const Center(child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.image_search_rounded, size: 58, color: EresColors.electricViolet), SizedBox(height: 12), Text('Rasm tanlang yoki kamera oching', style: TextStyle(color: EresColors.mutedGray))]))

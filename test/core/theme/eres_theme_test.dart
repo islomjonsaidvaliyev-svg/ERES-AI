@@ -26,7 +26,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: EresTheme.dark,
-          home: const Scaffold(
+          home: Scaffold(
             body: Center(child: Text('ERES')),
             bottomNavigationBar: NavigationBar(
               destinations: [
