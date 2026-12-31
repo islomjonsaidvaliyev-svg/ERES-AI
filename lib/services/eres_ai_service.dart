@@ -47,6 +47,26 @@ class EresAiService {
     }
   }
 
+  Future<List<String>> getLocalModels() async {
+    final config = await loadConfig();
+    final response = await _client
+        .get(_endpoint(config.localUrl, '/api/tags', allowHttp: true))
+        .timeout(const Duration(seconds: 8));
+    final data = _decode(response);
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw EresAiException(_errorMessage(data, response.statusCode));
+    }
+    final models = data['models'];
+    if (models is! List) {
+      throw const EresAiException('Ollama modeli ro‘yxati noto‘g‘ri formatda.');
+    }
+    return models
+        .whereType<Map>()
+        .map((item) => item['name']?.toString() ?? '')
+        .where((name) => name.isNotEmpty)
+        .toList(growable: false);
+  }
+
   Future<String> send({
     required String brain,
     required String prompt,
