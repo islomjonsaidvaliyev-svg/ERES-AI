@@ -40,7 +40,7 @@ class DeviceCommandService {
       final app = _findApp(lower);
       if (app == null) return 'Qaysi ilovani ochay? Hozircha Telegram, YouTube, Chrome, Maps, Sozlamalar, Kalkulyator va Gmail qo‘llab-quvvatlanadi.';
       await _channel.invokeMethod<bool>('openApp', {'packageName': app.value});
-      return '\${app.key} ochildi.';
+      return app.key + ' ochildi.';
     }
     if (_containsAny(lower, ['qo‘ng‘iroq qil', 'qongiroq qil', 'tel qil', 'telefon qil', 'raqamga qo‘ng‘iroq'])) {
       return _dial(context, text);
@@ -62,12 +62,12 @@ class DeviceCommandService {
     );
     query = query.replaceFirst(RegExp(r'\s*(ni|haqida)?\s*(qidirib ber|qidir|izla)$', caseSensitive: false), '');
     query = query.replaceFirst(RegExp(r'\s*internetdan qidir$', caseSensitive: false), '');
-    return query.trim().replaceAll(RegExp(r'^[“"\']|[”"\']$'), '');
+    return query.trim().replaceAll(RegExp(r'^[“"]|[”"]$'), '');
   }
 
   MapEntry<String, String>? _findApp(String text) {
     for (final app in _apps.entries) {
-      if (text.contains(app.key)) return app;
+      return app.key + ' ochildi.';
     }
     return null;
   }
@@ -91,7 +91,7 @@ class DeviceCommandService {
       'minute': minute,
       'label': 'ERES budilnik',
     });
-    return 'Soat \${hour.toString().padLeft(2, '0')}:\${minute.toString().padLeft(2, '0')} uchun budilnik sozlash oynasi ochildi. Yakunlash uchun Clock ilovasida Save tugmasini bosing.';
+    return 'Soat ' + hour.toString().padLeft(2, '0') + ':' + minute.toString().padLeft(2, '0') + ' uchun budilnik sozlash oynasi ochildi. Yakunlash uchun Clock ilovasida Save tugmasini bosing.';
   }
 
   Future<String> _dial(BuildContext context, String text) async {
