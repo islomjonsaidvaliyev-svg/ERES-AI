@@ -1,0 +1,6 @@
+Add these entries inside the generated AndroidManifest.xml <manifest> element:
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+The app currently does not start a foreground service, capture the screen, or draw an overlay. Do not add those permissions until the matching feature implementation and user-facing consent flow are included.
