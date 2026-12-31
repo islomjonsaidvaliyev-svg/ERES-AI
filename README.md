@@ -165,3 +165,8 @@ Useful upstream projects:
 - **Focus Timer:** 15/25/45-minute focus sessions, 5-minute breaks, pause, resume, and reset controls. The countdown is app-screen functionality; background alarm delivery is not included.
 - **Quick Tools:** on-device calculator with addition, subtraction, multiplication, division, percentage, sign toggle, decimal input, and copy-result action.
 - The three tools work without a Gemini API key and are accessible from the Home dashboard.
+
+
+## ERES Productivity Hub (0.7.0)
+
+Includes manual Smart Clipboard access, Quick Actions for Android settings, App Shortcuts, user-started Voice Commands, locally stored Smart Notes, user-triggered Routines with optional one-time reminders, and an ERES-only Notification Center. Routines do not auto-launch apps from the background; the user starts them. Notification Center shows ERES reminders and activity, not notifications from other apps.

@@ -24,6 +24,15 @@ void main() {
     expect(find.text('Xotira'), findsOneWidget);
     expect(find.text('Eslatmalar'), findsOneWidget);
     expect(find.text('AI Chat'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('ERES Productivity'), 220);
+    expect(find.text('ERES Productivity'), findsOneWidget);
+    await tester.tap(find.text('ERES Productivity'));
+    await tester.pumpAndSettle();
+    expect(find.text('Smart Clipboard'), findsOneWidget);
+    expect(find.text('Routine Automation'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.scrollUntilVisible(find.text('KUNLIK YORDAMCHILAR'), 220);
     expect(find.text('Daily Planner'), findsOneWidget);
     expect(find.text('Focus Timer'), findsOneWidget);
