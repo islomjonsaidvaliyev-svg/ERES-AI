@@ -191,3 +191,8 @@ The project-local Agent Skills are stored in `.agents/skills/`. They are develop
 ## ERES v2 — Phase 1 app foundation
 
 The Phase 1 implementation branch is `rebuild/phase-1-app-foundation` (based on `rebuild/eres-v2-foundation`). It introduces the approved Obsidian Violet palette and shared Material 3 dark theme, applies the new theme to the app shell/Home foundation, and adds theme tests. The feature screens are being migrated in small, behavior-preserving slices; this branch is not yet a completed app-wide redesign. See `docs/ERES_REBUILD_STATUS.md` for scope and verification status.
+
+
+## Phase 2 — Chat and Settings
+
+Branch: `rebuild/phase-2-chat-settings` (based on `rebuild/phase-1-app-foundation`). Chat and Provider Settings have been migrated to the Obsidian Violet design tokens while preserving existing chat, voice, and secure API-key storage flows. See `docs/ERES_REBUILD_STATUS.md` for scope and verification status.
