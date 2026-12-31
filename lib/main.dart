@@ -118,6 +118,7 @@ Future<void> _showPendingReminders(BuildContext context) async {
                           icon: const Icon(Icons.delete_outline_rounded),
                           onPressed: () async {
                             await LocalReminderService.instance.cancel(reminder.id);
+                            if (!dialogContext.mounted) return;
                             setDialogState(() {
                               reminders.removeWhere((item) => item.id == reminder.id);
                             });
