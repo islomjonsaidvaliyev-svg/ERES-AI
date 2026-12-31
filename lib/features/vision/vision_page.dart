@@ -73,7 +73,6 @@ class _VisionPageState extends State<VisionPage> {
             icon: _busy ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: EresColors.pureWhite)) : const Icon(Icons.auto_awesome_rounded),
             label: Text(_busy ? 'Tahlil qilinmoqda…' : 'ERES bilan tahlil qilish'),
             style: FilledButton.styleFrom(backgroundColor: EresColors.electricViolet, foregroundColor: EresColors.pureWhite, minimumSize: const Size.fromHeight(50)),
-            
           ),
           if (_error != null) ...[const SizedBox(height: 14), Text(_error!, style: const TextStyle(color: EresColors.coralRed))],
           if (_answer != null) ...[
