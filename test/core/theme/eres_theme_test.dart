@@ -27,10 +27,11 @@ void main() {
         MaterialApp(
           theme: EresTheme.dark,
           home: Scaffold(
-            body: Center(child: Text('ERES')),
+            body: const Center(child: Text('ERES')),
             bottomNavigationBar: NavigationBar(
-              destinations: [
+              destinations: const [
                 NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+                NavigationDestination(icon: Icon(Icons.chat_outlined), label: 'Chat'),
               ],
             ),
           ),
