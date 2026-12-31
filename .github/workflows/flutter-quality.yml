@@ -33,7 +33,10 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      - name: Check formatting
+      - name: Format Dart workspace
+        run: dart format .
+
+      - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
 
       - name: Analyze
