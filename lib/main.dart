@@ -307,6 +307,8 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
       const SizedBox(height: 8),
       FilledButton.icon(onPressed: () async { await EresNativeBridge.requestNotifications(); }, icon: const Icon(Icons.notifications_active_outlined), label: const Text('Bildirishnoma ruxsatini so‘rash')),
       const SizedBox(height: 8),
+      OutlinedButton.icon(onPressed: () async { await EresNativeBridge.openOverlaySettings(); }, icon: const Icon(Icons.open_in_new), label: const Text('Suzuvchi panel ruxsatini sozlash')),
+      const SizedBox(height: 8),
       OutlinedButton.icon(onPressed: () async { await EresNativeBridge.openAppSettings(); }, icon: const Icon(Icons.settings), label: const Text('Ilova sozlamalari')),
       const SizedBox(height: 14),
       const Text('Eslatma: ruxsatlar Android tomonidan boshqariladi. Ruxsat berish ilova hali amalga oshirmagan funksiyani avtomatik ishga tushirmaydi.'),
