@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:eres_ai/app/eres_app.dart';
+import 'package:eres_ai/core/motion/eres_motion.dart';
 import 'package:eres_ai/core/theme/eres_theme.dart';
 
 void main() {
@@ -11,25 +12,44 @@ void main() {
       expect(EresTheme.dark.brightness, Brightness.dark);
       expect(EresTheme.light.useMaterial3, isTrue);
       expect(EresTheme.dark.useMaterial3, isTrue);
+      expect(EresMotion.micro.inMilliseconds, 120);
+      expect(EresMotion.standard.inMilliseconds, 260);
+      expect(EresMotion.emphasis.inMilliseconds, 420);
     });
 
-    testWidgets('boots the new Home screen', (tester) async {
+    testWidgets('boots Home and exposes the idle Core semantics',
+        (tester) async {
       await tester.pumpWidget(const EresApp());
+      await tester.pump(const Duration(milliseconds: 900));
 
-      expect(find.text('ERES'), findsOneWidget);
-      expect(find.text('Bugun nimadan boshlaymiz?'), findsOneWidget);
+      expect(find.text('Xush kelibsiz.'), findsOneWidget);
       expect(find.text('ERES CORE'), findsOneWidget);
-      expect(find.text('Suhbatni boshlash'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          'ERES Core. Tinch holat. Mikrofon faol emas.',
+        ),
+        findsOneWidget,
+      );
     });
 
-    testWidgets('Home action opens the honest Chat placeholder', (tester) async {
-      await tester.pumpWidget(const EresApp());
+    testWidgets('reduced-motion preference renders the Core without pulsing',
+        (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: const EresCoreOrb(),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
 
-      await tester.tap(find.text('Suhbatni boshlash'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('AI Brain moduli keyingi bosqichda ulanadi.'),
-          findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          'ERES Core. Tinch holat. Mikrofon faol emas.',
+        ),
+        findsOneWidget,
+      );
     });
   });
 }
