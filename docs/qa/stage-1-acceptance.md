@@ -14,18 +14,20 @@ Stage 1 validates design decisions and implementation-ready specifications. It d
 | Light/dark themes | Paired semantic mappings; no raw color scattered through components | Mappings documented; UI not implemented |
 | Contrast | Text, icons, controls, focus, disabled and error states meet WCAG 2.2 AA targets | Six palette anchor pairs calculated; full UI pairings not measured |
 | Adaptive Android | Compact phone layouts, insets, keyboard, orientation and larger screens specified | Rules documented; visual/device review pending |
-| Orb | All eight states, truthful state source, labels and transition rules | Motion specification documented; runtime not built |
-| Home | Widget add/remove/reorder/resize rules and empty/loading/error states | Information architecture documented; prototype pending |
+| Orb | All eight states, truthful state source, labels and transition rules | Eight visual states and idle/orbit preview added; live audio/runtime wiring not implemented |
+| Home | Widget add/remove/reorder/resize rules and empty/loading/error states | Phone-first Flutter visual preview added; widget management remains a design-only placeholder |
 | Motion | Global tokens, component inventory, lifecycle, reduced-motion behavior and performance constraints | Motion specification documented; runtime not built |
 | Accessibility | Semantics, touch targets, focus order, text scaling, contrast and reduced motion | Requirements documented; not verified on UI |
-| Visual QA | Screenshots on representative Android sizes, light/dark review | Pending visual prototype |
-| Build/test | Flutter analyze, unit/widget/golden tests on actual source | Not applicable before scaffold |
+| Visual QA | Screenshots on representative Android sizes, light/dark review | Preview source added; screenshots and physical-device review pending |
+| Build/test | Flutter analyze, unit/widget/golden tests on actual source | CI workflow added; run result not yet confirmed |
 
 ## Evidence recorded
 - Creative direction: `docs/design/creative-direction.md`
 - Semantic design tokens: `docs/design/design-system.md`
 - Motion specification: `docs/design/motion-system.md`
 - This acceptance matrix: `docs/qa/stage-1-acceptance.md`
+- Isolated Flutter preview: `prototype/flutter_preview/`
+- CI workflow: `.github/workflows/eres-stage1-preview.yml`
 
 ## Required design review cases
 1. Light and dark theme: primary/secondary surfaces, text, borders, focus, disabled, success, warning, error.
@@ -40,7 +42,7 @@ Stage 1 validates design decisions and implementation-ready specifications. It d
 - [ ] Project owner reviews and accepts the creative direction.
 - [ ] Design token inventory reviewed and internally consistent.
 - [ ] Contrast measurements recorded for both themes and actual UI pairings.
-- [ ] Orb storyboard and Home visual prototype reviewed at phone size.
+- [ ] Orb storyboard and Home visual prototype reviewed at phone size (preview source now available; owner review pending).
 - [ ] Adaptive and accessibility review completed.
 - [ ] Motion spec reviewed and accepted.
 - [ ] Open issues resolved or explicitly deferred with rationale.
