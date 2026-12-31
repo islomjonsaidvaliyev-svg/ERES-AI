@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'pages/brain_settings_page.dart';
 import 'pages/memory_page.dart';
+import 'pages/tasks_page.dart';
 import 'services/eres_ai_service.dart';
 import 'services/eres_native_bridge.dart';
 import 'services/eres_offline_voice_service.dart';
@@ -186,7 +187,7 @@ class _EresHomeState extends State<EresHome> {
     final pages = [
       _homePage(context),
       CapabilityCenterPage(settings: widget.settings),
-      const _TasksPage(),
+      const EresTasksPage(),
       _SettingsPage(settings: widget.settings, onThemeChanged: widget.onThemeChanged, aiService: aiService, memoryService: memoryService),
     ];
     return Scaffold(
@@ -537,21 +538,6 @@ class _SettingsPageState extends State<_SettingsPage> {
     Card(child: ListTile(title: const Text('Ruxsatlar va diagnostika'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DiagnosticsPage())))),
     Card(child: ListTile(title: const Text('Maxfiylik'), subtitle: const Text('Cloud ulanishi faollashganda ma’lumot uzatilishi oldindan ko‘rsatiladi.'))),
   ]);
-}
-
-class _TasksPage extends StatelessWidget {
-  const _TasksPage();
-  @override
-  Widget build(BuildContext context) => const Center(child: Padding(
-    padding: EdgeInsets.all(28),
-    child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Icon(Icons.inbox_outlined, size: 48),
-      SizedBox(height: 12),
-      Text('Hozircha vazifalar yo‘q', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
-      SizedBox(height: 6),
-      Text('Agent va model ulanishi tugagach, vazifalar shu yerda ko‘rinadi.', textAlign: TextAlign.center),
-    ]),
-  ));
 }
 
 class EresOrb extends StatefulWidget {
