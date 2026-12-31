@@ -1,13 +1,13 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences/shared_preferences.dart';\n\nimport 'local_reminder_service.dart';
 
 /// Handles small, deterministic ERES commands locally before an AI provider
 /// is called. The same router is used for typed and recognized voice input.
 class EresCommandService {
   static const _memoryKey = 'eres_where_memory_v1';
-  static const _automationKey = 'eres_automation_settings_v1';
+  static const _automationKey = 'eres_automation_settings_v1';\n  static const _focusUntilKey = 'eres_command_focus_until_v1';\n  static const _focusNotificationId = 918271;
 
   final Random _random;
   int? _quizAnswer;
