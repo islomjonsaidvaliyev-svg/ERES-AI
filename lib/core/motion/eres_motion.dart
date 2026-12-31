@@ -118,7 +118,7 @@ class EresReveal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (EresMotion.reduced(context)) return child;
+    if (EresMotion.reduced(context) || duration == Duration.zero) return child;
 
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
