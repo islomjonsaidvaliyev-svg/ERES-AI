@@ -24,3 +24,12 @@ flutter analyze
 
 ## Review limitations
 The Listening/Speaking states are visual previews only; they are not connected to audio streams. The Thinking state is indeterminate and does not claim real inference. Run tests and inspect on physical Android devices before acceptance.
+
+
+## AI Capability Center preview
+
+The Home screen now opens an AI Capability Center preview containing the ten requested voice/AI capabilities and Live Island display preferences. It includes illustrative initial counts (3 ready, 5 setup required, 2 off) based on the supplied example only.
+
+Important: these are preview states, not detected device states. Microphone, Accessibility, MediaProjection, notification, overlay, model files, GigaAM, CAM++, GTCRN, OCR, and cloud provider integrations are not connected by this UI-only prototype. Do not treat a displayed status as a real permission grant or successful model health check.
+
+The expanded Live Island settings preview includes enable/disable, expanded panel, response preview, voice animation, ongoing notification, and position controls. Native overlay/foreground-service behavior and shared persistent state are still pending Android implementation.
