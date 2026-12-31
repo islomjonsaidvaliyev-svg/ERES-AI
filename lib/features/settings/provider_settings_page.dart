@@ -350,7 +350,7 @@ class _Panel extends StatelessWidget {
             Text(
               title,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w750,
+                    fontWeight: FontWeight.w700,
                   ),
             ),
             const SizedBox(height: 4),
