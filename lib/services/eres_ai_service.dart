@@ -123,7 +123,14 @@ class EresAiService {
                 'role': 'system',
                 'content': 'You are ERES, an assistant fluent in Uzbek. Always answer in Uzbek Latin script unless the user explicitly requests another language. Keep technical names such as API, Flutter, Android, and Termux unchanged. Never invent facts.'
               },
-              ...history.where((item) => item['role'] == 'user' || item['role'] == 'assistant').toList().take(20),
+              ...history
+                  .where((item) => item['role'] == 'user' || item['role'] == 'assistant')
+                  .toList()
+                  .take(20)
+                  .map((item) => {
+                        'role': item['role']!,
+                        'content': item['text'] ?? '',
+                      }),
             ],
           }),
         )
