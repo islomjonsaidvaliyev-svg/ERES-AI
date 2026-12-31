@@ -35,11 +35,11 @@ class _EresHomePageState extends State<EresHomePage> {
   }
 
   Color get _text => Theme.of(context).brightness == Brightness.dark
-      ? EresColors.cream
+      ? EresColors.frostWhite
       : EresColors.darkText;
   Color get _muted => Theme.of(context).brightness == Brightness.dark
-      ? const Color(0xFFB4A38A)
-      : const Color(0xFF89765E);
+      ? const Color(0xFF9BB7CA)
+      : const Color(0xFF718DA3);
 
   void _sendCommand() {
     final prompt = _command.text.trim();
@@ -65,12 +65,12 @@ class _EresHomePageState extends State<EresHomePage> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 gradient: const LinearGradient(
-                  colors: [EresColors.glow, EresColors.amber],
+                  colors: [EresColors.frost, EresColors.iceBlue],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 boxShadow: [
-                  BoxShadow(color: EresColors.amber.withValues(alpha: .25), blurRadius: 20, spreadRadius: 1),
+                  BoxShadow(color: EresColors.iceBlue.withValues(alpha: .25), blurRadius: 20, spreadRadius: 1),
                 ],
               ),
               child: const Icon(Icons.auto_awesome_rounded, color: EresColors.deep, size: 25),
@@ -110,12 +110,12 @@ class _EresHomePageState extends State<EresHomePage> {
             margin: const EdgeInsets.only(top: -5, bottom: 18),
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
             decoration: BoxDecoration(
-              color: EresColors.amber.withValues(alpha: dark ? .14 : .10),
+              color: EresColors.iceBlue.withValues(alpha: dark ? .14 : .10),
               borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: EresColors.amber.withValues(alpha: .38)),
+              border: Border.all(color: EresColors.iceBlue.withValues(alpha: .38)),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Container(width: 7, height: 7, decoration: const BoxDecoration(color: Color(0xFF65C58B), shape: BoxShape.circle)),
+              Container(width: 7, height: 7, decoration: const BoxDecoration(color: EresColors.success, shape: BoxShape.circle)),
               const SizedBox(width: 8),
               Text('ERES TAYYOR', style: TextStyle(color: _text, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1)),
             ]),
@@ -141,7 +141,7 @@ class _EresHomePageState extends State<EresHomePage> {
         Row(
           children: [
             Expanded(child: Text('ISH MAYDONI', style: TextStyle(color: _text, fontSize: 12, letterSpacing: 1.3, fontWeight: FontWeight.w900))),
-            Text('MOSLASHTIRILADI', style: TextStyle(color: EresColors.amber, fontSize: 9, letterSpacing: .8, fontWeight: FontWeight.w800)),
+            Text('MOSLASHTIRILADI', style: TextStyle(color: EresColors.iceBlue, fontSize: 9, letterSpacing: .8, fontWeight: FontWeight.w800)),
           ],
         ),
         const SizedBox(height: 12),
@@ -153,12 +153,12 @@ class _EresHomePageState extends State<EresHomePage> {
           mainAxisSpacing: 10,
           childAspectRatio: 1.48,
           children: [
-            _ModuleCard(icon: Icons.forum_outlined, title: 'AI Chat', detail: 'Suhbat va yordam', accent: EresColors.glow, onTap: widget.onOpenChat),
-            _ModuleCard(icon: Icons.phone_android_rounded, title: 'Phone Control', detail: 'Android amallari', accent: const Color(0xFF83B7C9), onTap: widget.onOpenControl),
-            _ModuleCard(icon: Icons.travel_explore_rounded, title: 'Web Intelligence', detail: 'Qidiruv va tahlil', accent: const Color(0xFF8FB6A0), onTap: widget.onOpenChat),
-            _ModuleCard(icon: Icons.visibility_outlined, title: 'Vision AI', detail: 'Rasmni tushunish', accent: const Color(0xFFD5A6C5), onTap: widget.onOpenChat),
-            _ModuleCard(icon: Icons.calendar_month_outlined, title: 'Tasks & Reminders', detail: 'Reja va eslatmalar', accent: const Color(0xFFE0B66E), onTap: widget.onOpenReminders),
-            _ModuleCard(icon: Icons.shield_outlined, title: 'Security', detail: 'Ruxsat va maxfiylik', accent: const Color(0xFF8EA8D5), onTap: widget.onOpenSettings),
+            _ModuleCard(icon: Icons.forum_outlined, title: 'AI Chat', detail: 'Suhbat va yordam', accent: EresColors.frost, onTap: widget.onOpenChat),
+            _ModuleCard(icon: Icons.phone_android_rounded, title: 'Phone Control', detail: 'Android amallari', accent: const Color(0xFF8BD8FF), onTap: widget.onOpenControl),
+            _ModuleCard(icon: Icons.travel_explore_rounded, title: 'Web Intelligence', detail: 'Qidiruv va tahlil', accent: const Color(0xFF73B9D8), onTap: widget.onOpenChat),
+            _ModuleCard(icon: Icons.visibility_outlined, title: 'Vision AI', detail: 'Rasmni tushunish', accent: const Color(0xFFB2DDF4), onTap: widget.onOpenChat),
+            _ModuleCard(icon: Icons.calendar_month_outlined, title: 'Tasks & Reminders', detail: 'Reja va eslatmalar', accent: const Color(0xFF9BCBE7), onTap: widget.onOpenReminders),
+            _ModuleCard(icon: Icons.shield_outlined, title: 'Security', detail: 'Ruxsat va maxfiylik', accent: const Color(0xFF8BD8FF), onTap: widget.onOpenSettings),
           ],
         ),
         const SizedBox(height: 16),
@@ -180,28 +180,28 @@ class _CommandCapsule extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(8, 5, 7, 5),
       decoration: BoxDecoration(
-        color: dark ? const Color(0xFF2B2116).withValues(alpha: .96) : Colors.white,
+        color: dark ? const Color(0xCC182433).withValues(alpha: .96) : Colors.white,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: EresColors.amber.withValues(alpha: .5)),
-        boxShadow: [BoxShadow(color: EresColors.amber.withValues(alpha: .12), blurRadius: 22, offset: const Offset(0, 7))],
+        border: Border.all(color: EresColors.iceBlue.withValues(alpha: .5)),
+        boxShadow: [BoxShadow(color: EresColors.iceBlue.withValues(alpha: .12), blurRadius: 22, offset: const Offset(0, 7))],
       ),
       child: Row(children: [
-        IconButton(onPressed: onMic, icon: const Icon(Icons.mic_none_rounded, color: EresColors.glow)),
+        IconButton(onPressed: onMic, icon: const Icon(Icons.mic_none_rounded, color: EresColors.frost)),
         Expanded(child: TextField(
           controller: controller,
           textInputAction: TextInputAction.send,
           onSubmitted: (_) => onSend(),
-          style: TextStyle(color: dark ? EresColors.cream : EresColors.darkText, fontSize: 13),
+          style: TextStyle(color: dark ? EresColors.frostWhite : EresColors.darkText, fontSize: 13),
           decoration: InputDecoration(
             hintText: 'Buyruq yozing yoki ovoz bering...',
-            hintStyle: TextStyle(color: dark ? const Color(0xFFAA987F) : const Color(0xFF95836C), fontSize: 12),
+            hintStyle: TextStyle(color: dark ? const Color(0xFF9BB7CA) : const Color(0xFF718DA3), fontSize: 12),
             border: InputBorder.none,
             isDense: true,
           ),
         )),
         IconButton.filled(
           onPressed: onSend,
-          style: IconButton.styleFrom(backgroundColor: EresColors.amber, foregroundColor: EresColors.deep),
+          style: IconButton.styleFrom(backgroundColor: EresColors.iceBlue, foregroundColor: EresColors.deep),
           icon: const Icon(Icons.arrow_forward_rounded),
         ),
       ]),
@@ -225,7 +225,7 @@ class _QuickAction extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 8),
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(icon, color: EresColors.amber, size: 18),
+          Icon(icon, color: EresColors.iceBlue, size: 18),
           const SizedBox(width: 6),
           Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 11, fontWeight: FontWeight.w700))),
         ]),
@@ -246,7 +246,7 @@ class _ModuleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Material(
-      color: dark ? const Color(0xFF2A2117) : Colors.white,
+      color: dark ? const Color(0xCC182433) : Colors.white,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: onTap,
@@ -255,19 +255,19 @@ class _ModuleCard extends StatelessWidget {
           padding: const EdgeInsets.all(13),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: EresColors.amber.withValues(alpha: dark ? .32 : .18)),
+            border: Border.all(color: EresColors.iceBlue.withValues(alpha: dark ? .32 : .18)),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [accent.withValues(alpha: dark ? .12 : .10), dark ? const Color(0xFF2A2117) : Colors.white],
+              colors: [accent.withValues(alpha: dark ? .12 : .10), dark ? const Color(0xCC182433) : Colors.white],
             ),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Icon(icon, color: accent, size: 24),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: dark ? EresColors.cream : EresColors.darkText, fontSize: 12, fontWeight: FontWeight.w800)),
+              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: dark ? EresColors.frostWhite : EresColors.darkText, fontSize: 12, fontWeight: FontWeight.w800)),
               const SizedBox(height: 3),
-              Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: dark ? const Color(0xFFB4A38A) : const Color(0xFF89765E), fontSize: 10)),
+              Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: dark ? const Color(0xFF9BB7CA) : const Color(0xFF718DA3), fontSize: 10)),
             ]),
           ]),
         ),
@@ -284,21 +284,21 @@ class _StatusPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = dark ? EresColors.cream : EresColors.darkText;
-    final muted = dark ? const Color(0xFFB4A38A) : const Color(0xFF89765E);
+    final fg = dark ? EresColors.frostWhite : EresColors.darkText;
+    final muted = dark ? const Color(0xFF9BB7CA) : const Color(0xFF718DA3);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: dark ? EresColors.surface : Colors.white,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: EresColors.amber.withValues(alpha: .28)),
+        border: Border.all(color: EresColors.iceBlue.withValues(alpha: .28)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(Icons.monitor_heart_outlined, color: EresColors.amber),
+          Icon(Icons.monitor_heart_outlined, color: EresColors.iceBlue),
           const SizedBox(width: 9),
           Expanded(child: Text('ERES TIZIM HOLATI', style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w900, letterSpacing: .8))),
-          Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5), decoration: BoxDecoration(color: EresColors.amber.withValues(alpha: .15), borderRadius: BorderRadius.circular(20)), child: const Text('LOCAL-FIRST', style: TextStyle(color: EresColors.amber, fontSize: 9, fontWeight: FontWeight.w800))),
+          Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5), decoration: BoxDecoration(color: EresColors.iceBlue.withValues(alpha: .15), borderRadius: BorderRadius.circular(20)), child: const Text('LOCAL-FIRST', style: TextStyle(color: EresColors.iceBlue, fontSize: 9, fontWeight: FontWeight.w800))),
         ]),
         const SizedBox(height: 13),
         Row(children: [
@@ -326,7 +326,7 @@ class _StatusItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(children: [
-    Icon(icon, color: EresColors.amber, size: 19),
+    Icon(icon, color: EresColors.iceBlue, size: 19),
     const SizedBox(width: 7),
     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(title, style: TextStyle(color: muted, fontSize: 10)),
@@ -368,10 +368,10 @@ class _SolarOrbState extends State<_SolarOrb> with SingleTickerProviderStateMixi
                 height: 92,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: const RadialGradient(colors: [Color(0xFFFFF5D8), EresColors.glow, EresColors.amber, Color(0xFF704314)], stops: [0, .28, .68, 1]),
+                  gradient: const RadialGradient(colors: [Color(0xFFEAF7FF), EresColors.frost, EresColors.iceBlue, Color(0xFF315D7B)], stops: [0, .28, .68, 1]),
                   boxShadow: [
-                    BoxShadow(color: EresColors.amber.withValues(alpha: .38), blurRadius: 35, spreadRadius: 7),
-                    BoxShadow(color: EresColors.glow.withValues(alpha: .22), blurRadius: 12, spreadRadius: 1),
+                    BoxShadow(color: EresColors.iceBlue.withValues(alpha: .38), blurRadius: 35, spreadRadius: 7),
+                    BoxShadow(color: EresColors.frost.withValues(alpha: .22), blurRadius: 12, spreadRadius: 1),
                   ],
                 ),
                 child: const Icon(Icons.auto_awesome_rounded, color: EresColors.deep, size: 34),
@@ -395,12 +395,12 @@ class _OrbPainter extends CustomPainter {
     for (var i = 0; i < 4; i++) {
       ring
         ..strokeWidth = i == 0 ? 2 : 1
-        ..color = EresColors.amber.withValues(alpha: .42 - i * .075);
+        ..color = EresColors.iceBlue.withValues(alpha: .42 - i * .075);
       canvas.drawOval(Rect.fromCenter(center: c, width: 112 + i * 24, height: 45 + i * 13), ring);
     }
-    final glow = Paint()..shader = const RadialGradient(colors: [Color(0x66F0C77D), Color(0x00F0C77D)]).createShader(Rect.fromCircle(center: c, radius: 108));
+    final glow = Paint()..shader = const RadialGradient(colors: [Color(0x668BD8FF), Color(0x008BD8FF)]).createShader(Rect.fromCircle(center: c, radius: 108));
     canvas.drawCircle(c, 108, glow);
-    final dot = Paint()..color = EresColors.glow;
+    final dot = Paint()..color = EresColors.frost;
     for (var i = 0; i < 12; i++) {
       final a = time * .38 + i * math.pi * 2 / 12;
       final r = 91 + math.sin(time + i) * 5;
