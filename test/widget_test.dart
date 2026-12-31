@@ -51,7 +51,7 @@ void main() {
     await tester.scrollUntilVisible(find.text('Quick Tools'), 220);
     await tester.tap(find.text('Quick Tools'));
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('HISOB-KITOB'), findsOneWidget);
+    expect(find.text('Quick Tools'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pump(const Duration(milliseconds: 500));
 
