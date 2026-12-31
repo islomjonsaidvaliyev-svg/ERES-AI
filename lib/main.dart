@@ -597,11 +597,12 @@ class ActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return EresPressable(
-      onTap: onTap,
-      semanticLabel: '$title. $subtitle',
-      borderRadius: BorderRadius.circular(19),
-      child: Material(
+    return EresReveal(
+      child: EresPressable(
+        onTap: onTap,
+        semanticLabel: '$title. $subtitle',
+        borderRadius: BorderRadius.circular(19),
+        child: Material(
         color: EresColors.charcoalSurface,
         borderRadius: BorderRadius.circular(19),
         child: Container(
