@@ -20,12 +20,9 @@ class EresOfflineVoiceService {
   bool get isModelReady => _modelReady;
   bool get isRecording => _recording;
 
-  Future<void> prepareModel({void Function(double progress)? onProgress}) async {
+  Future<void> prepareModel() async {
     if (_modelReady) return;
-    await _controller.downloadModel(
-      WhisperModel.base,
-      onProgress: onProgress,
-    );
+    await _controller.downloadModel(WhisperModel.base);
     _modelReady = true;
   }
 
