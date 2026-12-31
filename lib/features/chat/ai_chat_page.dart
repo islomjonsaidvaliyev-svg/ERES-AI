@@ -35,6 +35,7 @@ class _AiChatPageState extends State<AiChatPage> {
   bool _sending = false;
   bool _listening = false;
   String? _error;
+  String? _queuedVoiceCommand;
 
   @override
   void initState() {
@@ -44,8 +45,12 @@ class _AiChatPageState extends State<AiChatPage> {
       if (event['type'] == 'command') {
         final command = event['text']?.toString().trim() ?? '';
         if (command.isNotEmpty && mounted) {
-          _input.text = command;
-          _send();
+          if (_sending) {
+            _queuedVoiceCommand = command;
+          } else {
+            _input.text = command;
+            _send();
+          }
         }
       }
     });
@@ -140,6 +145,7 @@ class _AiChatPageState extends State<AiChatPage> {
 
     if (_listening) {
       await _voice.stopListening();
+      if (!mounted) return;
     }
     _input.clear();
     widget.onCoreStateChanged?.call(EresCoreState.thinking);
@@ -169,6 +175,12 @@ class _AiChatPageState extends State<AiChatPage> {
     } finally {
       if (mounted) {
         setState(() => _sending = false);
+        final queuedCommand = _queuedVoiceCommand;
+        _queuedVoiceCommand = null;
+        if (queuedCommand != null && queuedCommand.trim().isNotEmpty) {
+          _input.text = queuedCommand.trim();
+          Future<void>.microtask(_send);
+        }
         Future<void>.delayed(const Duration(milliseconds: 850), () {
           if (mounted) widget.onCoreStateChanged?.call(EresCoreState.idle);
         });
