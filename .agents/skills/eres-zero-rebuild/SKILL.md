@@ -6,7 +6,7 @@ description: Mandatory research-first, clean architecture and evidence-based imp
 # ERES Zero-based Rebuild
 
 ## Before each phase
-1. Read `docs/ERES_PRODUCT_SPEC.md` and `docs/REBUILD_ZERO_FOUNDATION.md`.
+1. Read `.design/ERES_DESIGN.md` and `docs/REBUILD_ZERO_FOUNDATION.md`.
 2. Inspect the exact current implementation and identify what is reusable, obsolete, or unverified.
 3. Read only the relevant ERES project skills under `.agents/skills/`.
 4. Research current official Flutter and Android documentation for APIs that will be used.
@@ -34,7 +34,11 @@ description: Mandatory research-first, clean architecture and evidence-based imp
 - Use semantic paired light/dark tokens.
 - Build from constraints, not specific device model dimensions.
 - Support system text scaling, TalkBack semantics, safe areas and keyboard insets.
+- Centralize motion duration, curve, and offset tokens; do not scatter arbitrary timings.
 - Motion must have a real state trigger, an owner, interruption behavior and reduced-motion equivalent.
+- Use implicit Flutter animation for simple state changes and explicit controllers for sequenced/continuous motion.
+- Test animation lifecycle, repeated taps, navigation interruption, and controller disposal.
+- Maintain a motion inventory that lists element, trigger, true app state, semantics, and reduced-motion behavior.
 - Avoid expensive blur/particles until measured on target Android hardware.
 - Never imply a microphone, AI request or task is active unless its service confirms it.
 
