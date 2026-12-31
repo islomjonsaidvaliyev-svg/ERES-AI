@@ -25,7 +25,6 @@ class _AiChatPageState extends State<AiChatPage> {
   bool _loading = true;
   bool _sending = false;
   bool _listening = false;
-  bool _voiceAvailable = false;
   String? _error;
 
   @override
@@ -74,7 +73,6 @@ class _AiChatPageState extends State<AiChatPage> {
         },
       );
       if (!mounted) return;
-      _voiceAvailable = available;
       if (!available) {
         setState(() => _error = 'Bu qurilmada nutqni tanish xizmati topilmadi.');
         return;
