@@ -1,5 +1,6 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
+import '../../features/chat/models/chat_message.dart';
 
 class AiService {
   AiService({FlutterSecureStorage? storage})
@@ -22,10 +23,13 @@ class AiService {
 
   Future<void> deleteApiKey() => _storage.delete(key: _apiKeyName);
 
-  Future<String> generateReply(String prompt) async {
+  Future<String> generateReply(List<ChatMessage> conversation) async {
     final apiKey = await _storage.read(key: _apiKeyName);
     if (apiKey == null || apiKey.trim().isEmpty) {
       throw StateError('Gemini API kaliti sozlamalarda kiritilmagan.');
+    }
+    if (conversation.isEmpty) {
+      throw ArgumentError('Conversation cannot be empty.');
     }
 
     final model = GenerativeModel(
@@ -37,7 +41,18 @@ class AiService {
       ),
     );
 
-    final response = await model.generateContent([Content.text(prompt)]);
+    // Send recent turns so ERES can respond with conversational context.
+    final recentTurns = conversation.length > 20
+        ? conversation.sublist(conversation.length - 20)
+        : conversation;
+    final contents = recentTurns.map((message) {
+      return Content(
+        message.isUser ? 'user' : 'model',
+        [TextPart(message.text)],
+      );
+    }).toList();
+
+    final response = await model.generateContent(contents);
     final text = response.text?.trim();
     if (text == null || text.isEmpty) {
       throw StateError('AI javob qaytarmadi. Qayta urinib ko‘ring.');
