@@ -45,7 +45,6 @@ void main() {
     expect(settings.voiceAnimation, isFalse);
     expect(settings.preferredBrain, 'cloud');
   });
-}
 
   test('conversation memory persists and clears locally', () async {
     final memory = EresMemoryService();
@@ -60,3 +59,4 @@ void main() {
     await memory.clear();
     expect(await memory.load(), isEmpty);
   });
+}
