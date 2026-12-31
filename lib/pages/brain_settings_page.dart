@@ -84,6 +84,9 @@ class _BrainSettingsPageState extends State<BrainSettingsPage> {
       final reply = await widget.service.send(
         brain: 'cloud',
         prompt: 'ERES ulanish testi. Faqat “Ulanish muvaffaqiyatli” deb javob bering.',
+        history: const [
+          {'role': 'user', 'text': 'ERES ulanish testi. Faqat “Ulanish muvaffaqiyatli” deb javob bering.'},
+        ],
       );
       if (!mounted) return;
       setState(() => cloudTestStatus = reply.isNotEmpty
