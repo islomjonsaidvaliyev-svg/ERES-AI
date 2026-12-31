@@ -153,7 +153,6 @@ class EresVoiceService : Service() {
                             commandMode = true
                             commandStartedAt = SystemClock.elapsedRealtime()
                             replaceRecognizer(null)
-                            recognizer = Recognizer(model, SAMPLE_RATE.toFloat())
                             emit("wake", "ERES uyg‘ondi. Buyruqni ayting.")
                             updateNotification("ERES uyg‘ondi — buyruqni ayting")
                         }
