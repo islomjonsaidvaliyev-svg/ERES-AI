@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:eres/main.dart';
 import 'package:eres/services/eres_settings.dart';
 import 'package:eres/services/eres_memory_service.dart';
+import 'package:eres/services/eres_task_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -60,3 +61,14 @@ void main() {
     expect(await memory.load(), isEmpty);
   });
 }
+
+
+  test('local tasks can be added, completed and deleted', () async {
+    final service = EresTaskService();
+    final task = await service.add('Sinov vazifasi');
+    expect((await service.load()).single.title, 'Sinov vazifasi');
+    await service.setDone(task.id, true);
+    expect((await service.load()).single.done, isTrue);
+    await service.delete(task.id);
+    expect(await service.load(), isEmpty);
+  });
