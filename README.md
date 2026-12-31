@@ -181,6 +181,7 @@ The rebuild is being developed on the `rebuild/eres-v2-foundation` branch. The e
 - [Toolchain setup](docs/ERES_TOOLCHAIN_SETUP.md)
 - [Agent Skills index](docs/ERES_SKILL_INDEX.md)
 - [Phase 0 audit status](docs/ERES_REBUILD_STATUS.md)
+- [File cleanup audit](docs/ERES_FILE_CLEANUP_AUDIT.md)
 
 Check the local environment with `bash tool/eres_doctor.sh`. Run the configured local validation with `bash tool/verify.sh` when Flutter and the Android SDK are available.
 
