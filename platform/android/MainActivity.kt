@@ -84,6 +84,16 @@ class MainActivity : FlutterActivity(), RecognitionListener, TextToSpeech.OnInit
                     if (EresCompanionService.isRunning) startService(Intent(this, EresCompanionService::class.java).setAction(EresCompanionService.ACTION_REFRESH))
                     result.success(null)
                 }
+                "updateLiveIslandStatus" -> {
+                    if (EresCompanionService.isRunning) {
+                        val status = call.argument<String>("status") ?: "Tayyor"
+                        val update = Intent(this, EresCompanionService::class.java)
+                            .setAction(EresCompanionService.ACTION_UPDATE)
+                            .putExtra(EresCompanionService.EXTRA_STATUS, status)
+                        startService(update)
+                    }
+                    result.success(null)
+                }
                 "requestNotifications" -> {
                     if (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) result.success("granted")
                     else {
