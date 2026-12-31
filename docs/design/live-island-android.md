@@ -42,3 +42,35 @@ Provide a compact, glanceable ERES surface while the main app is minimized, so u
 - Force stop and permission revocation produce honest stopped/unavailable states.
 - Test on supported Android versions and at least one physical device, including battery saver and screen-off cases.
 - Verify TalkBack labels, large text, cutouts, contrast, and reduced motion.
+
+
+## Live Agent interaction model
+
+### Agent states and animation
+- Idle: calm low-motion orb.
+- Listening: animated audio waveform/ring while an explicitly started microphone session is active.
+- Thinking: restrained rotating/pulsing indicator while a request is processing.
+- Speaking: synchronized or approximate voice-output pulse; never imply audio is playing when it is not.
+- Acting: task progress and current approved step.
+- Waiting for approval: distinct paused state with a clear review action.
+- Paused, Offline, Error, Stopped: truthful status with recovery action where possible.
+- Respect Android reduced-motion and system animation settings; always pair animation with readable status text.
+
+### Voice session behavior
+- The user starts voice mode while ERES is visible; after microphone permission and a visible ongoing notification are established, the active session may continue while minimized where Android permits.
+- Provide a persistent microphone indicator and one-tap Mute, Pause and End controls in the overlay/notification.
+- A passive always-listening wake-word mode is not guaranteed and must not be promised. Android restricts starting microphone foreground services from the background; on modern Android versions microphone access is subject to while-in-use rules.
+- Do not capture audio when voice mode is off. Do not auto-restart microphone capture after Force stop or permission revocation.
+
+### Screen understanding and device actions
+- Accessibility-based actions require the user to explicitly enable the service in Android Settings. Use only capabilities that are appropriate for the app's declared accessibility purpose and current Android/Google Play policy.
+- Support only exposed, permitted UI actions; secure system surfaces, protected content, and some third-party app screens may be unavailable.
+- Screen capture, when offered, uses Android MediaProjection with the system consent flow. Explain what is captured and provide a visible stop control.
+- Before consequential actions (sending, posting, deleting, purchasing, changing security settings, or sharing data), show the exact action/target and require user approval.
+- Never claim unrestricted or complete control over every screen or every app.
+
+### Meaning of “closed”
+- Minimized / moved to background: active supported session can continue with foreground notification and optional overlay.
+- Swiped away from Recents: behavior is device/vendor-dependent; ongoing foreground work may continue, but must be tested.
+- Force stop: Android stops app work; Live Agent, microphone and overlay actions stop until the user launches ERES again.
+- Process reclaimed / battery saver: the system may stop work; restore only through permitted user-visible flows and report the interruption honestly.
