@@ -20,7 +20,6 @@ void main() {
     testWidgets('boots Home and exposes the idle Core semantics',
         (tester) async {
       final semantics = tester.ensureSemantics();
-      addTearDown(semantics.dispose);
       await tester.pumpWidget(const EresApp());
       await tester.pump(const Duration(milliseconds: 900));
 
@@ -32,17 +31,17 @@ void main() {
         ),
         findsOneWidget,
       );
+      semantics.dispose();
     });
 
     testWidgets('reduced-motion preference renders the Core without pulsing',
         (tester) async {
       final semantics = tester.ensureSemantics();
-      addTearDown(semantics.dispose);
       await tester.pumpWidget(
         const MaterialApp(
-          home: const MediaQuery(
-            data: const MediaQueryData(disableAnimations: true),
-            child: const EresCoreOrb(),
+          home: MediaQuery(
+            data: MediaQueryData(disableAnimations: true),
+            child: EresCoreOrb(),
           ),
         ),
       );
@@ -54,6 +53,7 @@ void main() {
         ),
         findsOneWidget,
       );
+      semantics.dispose();
     });
   });
 }
