@@ -24,5 +24,27 @@ void main() {
     expect(find.text('Xotira'), findsOneWidget);
     expect(find.text('Eslatmalar'), findsOneWidget);
     expect(find.text('AI Chat'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('KUNLIK YORDAMCHILAR'), 220);
+    expect(find.text('Daily Planner'), findsOneWidget);
+    expect(find.text('Focus Timer'), findsOneWidget);
+    expect(find.text('Quick Tools'), findsOneWidget);
+
+    await tester.tap(find.text('Daily Planner'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bugungi rejangiz'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('Focus Timer'), 220);
+    await tester.tap(find.text('Focus Timer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Boshlash'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('Quick Tools'), 220);
+    await tester.tap(find.text('Quick Tools'));
+    await tester.pumpAndSettle();
+    expect(find.text('HISOB-KITOB'), findsOneWidget);
   });
 }

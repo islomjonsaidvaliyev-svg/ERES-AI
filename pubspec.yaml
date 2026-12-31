@@ -1,7 +1,7 @@
 name: eres_ai
 description: ERES — an animated AI assistant for Android, built with Flutter.
 publish_to: "none"
-version: 0.5.0+5
+version: 0.6.0+6
 
 environment:
   sdk: ">=3.4.0 <4.0.0"

@@ -6,7 +6,7 @@ ERES is an Android-first personal AI assistant built with Flutter and Dart.
 
 - Flutter / Material 3 application shell.
 - Animated ERES orb drawn with a Flutter custom painter.
-- Redesigned animated Home dashboard with direct access to AI Chat, Vision AI, App Control, Memory Timeline, local Reminders, and Background Voice.
+- Redesigned animated Home dashboard with direct access to AI Chat, Vision AI, App Control, Memory Timeline, local Reminders, Background Voice, Daily Planner, Focus Timer, and Quick Tools.
 - Google Gemini chat integration using the `google_generative_ai` package.
 - Secure on-device API-key storage using `flutter_secure_storage`.
 - Local chat history persistence using `shared_preferences`.
@@ -46,7 +46,7 @@ flutter build apk --release
 
 ## Current limitations
 
-The Gemini text-chat, basic voice input/output, and local Android action paths are implemented in source but still require a successful CI build and real-device verification. Speech recognition uses the device's available speech service; supported languages and offline availability depend on Android and installed speech services. Voice capture starts only after the user taps the microphone. Contact search requires the user to grant Contacts permission. ERES local reminders use Android notifications and approximate-time scheduling; notification permission and battery policies may affect delivery. Persistent cross-session assistant memory, web-connected answer retrieval, advanced agent tools, and full Android device automation are not implemented. The current Agents screen is a UI preview, not an active autonomous agent system.
+The Gemini text-chat, basic voice input/output, and local Android action paths are implemented in source but still require a successful CI build and real-device verification. Speech recognition uses the device's available speech service; supported languages and offline availability depend on Android and installed speech services. Voice capture starts only after the user taps the microphone. Contact search requires the user to grant Contacts permission. ERES local reminders use Android notifications and approximate-time scheduling; notification permission and battery policies may affect delivery. Persistent cross-session assistant memory, web-connected answer retrieval, advanced agent tools, and full Android device automation are not implemented. The Focus Timer currently runs in the app UI and does not promise background notifications. The current Agents screen is a UI preview, not an active autonomous agent system.
 
 ## Voice setup and privacy
 
@@ -157,3 +157,11 @@ Useful upstream projects:
 - **ERES Vision:** kamera yoki galereyadan tanlangan rasmni Gemini Vision orqali tahlil qilish. Rasm tahlil uchun Gemini API provideriga yuboriladi.
 - **Memory Timeline:** foydalanuvchi qo‘lda kiritgan xotiralarni SharedPreferences ichida mahalliy saqlash, sana bo‘yicha ko‘rish va o‘chirish.
 - Android release build uchun compileSdk 37 va core library desugaring sozlamalari build tayyorlash skriptiga qo‘shildi.
+
+
+## ERES 0.6.0 — productivity tools
+
+- **Daily Planner:** create, complete, and delete daily tasks. The task list is stored locally on the device with SharedPreferences.
+- **Focus Timer:** 15/25/45-minute focus sessions, 5-minute breaks, pause, resume, and reset controls. The countdown is app-screen functionality; background alarm delivery is not included.
+- **Quick Tools:** on-device calculator with addition, subtraction, multiplication, division, percentage, sign toggle, decimal input, and copy-result action.
+- The three tools work without a Gemini API key and are accessible from the Home dashboard.

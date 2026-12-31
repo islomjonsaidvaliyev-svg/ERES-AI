@@ -5,6 +5,9 @@ import 'features/control/app_control_page.dart';
 import 'features/memory/memory_page.dart';
 import 'features/vision/vision_page.dart';
 import 'features/voice/background_voice_card.dart';
+import 'features/planner/daily_planner_page.dart';
+import 'features/focus/focus_timer_page.dart';
+import 'features/tools/quick_tools_page.dart';
 import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
 
@@ -169,6 +172,18 @@ class HomePage extends StatelessWidget {
   final VoidCallback onOpenControl;
   final VoidCallback onOpenMemory;
 
+  void _openPlanner(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const DailyPlannerPage()));
+  }
+
+  void _openFocus(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const FocusTimerPage()));
+  }
+
+  void _openTools(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const QuickToolsPage()));
+  }
+
   void _openVision(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const VisionPage()),
@@ -261,7 +276,7 @@ class HomePage extends StatelessWidget {
         Row(
           children: [
             const Expanded(child: Text('TEZKOR FUNKSIYALAR', style: TextStyle(fontSize: 13, letterSpacing: 1.1, fontWeight: FontWeight.w900, color: ink))),
-            Text('5 TA ASOSIY MODUL', style: TextStyle(fontSize: 9, letterSpacing: .8, color: blue, fontWeight: FontWeight.w800)),
+            Text('8 TA MODUL', style: TextStyle(fontSize: 9, letterSpacing: .8, color: blue, fontWeight: FontWeight.w800)),
           ],
         ),
         const SizedBox(height: 12),
@@ -282,6 +297,16 @@ class HomePage extends StatelessWidget {
         ),
         const SizedBox(height: 11),
         ActionTile(icon: Icons.forum_rounded, title: 'AI Chat', subtitle: 'ERES bilan suhbatni boshlash', onTap: onOpenChat),
+        const SizedBox(height: 22),
+        const Text('KUNLIK YORDAMCHILAR', style: TextStyle(fontSize: 13, letterSpacing: 1.1, fontWeight: FontWeight.w900, color: ink)),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(child: ActionTile(icon: Icons.event_note_rounded, title: 'Daily Planner', subtitle: 'Kunlik vazifalar', onTap: () => _openPlanner(context))),
+          const SizedBox(width: 11),
+          Expanded(child: ActionTile(icon: Icons.timer_rounded, title: 'Focus Timer', subtitle: 'Diqqat va tanaffus', onTap: () => _openFocus(context))),
+        ]),
+        const SizedBox(height: 11),
+        ActionTile(icon: Icons.calculate_rounded, title: 'Quick Tools', subtitle: 'Kalkulyator va hisob-kitob', onTap: () => _openTools(context)),
         const SizedBox(height: 20),
         Container(
           padding: const EdgeInsets.all(16),

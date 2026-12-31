@@ -9,6 +9,8 @@ ERES keeps project-specific Agent Skills in .agents/skills/. The files in that d
 | eres-android-security | Authorized Android security review and remediation workflow |
 | eres-flutter-android-tools | Safe Flutter-to-Android device action integration |
 | eres-local-reminders | On-device reminders and notification implementation |
+| eres-ui-motion | Accessible mobile UI motion and background voice state |
+| eres-productivity-tools | Daily Planner, Focus Timer, and Quick Tools implementation and QA |
 | eres-flutter-release-qa | Flutter analysis, tests, APK build, and release verification |
 
 ## Upstream open-source projects reviewed
