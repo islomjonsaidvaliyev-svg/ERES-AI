@@ -24,6 +24,16 @@ class EresNativeBridge {
     }
   }
 
+  static Future<String> requestNotifications() async {
+    try {
+      return await _channel.invokeMethod<String>('requestNotifications') ?? 'unavailable';
+    } on PlatformException {
+      return 'error';
+    } on MissingPluginException {
+      return 'unavailable';
+    }
+  }
+
   static Future<void> openOverlaySettings() async {
     try { await _channel.invokeMethod<void>('openOverlaySettings'); } on PlatformException { }
   }
