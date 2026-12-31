@@ -263,7 +263,7 @@ class HomePage extends StatelessWidget {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.circle, size: 7, color: Color(0xFF54B88A)),
+                      EresStatusPulse(color: Color(0xFF54B88A), size: 7),
                       SizedBox(width: 7),
                       Text('ERES TAYYOR', style: TextStyle(fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800, color: ink)),
                     ],
