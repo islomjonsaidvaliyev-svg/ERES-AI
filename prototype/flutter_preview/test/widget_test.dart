@@ -24,4 +24,34 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byTooltip('Dark rejim'), findsOneWidget);
   });
+
+  testWidgets('AI capability center exposes voice, OCR, screen and cloud settings', (tester) async {
+    await tester.pumpWidget(const EresPreviewApp());
+    await tester.tap(find.text('AI imkoniyatlari va Live Island'));
+    await tester.pumpAndSettle();
+    expect(find.text('ERES diagnostikasi'), findsOneWidget);
+    expect(find.textContaining('GigaAM'), findsOneWidget);
+    expect(find.textContaining('CAM++'), findsOneWidget);
+    expect(find.textContaining('ERES, eshit'), findsOneWidget);
+    expect(find.textContaining('GTCRN'), findsOneWidget);
+    expect(find.textContaining('OCR'), findsOneWidget);
+    expect(find.text('ERES LIVE ISLAND'), findsOneWidget);
+  });
+
+  testWidgets('Live Island settings can be changed in the preview', (tester) async {
+    await tester.pumpWidget(const EresPreviewApp());
+    await tester.tap(find.text('AI imkoniyatlari va Live Island'));
+    await tester.pumpAndSettle();
+    final responseSwitch = tester.widget<SwitchListTile>(
+      find.widgetWithText(SwitchListTile, 'Javob matnini ko‘rsatish'),
+    );
+    expect(responseSwitch.value, isTrue);
+    await tester.tap(find.text('Javob matnini ko‘rsatish'));
+    await tester.pumpAndSettle();
+    final changedSwitch = tester.widget<SwitchListTile>(
+      find.widgetWithText(SwitchListTile, 'Javob matnini ko‘rsatish'),
+    );
+    expect(changedSwitch.value, isFalse);
+  });
+
 }
