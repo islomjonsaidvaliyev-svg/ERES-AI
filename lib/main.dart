@@ -283,7 +283,7 @@ class _EresHomeState extends State<EresHome> {
       )),
       const SizedBox(height: 22),
       Center(child: Column(children: [
-        EresOrb(state: listening ? 'listening' : sending || preparingVoice ? 'thinking' : 'idle'),
+        EresOrb(state: listening ? 'listening' : sending ? 'thinking' : 'idle'),
         const SizedBox(height: 10),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 220),
@@ -580,20 +580,53 @@ class EresOrb extends StatefulWidget {
   State<EresOrb> createState() => _EresOrbState();
 }
 class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
-  late final controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 3400))..repeat();
+  late final controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3400),
+  );
+
+  bool get _isActive => widget.state == 'listening' || widget.state == 'thinking';
+
   @override
-  void dispose() { controller.dispose(); super.dispose(); }
+  void initState() {
+    super.initState();
+    if (_isActive) controller.repeat();
+  }
+
+  @override
+  void didUpdateWidget(covariant EresOrb oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_isActive && !controller.isAnimating) {
+      controller.repeat();
+    } else if (!_isActive && controller.isAnimating) {
+      controller.stop();
+      controller.value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final reduced = MediaQuery.disableAnimationsOf(context);
-    return SizedBox(width: 184, height: 184, child: AnimatedBuilder(
-      animation: controller,
-      builder: (context, _) {
-        final phase = reduced ? 0.0 : controller.value * 6.283;
-        final pulse = reduced ? 1.0 : 1 + .025 * (0.5 + .5 * (phase == 0 ? 0 : math.sin(phase)));
-        return CustomPaint(painter: _OrbPainter(phase, pulse, widget.state));
-      },
-    ));
+    return SizedBox(
+      width: 184,
+      height: 184,
+      child: AnimatedBuilder(
+        animation: controller,
+        builder: (context, _) {
+          final phase = reduced ? 0.0 : controller.value * 6.283;
+          final pulse = reduced
+              ? 1.0
+              : 1 + .025 * (0.5 + .5 * (phase == 0 ? 0 : math.sin(phase)));
+          return CustomPaint(painter: _OrbPainter(phase, pulse, widget.state));
+        },
+      ),
+    );
   }
 }
 class _OrbPainter extends CustomPainter {
