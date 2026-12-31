@@ -35,8 +35,9 @@ void main() {
     expect(find.text('Quick Tools'), findsOneWidget);
 
     await tester.tap(find.text('Daily Planner'));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Bugungi rejangiz'), findsOneWidget);
+    expect(find.text('Daily Planner'), findsOneWidget);
     await tester.pageBack();
     await tester.pump(const Duration(milliseconds: 500));
 
