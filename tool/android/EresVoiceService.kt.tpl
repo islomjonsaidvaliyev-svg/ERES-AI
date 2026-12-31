@@ -149,7 +149,7 @@ class EresVoiceService : Service() {
 
                     if (!commandMode) {
                         val normalized = text.lowercase()
-                        if (normalized.contains("eres") || normalized.contains("hey")) {
+                        if (normalized == "hey eres" || normalized == "eres") {
                             commandMode = true
                             commandStartedAt = SystemClock.elapsedRealtime()
                             replaceRecognizer(null)
@@ -292,8 +292,8 @@ class EresVoiceService : Service() {
         }
         val notification = builder
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
-            .setContentTitle("ERES — fon ovozli boshqaruv")
-            .setContentText("O‘zbekcha offline model tayyorlanmoqda")
+            .setContentTitle("ERES VOICE — MIKROFON FAOL")
+            .setContentText("Ovoz xizmati yoqilgan · “Hey ERES” kutilmoqda")
             .setOngoing(true)
             .setCategory(Notification.CATEGORY_SERVICE)
             .setContentIntent(openPending)
@@ -330,7 +330,7 @@ class EresVoiceService : Service() {
         notificationManager.notify(
             NOTIFICATION_ID,
             builder.setSmallIcon(android.R.drawable.ic_btn_speak_now)
-                .setContentTitle("ERES — fon ovozli boshqaruv")
+                .setContentTitle("ERES VOICE — MIKROFON FAOL")
                 .setContentText(message)
                 .setOngoing(true)
                 .addAction(android.R.drawable.ic_menu_close_clear_cancel, "STOP", stopIntent)
