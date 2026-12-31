@@ -58,6 +58,12 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {
+                        "openSettings" -> {
+                            val action = call.argument<String>("action")?.trim().orEmpty()
+                            require(action.startsWith("android.settings.")) { "Sozlama amali noto‘g‘ri." }
+                            launchIfAvailable(Intent(action))
+                            result.success(true)
+                        }
                         "setAlarm" -> {
                             val hour = call.argument<Int>("hour") ?: error("Soat ko‘rsatilmagan")
                             val minute = call.argument<Int>("minute") ?: 0
