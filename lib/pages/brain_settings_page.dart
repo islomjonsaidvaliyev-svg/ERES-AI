@@ -19,6 +19,8 @@ class _BrainSettingsPageState extends State<BrainSettingsPage> {
   bool loading = true;
   bool saving = false;
   bool obscureKey = true;
+  bool testingLocal = false;
+  String localTestStatus = 'Hali tekshirilmagan';
 
   @override
   void initState() {
@@ -35,6 +37,36 @@ class _BrainSettingsPageState extends State<BrainSettingsPage> {
     cloudModel.text = config.cloudModel;
     cloudKey.text = config.cloudApiKey;
     setState(() => loading = false);
+  }
+
+  Future<void> _testLocal() async {
+    setState(() { testingLocal = true; localTestStatus = 'Ulanish tekshirilmoqda…'; });
+    try {
+      await widget.service.saveConfig(EresBrainConfig(
+        localUrl: localUrl.text,
+        localModel: localModel.text,
+        cloudUrl: cloudUrl.text,
+        cloudModel: cloudModel.text,
+        cloudApiKey: cloudKey.text.trim(),
+      ));
+      final models = await widget.service.getLocalModels();
+      if (!mounted) return;
+      final selectedAvailable = models.any((model) =>
+          model == localModel.text.trim() ||
+          model.startsWith('${localModel.text.trim()}:'));
+      setState(() {
+        localTestStatus = models.isEmpty
+            ? 'Ollama ishlayapti, lekin model o‘rnatilmagan.'
+            : selectedAvailable
+                ? 'Ulandi. ${models.length} ta model topildi; tanlangan model mavjud.'
+                : 'Ulandi. Modellar: ${models.join(', ')}. Tanlangan model ro‘yxatda yo‘q.';
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => localTestStatus = 'Ulanmadi: $error');
+    } finally {
+      if (mounted) setState(() => testingLocal = false);
+    }
   }
 
   Future<void> _save() async {
@@ -85,6 +117,15 @@ class _BrainSettingsPageState extends State<BrainSettingsPage> {
                   TextField(controller: localUrl, decoration: const InputDecoration(labelText: 'Local server URL', hintText: 'http://127.0.0.1:11434')),
                   const SizedBox(height: 10),
                   TextField(controller: localModel, decoration: const InputDecoration(labelText: 'Local model', hintText: 'qwen2.5:1.5b')),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: testingLocal ? null : _testLocal,
+                    icon: testingLocal
+                        ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                        : const Icon(Icons.wifi_tethering),
+                    label: const Text('Local serverni tekshirish'),
+                  ),
+                  Text(localTestStatus, style: Theme.of(context).textTheme.bodySmall),
                   const SizedBox(height: 24),
                   Text('Cloud AI · OpenAI-compatible', style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 6),
