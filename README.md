@@ -148,3 +148,12 @@ Useful upstream projects:
 - [mobsfscan](https://github.com/MobSF/mobsfscan) — source-level Android/iOS security checks for Kotlin, Java and Android XML.
 - [OSV-Scanner](https://github.com/google/osv-scanner) — known dependency vulnerability scanning, including Dart ecosystem support.
 - [Gitleaks](https://github.com/gitleaks/gitleaks) — exposed secret detection in Git history.
+
+
+## ERES 0.4.0 — yangi modullar
+
+- **Animated Avatar:** Home ekranida Flutter CustomPainter orqali chizilgan, yengil idle animatsiyali 2.5D cartoon avatar.
+- **App Control:** qo‘llab-quvvatlanadigan Android ilovalarini foydalanuvchi bosishi bilan ochish. Qurilmada mavjud bo‘lmagan ilova haqida xatolik ko‘rsatiladi.
+- **ERES Vision:** kamera yoki galereyadan tanlangan rasmni Gemini Vision orqali tahlil qilish. Rasm tahlil uchun Gemini API provideriga yuboriladi.
+- **Memory Timeline:** foydalanuvchi qo‘lda kiritgan xotiralarni SharedPreferences ichida mahalliy saqlash, sana bo‘yicha ko‘rish va o‘chirish.
+- Android release build uchun compileSdk 37 va core library desugaring sozlamalari build tayyorlash skriptiga qo‘shildi.
