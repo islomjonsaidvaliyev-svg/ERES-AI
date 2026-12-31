@@ -6,6 +6,8 @@ import android.content.Intent
 import android.app.SearchManager
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.provider.ContactsContract
+import android.provider.CalendarContract
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -99,6 +101,47 @@ class MainActivity : FlutterActivity() {
                             require(number.isNotEmpty()) { "Telefon raqami kiritilmagan." }
                             val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Uri.encode(number)))
                                 .putExtra("sms_body", body)
+                            launchIfAvailable(intent)
+                            result.success(true)
+                        }
+                        "findContacts" -> {
+                            val query = call.argument<String>("query")?.trim().orEmpty()
+                            require(query.isNotEmpty()) { "Kontakt nomi kiritilmagan." }
+                            val matches = mutableListOf<Map<String, String>>()
+                            val projection = arrayOf(
+                                ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                                ContactsContract.CommonDataKinds.Phone.NUMBER
+                            )
+                            contentResolver.query(
+                                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                                projection,
+                                "${ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME} LIKE ?",
+                                arrayOf("%$query%"),
+                                ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME + " ASC"
+                            )?.use { cursor ->
+                                val nameIndex = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
+                                val numberIndex = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
+                                while (cursor.moveToNext()) {
+                                    val name = cursor.getString(nameIndex).orEmpty()
+                                    val number = cursor.getString(numberIndex).orEmpty()
+                                    if (number.isNotBlank()) matches.add(mapOf("name" to name, "number" to number))
+                                }
+                            }
+                            result.success(matches)
+                        }
+                        "createCalendarEvent" -> {
+                            val title = call.argument<String>("title")?.trim().orEmpty()
+                            val description = call.argument<String>("description")?.trim().orEmpty()
+                            val begin = call.argument<Long>("beginMillis") ?: error("Boshlanish vaqti yo‘q.")
+                            val end = call.argument<Long>("endMillis") ?: error("Tugash vaqti yo‘q.")
+                            require(title.isNotEmpty()) { "Tadbir nomi bo‘sh." }
+                            val intent = Intent(Intent.ACTION_INSERT).apply {
+                                data = CalendarContract.Events.CONTENT_URI
+                                putExtra(CalendarContract.Events.TITLE, title)
+                                putExtra(CalendarContract.Events.DESCRIPTION, description)
+                                putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, begin)
+                                putExtra(CalendarContract.EXTRA_EVENT_END_TIME, end)
+                            }
                             launchIfAvailable(intent)
                             result.success(true)
                         }
