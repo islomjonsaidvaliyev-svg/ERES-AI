@@ -13,7 +13,7 @@ ERES is an Android-first personal AI assistant built with Flutter and Dart.
 - Recent conversation turns are sent to Gemini for contextual replies.
 - Push-to-talk speech input using the Android speech recognition service.
 - Text-to-speech playback for individual ERES replies.
-- Local Android actions that do not need an AI API key: open supported apps, launch web search, prepare an alarm in the system Clock app, open the phone dialer, and prepare an SMS in the user's messaging app.
+- Local Android actions that do not need an AI API key: open supported apps, launch web search, prepare an alarm in Clock, create a Calendar event draft, search contacts after runtime permission, open the phone dialer, and prepare an SMS draft.
 - GitHub Actions workflow for analysis, tests, and Android APK artifact generation.
 
 ## Configure Gemini
@@ -46,7 +46,7 @@ flutter build apk --release
 
 ## Current limitations
 
-The Gemini text-chat, basic voice input/output, and local Android action paths are implemented in source but still need a successful build and real-device verification. Speech recognition uses the device's available speech service; supported languages and offline availability depend on Android and installed speech services. Voice capture starts only after the user taps the microphone. Persistent cross-session assistant memory, web-connected answer retrieval, advanced agent tools, contact-name resolution, and full Android device automation are not implemented. The current Agents screen is a UI preview, not an active autonomous agent system.
+The Gemini text-chat, basic voice input/output, and local Android action paths are implemented in source but still require a successful CI build and real-device verification. Speech recognition uses the device's available speech service; supported languages and offline availability depend on Android and installed speech services. Voice capture starts only after the user taps the microphone. Contact search requires the user to grant Contacts permission; Calendar reminders currently open the system event form and require the user to save it. Persistent cross-session assistant memory, web-connected answer retrieval, advanced agent tools, and full Android device automation are not implemented. The current Agents screen is a UI preview, not an active autonomous agent system.
 
 ## Voice setup and privacy
 
@@ -68,9 +68,9 @@ Do not commit API keys, signing keys, passwords, or personal tokens. Use secure 
 
 ## Background voice assistant (Android)
 
-The Android build now prepares a native Vosk-based voice foreground service through `tool/prepare_android.py`.
+The Android build generates a native Vosk-based voice foreground service through `tool/prepare_android.py`. This is an experimental, opt-in path rather than a guaranteed always-on assistant.
 
-- Wake phrase candidate: **“Hey ERES”** (Uzbek acoustic model; recognition still requires physical-device validation).
+- Wake phrase candidate: **“Hey ERES”** using a Vosk phrase grammar over the Uzbek model. This is not a dedicated trained wake-word model and is not yet validated on a physical phone.
 - First-use model download: approximately **51 MB**, downloaded once to the app's private files directory.
 - Recognition: Vosk Uzbek small model, processed locally on the phone.
 - Background mode: user must enable it from Settings while ERES is visible and grant microphone + notification permissions.
@@ -81,7 +81,7 @@ The Android build now prepares a native Vosk-based voice foreground service thro
 
 ### Current milestone boundary
 
-This milestone implements the Android foreground service, offline Uzbek model download, wake-phrase/command recognition pipeline, and Flutter controls. It does **not yet** execute recognized commands or provide a full Gemini voice conversation while the Flutter UI is closed. Those require the next integration phase and device testing. The phrase “Hey ERES” must be validated on real devices; if the Uzbek acoustic model does not reliably recognize it, we will train or integrate a dedicated wake-word model rather than silently substituting a different phrase.
+This milestone contains the Android foreground service, offline Uzbek model download, phrase-grammar/command recognition pipeline, and Flutter controls. It does **not** guarantee recognition while the app is backgrounded, execute every command from every app state, or provide a full Gemini voice conversation while the Flutter UI is closed. Background command delivery is currently handled when Chat is active or reopened. The phrase “Hey ERES” must be validated on real devices; if the Uzbek acoustic model does not reliably recognize it, a separately licensed dedicated model is required.
 
 ### Android generation
 
