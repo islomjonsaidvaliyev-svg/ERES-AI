@@ -1,6 +1,6 @@
 # Stage 1 — Design Acceptance & Verification
 
-Status: NOT PASSED — documentation-only review is possible until Flutter UI exists.
+Status: NOT PASSED — specification is documented; visual and device evidence is still required.
 Branch: `rebuild/eres-v2-zero`
 
 ## Scope
@@ -9,16 +9,23 @@ Stage 1 validates design decisions and implementation-ready specifications. It d
 ## Acceptance matrix
 | Area | Required evidence | Current result |
 |---|---|---|
-| Design tokens | semantic color, typography, spacing, radius, elevation tokens documented | Pending repository audit |
-| Light/dark themes | paired semantic mappings; no raw color scattered through components | Pending repository audit |
-| Contrast | text, icons, controls, focus, disabled and error states meet WCAG 2.2 AA targets (4.5:1 normal text; 3:1 large text and meaningful UI graphics) | Not measured |
-| Adaptive Android | compact phone layouts, insets, keyboard, orientation and larger screens specified | Pending visual prototype |
-| Orb | all eight states, truthful state source, labels and transition rules | Motion specification added; runtime not built |
-| Home | widget add/remove/reorder/resize rules and empty/loading/error states | Pending visual prototype |
-| Motion | global tokens, component inventory, lifecycle, reduced-motion behavior and performance constraints | Motion specification added |
-| Accessibility | semantics, touch targets, focus order, text scaling, contrast and reduced motion | Not verified on UI |
-| Visual QA | screenshots on representative Android sizes, light/dark review | Not possible before UI |
+| Creative direction | Product principles, visual direction, Home hierarchy and Orb art direction | Documented; owner review pending |
+| Design tokens | Semantic color, typography, spacing, radius and elevation tokens | Documented in `docs/design/design-system.md` |
+| Light/dark themes | Paired semantic mappings; no raw color scattered through components | Mappings documented; UI not implemented |
+| Contrast | Text, icons, controls, focus, disabled and error states meet WCAG 2.2 AA targets | Six palette anchor pairs calculated; full UI pairings not measured |
+| Adaptive Android | Compact phone layouts, insets, keyboard, orientation and larger screens specified | Rules documented; visual/device review pending |
+| Orb | All eight states, truthful state source, labels and transition rules | Motion specification documented; runtime not built |
+| Home | Widget add/remove/reorder/resize rules and empty/loading/error states | Information architecture documented; prototype pending |
+| Motion | Global tokens, component inventory, lifecycle, reduced-motion behavior and performance constraints | Motion specification documented; runtime not built |
+| Accessibility | Semantics, touch targets, focus order, text scaling, contrast and reduced motion | Requirements documented; not verified on UI |
+| Visual QA | Screenshots on representative Android sizes, light/dark review | Pending visual prototype |
 | Build/test | Flutter analyze, unit/widget/golden tests on actual source | Not applicable before scaffold |
+
+## Evidence recorded
+- Creative direction: `docs/design/creative-direction.md`
+- Semantic design tokens: `docs/design/design-system.md`
+- Motion specification: `docs/design/motion-system.md`
+- This acceptance matrix: `docs/qa/stage-1-acceptance.md`
 
 ## Required design review cases
 1. Light and dark theme: primary/secondary surfaces, text, borders, focus, disabled, success, warning, error.
@@ -30,8 +37,9 @@ Stage 1 validates design decisions and implementation-ready specifications. It d
 7. Interaction: pressed, focused, disabled, loading, success and failure states.
 
 ## Stage 1 exit criteria
+- [ ] Project owner reviews and accepts the creative direction.
 - [ ] Design token inventory reviewed and internally consistent.
-- [ ] Contrast measurements recorded for both themes.
+- [ ] Contrast measurements recorded for both themes and actual UI pairings.
 - [ ] Orb storyboard and Home visual prototype reviewed at phone size.
 - [ ] Adaptive and accessibility review completed.
 - [ ] Motion spec reviewed and accepted.
