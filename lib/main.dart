@@ -54,6 +54,19 @@ class EresShell extends StatefulWidget {
 
 class _EresShellState extends State<EresShell> {
   int selected = 0;
+  String? _pendingChatPrompt;
+
+  void _openChatWithPrompt(String prompt) {
+    setState(() {
+      _pendingChatPrompt = prompt;
+      selected = 1;
+    });
+  }
+
+  void _clearPendingPrompt() {
+    if (_pendingChatPrompt == null) return;
+    setState(() => _pendingChatPrompt = null);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,8 +77,9 @@ class _EresShellState extends State<EresShell> {
         onOpenSettings: () => setState(() => selected = 4),
         onOpenControl: () => setState(() => selected = 2),
         onOpenMemory: () => setState(() => selected = 3),
+        onSendCommand: _openChatWithPrompt,
       ),
-      const AiChatPage(),
+      AiChatPage(initialPrompt: _pendingChatPrompt, onInitialPromptConsumed: _clearPendingPrompt),
       const AppControlPage(),
       const MemoryPage(),
       const ProviderSettingsPage(),
