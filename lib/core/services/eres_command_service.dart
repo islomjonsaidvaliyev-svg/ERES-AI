@@ -262,19 +262,6 @@ class EresCommandService {
     return '';
   }
 
-  String _extractAfter(String input, List<String> triggers) {
-    for (final trigger in triggers) {
-      final index = input.indexOf(trigger);
-      if (index >= 0) {
-        return input
-            .substring(index + trigger.length)
-            .replaceFirst(RegExp(r'^[ :,-]+'), '')
-            .trim();
-      }
-    }
-    return '';
-  }
-
   String _extractObject(String input) {
     for (final phrase in [
       'kalit qayerda',
