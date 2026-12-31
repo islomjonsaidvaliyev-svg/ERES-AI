@@ -352,11 +352,11 @@ class _EresHomeState extends State<EresHome> {
         childAspectRatio: 1.8,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
-        children: const [
-          _QuickCard(icon: Icons.graphic_eq, title: 'Ovoz', detail: 'Sozlash kerak'),
-          _QuickCard(icon: Icons.bubble_chart, title: 'Live Island', detail: 'Native bosqichda'),
-          _QuickCard(icon: Icons.memory, title: 'Xotira', detail: 'Mahalliy sozlama'),
-          _QuickCard(icon: Icons.security, title: 'Xavfsizlik', detail: 'Tasdiqlash yoqilgan'),
+        children: [
+          _QuickCard(icon: Icons.graphic_eq, title: 'Ovoz', detail: 'Offline Whisper', onTap: _startVoiceInput),
+          _QuickCard(icon: Icons.bubble_chart, title: 'Live Island', detail: 'Boshqarish', onTap: () => setState(() => tab = 1)),
+          _QuickCard(icon: Icons.memory, title: 'Xotira', detail: 'Mahalliy suhbatlar', onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => MemoryPage(service: memoryService)))),
+          _QuickCard(icon: Icons.security, title: 'Xavfsizlik', detail: 'Ruxsatlar va test', onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DiagnosticsPage()))),
         ],
       ),
     ],
@@ -649,10 +649,31 @@ class _Tag extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary.withValues(alpha: .12), borderRadius: BorderRadius.circular(20)), child: Padding(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5), child: Text(text, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 10, fontWeight: FontWeight.w800))));
 }
 class _QuickCard extends StatelessWidget {
-  const _QuickCard({required this.icon, required this.title, required this.detail});
-  final IconData icon; final String title; final String detail;
+  const _QuickCard({required this.icon, required this.title, required this.detail, this.onTap});
+  final IconData icon;
+  final String title;
+  final String detail;
+  final VoidCallback? onTap;
   @override
-  Widget build(BuildContext context) => Card(child: Padding(padding: const EdgeInsets.all(12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [Icon(icon, color: Theme.of(context).colorScheme.primary), const SizedBox(height: 7), Text(title, style: const TextStyle(fontWeight: FontWeight.w800)), Text(detail, style: const TextStyle(fontSize: 11))])));
+  Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(height: 7),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+            Text(detail, style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 class _Capability {
   const _Capability(this.name, this.description, this.icon, this.status, this.permission);
