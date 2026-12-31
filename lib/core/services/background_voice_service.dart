@@ -34,6 +34,14 @@ class BackgroundVoiceService {
     await _methods.invokeMethod<void>('stop');
   }
 
+  Future<String?> takePendingCommand() async {
+    try {
+      return await _methods.invokeMethod<String>('takePendingCommand');
+    } on PlatformException {
+      return null;
+    }
+  }
+
   Future<bool> isRunning() async {
     try {
       return await _methods.invokeMethod<bool>('isRunning') ?? false;
