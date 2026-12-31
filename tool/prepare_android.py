@@ -65,6 +65,14 @@ queries = """    <queries>
         <intent>
             <action android:name="android.intent.action.SET_ALARM" />
         </intent>
+        <package android:name="org.telegram.messenger" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.android.chrome" />
+        <package android:name="com.google.android.apps.maps" />
+        <package android:name="com.android.settings" />
+        <package android:name="com.google.android.gm" />
+        <package android:name="com.android.vending" />
+        <package android:name="com.android.camera" />
     </queries>
 """
 if "<queries>" not in content:
