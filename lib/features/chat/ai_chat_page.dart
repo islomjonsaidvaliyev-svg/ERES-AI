@@ -4,6 +4,7 @@ import '../../core/services/ai_service.dart';
 import '../../core/services/voice_service.dart';
 import '../../core/services/background_voice_service.dart';
 import '../../core/services/device_command_service.dart';
+import '../../core/motion/eres_core_visual.dart';
 import '../../core/theme/eres_colors.dart';
 import 'data/chat_history_store.dart';
 import 'models/chat_message.dart';
@@ -13,7 +14,9 @@ const _muted = EresColors.mutedGray;
 const _blue = EresColors.electricViolet;
 
 class AiChatPage extends StatefulWidget {
-  const AiChatPage({super.key});
+  const AiChatPage({super.key, this.onCoreStateChanged});
+
+  final ValueChanged<EresCoreState>? onCoreStateChanged;
 
   @override
   State<AiChatPage> createState() => _AiChatPageState();
@@ -83,6 +86,7 @@ class _AiChatPageState extends State<AiChatPage> {
     if (_listening) {
       await _voice.stopListening();
       if (mounted) setState(() => _listening = false);
+      widget.onCoreStateChanged?.call(EresCoreState.paused);
       return;
     }
 
@@ -92,6 +96,7 @@ class _AiChatPageState extends State<AiChatPage> {
         onStatus: (status) {
           if (!mounted) return;
           setState(() => _listening = status == 'listening');
+          widget.onCoreStateChanged?.call(status == 'listening' ? EresCoreState.listening : EresCoreState.idle);
         },
         onError: (message) {
           if (!mounted) return;
@@ -99,6 +104,7 @@ class _AiChatPageState extends State<AiChatPage> {
             _listening = false;
             _error = 'Ovoz tanishda xatolik: $message';
           });
+          widget.onCoreStateChanged?.call(EresCoreState.error);
         },
       );
       if (!mounted) return;
@@ -117,12 +123,14 @@ class _AiChatPageState extends State<AiChatPage> {
         },
       );
       if (mounted) setState(() => _listening = true);
+      widget.onCoreStateChanged?.call(EresCoreState.listening);
     } catch (error) {
       if (!mounted) return;
       setState(() {
         _listening = false;
         _error = 'Mikrofonni ishga tushirib bo‘lmadi: $error';
       });
+      widget.onCoreStateChanged?.call(EresCoreState.error);
     }
   }
 
@@ -134,6 +142,7 @@ class _AiChatPageState extends State<AiChatPage> {
       await _voice.stopListening();
     }
     _input.clear();
+    widget.onCoreStateChanged?.call(EresCoreState.thinking);
     setState(() {
       _error = null;
       _listening = false;
@@ -151,13 +160,18 @@ class _AiChatPageState extends State<AiChatPage> {
       setState(() {
         _messages.add(ChatMessage(text: reply, isUser: false, createdAt: DateTime.now()));
       });
+      widget.onCoreStateChanged?.call(EresCoreState.success);
       await _history.save(_messages);
     } catch (error) {
       if (!mounted) return;
       setState(() => _error = _friendlyError(error));
+      widget.onCoreStateChanged?.call(EresCoreState.error);
     } finally {
       if (mounted) {
         setState(() => _sending = false);
+        Future<void>.delayed(const Duration(milliseconds: 850), () {
+          if (mounted) widget.onCoreStateChanged?.call(EresCoreState.idle);
+        });
         _jumpToBottom();
       }
     }

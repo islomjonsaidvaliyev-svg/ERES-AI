@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../core/services/background_voice_service.dart';
+import '../../core/motion/eres_core_visual.dart';
 import '../../core/theme/eres_colors.dart';
 
 class BackgroundVoiceCard extends StatefulWidget {
-  const BackgroundVoiceCard({super.key});
+  const BackgroundVoiceCard({super.key, this.onCoreStateChanged});
+
+  final ValueChanged<EresCoreState>? onCoreStateChanged;
 
   @override
   State<BackgroundVoiceCard> createState() => _BackgroundVoiceCardState();
@@ -23,7 +26,9 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
     super.initState();
     _refresh();
     _subscription = _service.events.listen(_onEvent, onError: (Object error) {
-      if (mounted) setState(() => _status = 'Voice event xatosi: $error');
+      if (!mounted) return;
+      setState(() => _status = 'Voice event xatosi: $error');
+      widget.onCoreStateChanged?.call(EresCoreState.error);
     });
   }
 
@@ -45,6 +50,7 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
       }
       _status = running ? 'Fon xizmati ishlayapti.' : 'Hozir o‘chiq.';
     });
+    widget.onCoreStateChanged?.call(running ? EresCoreState.listening : EresCoreState.idle);
   }
 
   void _onEvent(Map<String, dynamic> event) {
@@ -64,6 +70,11 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
         _status = 'Fon tinglashi to‘xtatildi.';
       }
     });
+    if (type == 'error') {
+      widget.onCoreStateChanged?.call(EresCoreState.error);
+    } else if (type == 'stopped') {
+      widget.onCoreStateChanged?.call(EresCoreState.paused);
+
   }
 
   Future<void> _toggle(bool value) async {
@@ -79,6 +90,7 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
           _running = true;
           _status = 'Model yuklanadi, so‘ng “Hey ERES” kutish boshlanadi.';
         });
+        widget.onCoreStateChanged?.call(EresCoreState.listening);
       } else {
         await _service.stop();
         if (!mounted) return;
@@ -86,6 +98,7 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
           _running = false;
           _status = 'Fon tinglashi to‘xtatildi.';
         });
+        widget.onCoreStateChanged?.call(EresCoreState.paused);
       }
     } catch (error) {
       if (!mounted) return;
@@ -93,6 +106,7 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
         _running = false;
         _status = error.toString().replaceFirst('Exception: ', '');
       });
+      widget.onCoreStateChanged?.call(EresCoreState.error);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
