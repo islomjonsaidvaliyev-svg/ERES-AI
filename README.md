@@ -196,3 +196,8 @@ The Phase 1 implementation branch is `rebuild/phase-1-app-foundation` (based on 
 ## Phase 2 — Chat and Settings
 
 Branch: `rebuild/phase-2-chat-settings` (based on `rebuild/phase-1-app-foundation`). Chat and Provider Settings have been migrated to the Obsidian Violet design tokens while preserving existing chat, voice, and secure API-key storage flows. See `docs/ERES_REBUILD_STATUS.md` for scope and verification status.
+
+
+## Phase 3 — Voice, Vision and Memory
+
+Branch: `rebuild/phase-3-voice-vision-memory` (based on `rebuild/phase-2-chat-settings`). The Home voice card, Vision page, and Memory Timeline have been migrated to Obsidian Violet tokens while preserving their existing service, image-analysis, and local-storage flows. See `docs/ERES_REBUILD_STATUS.md` for scope and verification status.
