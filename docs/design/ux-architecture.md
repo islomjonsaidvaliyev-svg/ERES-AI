@@ -60,3 +60,12 @@ Status: planning specification; not implemented or accepted as production UI.
 - Android screenshots at compact and large phone sizes.
 - TalkBack, large text, contrast and reduced-motion review.
 - End-to-end tests for Local/Cloud routing and approval gates.
+
+
+## Live Agent capabilities and consent journeys
+- Live Island is the compact interaction surface for an active agent session: collapsed orb/status and expanded response, task, and voice controls.
+- Voice session: user explicitly starts -> microphone access is explained and granted -> visible listening indicator and Stop control remain available -> user ends session.
+- Screen understanding: user explicitly starts screen sharing -> Android MediaProjection consent is completed -> persistent sharing indicator and Stop control remain visible.
+- Screen operation: user reads the accessibility explanation -> manually enables Android Accessibility in Settings -> ERES verifies the state -> actions are limited to exposed, permitted UI elements.
+- Consequential actions always require an exact-action confirmation; no silent send/post/delete/purchase/security changes.
+- Minimized/background operation is supported only within Android foreground-service, microphone, overlay, and battery policies. Force stop ends active work.
