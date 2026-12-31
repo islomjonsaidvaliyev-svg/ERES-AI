@@ -24,7 +24,8 @@ class EresCommandService {
       .replaceAll('‘', "'")
       .replaceAll('ʻ', "'")
       .replaceAll('ʼ', "'")
-      .replaceAll(',', ' ')\n      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceAll(',', ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
       .trim()
       .replaceFirst(RegExp(r'[?!.,]+$'), '');
 
