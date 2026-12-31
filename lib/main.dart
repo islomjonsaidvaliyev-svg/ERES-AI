@@ -190,7 +190,21 @@ class _EresHomeState extends State<EresHome> {
           ),
         ],
       ),
-      body: SafeArea(child: pages[tab]),
+      body: SafeArea(
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 320),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween<Offset>(begin: const Offset(.035, 0), end: Offset.zero).animate(animation),
+              child: child,
+            ),
+          ),
+          child: KeyedSubtree(key: ValueKey(tab), child: pages[tab]),
+        ),
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab,
         onDestinationSelected: (value) => setState(() => tab = value),
@@ -214,7 +228,7 @@ class _EresHomeState extends State<EresHome> {
       Card(child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Row(children: [Icon(Icons.memory), SizedBox(width: 8), Text('Faol miya', style: TextStyle(fontWeight: FontWeight.w800)), Spacer(), _Tag('DEMO')]),
+          Row(children: [const Icon(Icons.memory), const SizedBox(width: 8), const Text('Faol miya', style: TextStyle(fontWeight: FontWeight.w800)), const Spacer(), _Tag(route.toUpperCase())]),
           const SizedBox(height: 12),
           SegmentedButton<String>(
             segments: const [
@@ -226,17 +240,27 @@ class _EresHomeState extends State<EresHome> {
           ),
           const SizedBox(height: 8),
           Text(route == 'Local'
-              ? 'Mahalliy model hali ulanmagan. AI javobi tayyor deb ko‘rsatilmaydi.'
-              : 'Cloud provider ulanmagan. Ma’lumot uzatish hozircha amalga oshirilmaydi.',
+              ? 'Ollama manzili va model nomi Sozlamalarda ko‘rsatiladi. Model ishga tushgan bo‘lishi kerak.'
+              : 'Cloud API provider va kalit Sozlamalarda kiritiladi. So‘rov internet orqali yuboriladi.',
             style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ]),
       )),
       const SizedBox(height: 22),
       Center(child: Column(children: [
-        const EresOrb(),
+        EresOrb(state: listening ? 'listening' : sending ? 'thinking' : 'idle'),
         const SizedBox(height: 10),
-        Text('ERES tayyor', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-        const Text('AI modeli ulanmagan', style: TextStyle(color: Colors.orange)),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 220),
+          child: Text(
+            listening ? 'ERES tinglayapti' : sending ? 'ERES o‘ylayapti' : preparingVoice ? 'Ovoz tizimi tayyorlanmoqda' : 'ERES tayyor',
+            key: ValueKey('${listening}_${sending}_${preparingVoice}'),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+          ),
+        ),
+        Text(
+          listening ? 'O‘zbekcha · Offline' : route == 'Local' ? 'Local AI rejimi' : 'Cloud AI rejimi',
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
       ])),
       const SizedBox(height: 20),
       ...conversation.map((message) => Align(
@@ -515,7 +539,8 @@ class _TasksPage extends StatelessWidget {
 }
 
 class EresOrb extends StatefulWidget {
-  const EresOrb({super.key});
+  const EresOrb({super.key, this.state = 'idle'});
+  final String state;
   @override
   State<EresOrb> createState() => _EresOrbState();
 }
@@ -531,27 +556,74 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
       builder: (context, _) {
         final phase = reduced ? 0.0 : controller.value * 6.283;
         final pulse = reduced ? 1.0 : 1 + .025 * (0.5 + .5 * (phase == 0 ? 0 : math.sin(phase)));
-        return CustomPaint(painter: _OrbPainter(phase, pulse));
+        return CustomPaint(painter: _OrbPainter(phase, pulse, widget.state));
       },
     ));
   }
 }
 class _OrbPainter extends CustomPainter {
-  _OrbPainter(this.phase, this.pulse);
+  _OrbPainter(this.phase, this.pulse, this.state);
   final double phase;
   final double pulse;
+  final String state;
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
-    const color = Color(0xFF69B7FF);
-    final radius = size.shortestSide * .30;
-    canvas.drawCircle(center, radius * 1.55, Paint()..color = color.withValues(alpha: .10)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 20));
-    canvas.drawCircle(center, radius * 1.35, Paint()..color = color.withValues(alpha: .32)..style = PaintingStyle.stroke..strokeWidth = 1.5);
-    canvas.drawArc(Rect.fromCircle(center: center, radius: radius * 1.35), phase, 2.8, false, Paint()..color = color..style = PaintingStyle.stroke..strokeWidth = 3..strokeCap = StrokeCap.round);
-    canvas.drawCircle(center, radius * pulse, Paint()..shader = const RadialGradient(colors: [Color(0xFFB5E1FF), Color(0xFF2876B6), Color(0xFF101B27)]).createShader(Rect.fromCircle(center: center, radius: radius)));
+    final color = state == 'listening'
+        ? const Color(0xFF52E0C0)
+        : state == 'thinking'
+            ? const Color(0xFF9B8CFF)
+            : const Color(0xFF69B7FF);
+    final radius = size.shortestSide * .29;
+    final outer = radius * 1.72;
+    final glow = Paint()
+      ..color = color.withValues(alpha: state == 'idle' ? .12 : .22)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 24);
+    canvas.drawCircle(center, outer, glow);
+    for (var ring = 0; ring < 3; ring++) {
+      final r = radius * (1.28 + ring * .22);
+      canvas.drawCircle(
+        center,
+        r,
+        Paint()
+          ..color = color.withValues(alpha: .13 - ring * .025)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = ring == 0 ? 1.5 : 1,
+      );
+    }
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius * 1.48),
+      phase,
+      2.15,
+      false,
+      Paint()..color = color..style = PaintingStyle.stroke..strokeWidth = 3.2..strokeCap = StrokeCap.round,
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius * 1.48),
+      phase + math.pi,
+      1.0,
+      false,
+      Paint()..color = const Color(0xFFD6EEFF).withValues(alpha: .8)..style = PaintingStyle.stroke..strokeWidth = 2..strokeCap = StrokeCap.round,
+    );
+    final orbRect = Rect.fromCircle(center: center, radius: radius);
+    canvas.drawCircle(
+      center,
+      radius * pulse,
+      Paint()..shader = RadialGradient(
+        colors: [Color.lerp(Colors.white, color, .22)!, color, const Color(0xFF101B27)],
+        stops: const [0, .48, 1],
+      ).createShader(orbRect),
+    );
+    for (var i = 0; i < 4; i++) {
+      final angle = phase * (i.isEven ? 1 : -.72) + i * math.pi / 2;
+      final orbit = radius * (1.48 + (i % 2) * .12);
+      final point = Offset(center.dx + math.cos(angle) * orbit, center.dy + math.sin(angle) * orbit);
+      canvas.drawCircle(point, i == 0 ? 3.2 : 2.2, Paint()..color = color.withValues(alpha: .92));
+    }
+    canvas.drawCircle(center, radius * .20, Paint()..color = Colors.white.withValues(alpha: .78));
   }
   @override
-  bool shouldRepaint(covariant _OrbPainter old) => old.phase != phase || old.pulse != pulse;
+  bool shouldRepaint(covariant _OrbPainter old) => old.phase != phase || old.pulse != pulse || old.state != state;
 }
 
 class _Tag extends StatelessWidget {
