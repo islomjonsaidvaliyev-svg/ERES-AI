@@ -111,6 +111,7 @@ class _ProviderSettingsPageState extends State<ProviderSettingsPage> {
                 obscureText: !_showKey,
                 autocorrect: false,
                 enableSuggestions: false,
+                onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
                   labelText: 'Gemini API key',
                   hintText: 'API kalitni kiriting',
