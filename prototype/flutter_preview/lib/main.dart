@@ -277,7 +277,10 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
       child: SizedBox(
         width: widget.size,
         height: widget.size,
-        child: TickerMode(
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            TickerMode(
           enabled: !reduced && active,
           child: AnimatedBuilder(
           animation: _controller,
@@ -290,6 +293,9 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
             ),
           ),
           ),
+            ),
+            Icon(widget.state.icon, color: Colors.white, size: widget.size * .105),
+          ],
         ),
       ),
     );
@@ -318,23 +324,6 @@ class _OrbPainter extends CustomPainter {
     canvas.drawCircle(c, radius * pulse, core);
     final border = Paint()..color = color.withValues(alpha: .8)..style = PaintingStyle.stroke..strokeWidth = 1;
     canvas.drawCircle(c, radius * pulse, border);
-    final center = TextPainter(
-      text: TextSpan(text: String.fromCharCode(_iconCode), style: TextStyle(fontSize: radius * .52, color: Colors.white)),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    center.paint(canvas, c - Offset(center.width / 2, center.height / 2));
-  }
-
-  int get _iconCode => switch (state) {
-    OrbState.listening => Icons.mic.codePoint,
-    OrbState.thinking => Icons.psychology_alt.codePoint,
-    OrbState.speaking => Icons.graphic_eq.codePoint,
-    OrbState.paused => Icons.pause.codePoint,
-    OrbState.unavailable => Icons.cloud_off.codePoint,
-    OrbState.error => Icons.error_outline.codePoint,
-    OrbState.permission => Icons.lock_outline.codePoint,
-    OrbState.idle => Icons.auto_awesome.codePoint,
-  };
   @override
   bool shouldRepaint(covariant _OrbPainter old) => old.phase != phase || old.color != color || old.state != state || old.reduced != reduced;
 }
