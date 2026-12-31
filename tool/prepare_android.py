@@ -29,6 +29,7 @@ permissions = [
     "android.permission.FOREGROUND_SERVICE",
     "android.permission.FOREGROUND_SERVICE_MICROPHONE",
     "android.permission.POST_NOTIFICATIONS",
+    "android.permission.WAKE_LOCK",
 ]
 for permission in permissions:
     if permission not in content:
