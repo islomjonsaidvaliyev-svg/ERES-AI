@@ -1,35 +1,30 @@
-# ERES v2 Rebuild — Phase 0 Status
+# ERES v2 Rebuild — Phase 1 App Foundation
 
 Date: 2026-12-31
-Branch: `rebuild/eres-v2-foundation`
+Branch: rebuild/phase-1-app-foundation
+Base: rebuild/eres-v2-foundation
 
-## Completed in this branch
-- Audited the default branch tree: 60 tracked files before this branch's additions.
-- Confirmed the existing app is not an empty scaffold: it already has feature screens, services, Android templates, CI, security workflows, tests, and research notes.
-- Reviewed the existing Flutter dependency manifest and documented current limitations from the project README.
-- Reviewed official Flutter architecture, accessibility, animation, and performance guidance.
-- Reviewed MIT-licensed design skill references: Anti-Slop UI, Mobile Design, and Universal UI Skills.
-- Added seven focused ERES skills: rebuild orchestrator, mobile product design, anti-slop design, reference-first research, tool discovery, Flutter architecture, and UI preflight.
-- Added rebuild blueprint, reference library, toolchain setup, local doctor script, and local verification script.
-- Added a skills index.
+## Implemented
+- Added the Obsidian Violet color tokens in lib/core/theme/eres_colors.dart.
+- Added a Material 3 dark ThemeData in lib/core/theme/eres_theme.dart.
+- Switched the app shell to the shared dark theme.
+- Updated the Home dashboard's core surfaces and ERES orb accent to the approved black/violet direction.
+- Kept magenta out of the main shell's primary visual hierarchy.
+- Updated the canonical design brief to supersede the previous light-blue direction.
+- Added palette and theme smoke tests.
 
-## Current inventory
-- 32 project-local Agent Skills.
-- Existing Flutter app and feature modules retained pending a safe migration plan.
-- Existing Android Kotlin templates and Python preparation script retained.
-- Existing GitHub Actions workflows retained.
+## Important scope boundary
+This is the first vertical slice of the new design system, not a completed app-wide visual migration. Several feature screens still contain legacy light surfaces and hard-coded colors; they must be migrated feature-by-feature with regression tests in the next implementation slices. Existing feature logic, permissions, local data, AI provider behavior, and Android integrations were not intentionally changed.
 
-## Not completed / not verified
-- No old application source files have been deleted yet.
-- No Flutter package dependencies were changed in this phase.
-- No local Flutter SDK, Android SDK, emulator, or physical device was available through this GitHub repository operation.
-- `flutter pub get`, `dart format`, `flutter analyze`, `flutter test`, and APK build have not been executed here.
-- No visual screenshot review or physical-device permission/background-voice test has been performed.
-- Existing motion PR #1 remains separate and has not been merged into this branch.
+## Verification
+- GitHub source writes completed and returned commit SHAs.
+- Flutter/Dart SDK execution was not available through this GitHub-only operation.
+- dart format, flutter analyze, flutter test, APK build, screenshot review, and physical-device checks are NOT VERIFIED.
+- Do not treat the theme test as passed until it runs in CI or a Flutter environment.
 
-## Next implementation gate
-Before deleting or replacing any existing Dart/Kotlin/Python file:
-1. Map imports, routes, platform-channel methods, tests, and CI references.
-2. Add regression tests for behavior to preserve.
-3. Move one feature at a time into the target architecture.
-4. Remove obsolete files only after the replacement compiles and tests pass.
+## Next gate
+1. Run the project verification workflow in a Flutter-capable environment.
+2. Fix any format/analyzer/test failures before expanding changes.
+3. Migrate Chat and Settings to shared tokens as the next feature slice.
+4. Continue with Voice, Vision, Control, Memory, Planner, and Productivity.
+5. Add reduced-motion support and roll out the complete motion state matrix only after behavior and layout checks.
