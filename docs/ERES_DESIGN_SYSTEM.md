@@ -7,7 +7,7 @@
 
 | Token | Dark | Light | Purpose |
 |---|---|---|---|
-| brand | #78CFFF | #087EBA | Brand and primary action |
+| brand | #78CFFF | #0872A8 | Brand and primary action |
 | brandStrong | #A5E2FF | #08699D | High-emphasis brand state |
 | brandSoft | #18394B | #DDF3FC | Selected / subtle surface |
 | canvas | #0A1118 | #F4F8FB | App background |
@@ -17,13 +17,13 @@
 | border | #263846 | #D7E2E9 | Outline / divider |
 | textPrimary | #F2F7FA | #12212C | Main text |
 | textSecondary | #A8BAC7 | #536876 | Supporting text |
-| textTertiary | #8295A3 | #6D7F8C | Metadata; verify contrast |
-| success | #55C99A | #16865B | Success |
+| textTertiary | #8295A3 | #5C6F7C | Metadata; verify contrast |
+| success | #55C99A | #137A52 | Success |
 | warning | #F2C36B | #9A6200 | Warning |
 | danger | #F07880 | #C43D4B | Error / destructive |
 | info | #78CFFF | #087EBA | Informational |
 
-These are draft values, not verified contrast results. Automated foreground/background checks are still required. Small text target: WCAG AA 4.5:1. Never communicate status by color alone.
+Contrast spot-check (sRGB relative luminance calculation): dark primary 17.59:1, dark secondary 9.50:1, dark tertiary 6.13:1, dark brand on canvas 11.00:1; light primary 15.37:1, light secondary 5.45:1, light tertiary 4.89:1, light brand on canvas 4.94:1, light success on canvas 5.00:1, light warning 4.77:1 and light danger 4.78:1. These are text-pair spot checks against the listed canvas/surface, not a full audit of every component or composited glass surface. Small text target: WCAG AA 4.5:1. Never communicate status by color alone.
 
 ## 2. Typography
 Use one primary sans-serif family; a second is optional only for display numerals. Type scale:
