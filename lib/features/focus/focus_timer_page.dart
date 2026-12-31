@@ -104,8 +104,8 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
   Widget build(BuildContext context) {
     final progress = _totalSeconds == 0 ? 0.0 : _remainingSeconds / _totalSeconds;
     return Scaffold(
-      backgroundColor: const EresColors.obsidianBlack,
-      appBar: AppBar(backgroundColor: const EresColors.obsidianBlack, title: const Text('Focus Timer', style: TextStyle(fontWeight: FontWeight.w800))),
+      backgroundColor: EresColors.obsidianBlack,
+      appBar: AppBar(backgroundColor: EresColors.obsidianBlack, title: const Text('Focus Timer', style: TextStyle(fontWeight: FontWeight.w800))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
@@ -129,9 +129,9 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                 width: 238,
                 height: 238,
                 child: Stack(alignment: Alignment.center, children: [
-                  SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 11, strokeCap: StrokeCap.round, backgroundColor: EresColors.slateBorder, color: _isBreak ? const EresColors.success : const EresColors.electricViolet)),
+                  SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 11, strokeCap: StrokeCap.round, backgroundColor: EresColors.slateBorder, color: _isBreak ? EresColors.success : EresColors.electricViolet)),
                   Column(mainAxisSize: MainAxisSize.min, children: [
-                    Icon(_isBreak ? Icons.spa_rounded : Icons.center_focus_strong_rounded, color: const EresColors.electricViolet, size: 27),
+                    Icon(_isBreak ? Icons.spa_rounded : Icons.center_focus_strong_rounded, color: EresColors.electricViolet, size: 27),
                     const SizedBox(height: 9),
                     AnimatedSwitcher(duration: const Duration(milliseconds: 180), child: Text(_timeLabel, key: ValueKey(_timeLabel), style: const TextStyle(fontSize: 43, fontWeight: FontWeight.w900, letterSpacing: -1.8, color: EresColors.pureWhite)),
                     ),
@@ -147,7 +147,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                   onPressed: _running ? _pause : _start,
                   icon: Icon(_running ? Icons.pause_rounded : Icons.play_arrow_rounded),
                   label: Text(_running ? 'Pauza' : 'Boshlash'),
-                  style: FilledButton.styleFrom(backgroundColor: const EresColors.electricViolet, foregroundColor: EresColors.pureWhite, padding: const EdgeInsets.symmetric(vertical: 14)),
+                  style: FilledButton.styleFrom(backgroundColor: EresColors.electricViolet, foregroundColor: EresColors.pureWhite, padding: const EdgeInsets.symmetric(vertical: 14)),
                 )),
               ]),
             ]),
@@ -165,7 +165,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
           const SizedBox(height: 18),
           Container(
             padding: const EdgeInsets.all(15),
-            decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(18), border: Border.all(color: const EresColors.slateBorder)),
+            decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(18), border: Border.all(color: EresColors.slateBorder)),
             child: const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(Icons.info_outline_rounded, color: EresColors.electricViolet),
               SizedBox(width: 11),
