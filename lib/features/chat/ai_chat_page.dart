@@ -4,6 +4,7 @@ import '../../core/services/ai_service.dart';
 import '../../core/services/voice_service.dart';
 import '../../core/services/background_voice_service.dart';
 import '../../core/services/device_command_service.dart';
+import '../../core/services/eres_command_service.dart';
 import '../../core/motion/eres_core_visual.dart';
 import '../../core/theme/eres_colors.dart';
 import 'data/chat_history_store.dart';
@@ -29,6 +30,7 @@ class _AiChatPageState extends State<AiChatPage> {
   final _history = ChatHistoryStore();
   final _voice = VoiceService();
   final _backgroundVoice = BackgroundVoiceService();
+  final _eresCommands = EresCommandService();
   StreamSubscription<Map<String, dynamic>>? _backgroundSubscription;
   final List<ChatMessage> _messages = [];
   bool _loading = true;
@@ -160,7 +162,8 @@ class _AiChatPageState extends State<AiChatPage> {
     try {
       await _history.save(_messages);
       if (!mounted) return;
-      final localReply = await DeviceCommandService().handle(context, prompt);
+      final commandReply = await _eresCommands.handle(prompt);
+      final localReply = commandReply ?? await DeviceCommandService().handle(context, prompt);
       final reply = localReply ?? await _ai.generateReply(_messages);
       if (!mounted) return;
       setState(() {
