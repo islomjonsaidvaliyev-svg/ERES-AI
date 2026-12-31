@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 import '../../features/chat/models/chat_message.dart';
@@ -39,7 +40,7 @@ class AiService {
     final response = await model.generateContent([
       Content.multi([
         TextPart('Ushbu rasmni tahlil qiling. Nimalar ko‘rinmoqda? Muhim detallarni tushuntiring.'),
-        DataPart(mimeType, bytes),
+        DataPart(mimeType, Uint8List.fromList(bytes)),
       ]),
     ]);
     final result = response.text?.trim();
