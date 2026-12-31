@@ -30,6 +30,23 @@ class MainActivity : FlutterActivity() {
                         result.success("requested")
                     }
                 }
+                "startLiveIsland" -> {
+                    val serviceIntent = Intent(this, EresCompanionService::class.java)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(serviceIntent) else startService(serviceIntent)
+                    result.success(if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)) "started_overlay" else "started_notification_only")
+                }
+                "stopLiveIsland" -> {
+                    val stopIntent = Intent(this, EresCompanionService::class.java).setAction(EresCompanionService.ACTION_STOP)
+                    startService(stopIntent)
+                    result.success("stopping")
+                }
+                "refreshLiveIsland" -> {
+                    if (EresCompanionService.isRunning) {
+                        val refreshIntent = Intent(this, EresCompanionService::class.java).setAction(EresCompanionService.ACTION_REFRESH)
+                        startService(refreshIntent)
+                    }
+                    result.success(null)
+                }
                 "requestNotifications" -> {
                     if (Build.VERSION.SDK_INT < 33 ||
                         ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
@@ -65,7 +82,8 @@ class MainActivity : FlutterActivity() {
             "microphone" to microphone,
             "notifications" to notifications,
             "overlay" to overlay,
-            "accessibility" to accessibility
+            "accessibility" to accessibility,
+            "liveIslandRunning" to EresCompanionService.isRunning
         )
     }
 }
