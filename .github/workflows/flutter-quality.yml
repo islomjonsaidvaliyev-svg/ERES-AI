@@ -30,6 +30,12 @@ jobs:
       - name: Show toolchain
         run: flutter --version
 
+      - name: Generate Android platform files
+        run: flutter create --platforms=android .
+
+      - name: Configure Android voice permissions
+        run: python3 tool/prepare_android.py
+
       - name: Resolve dependencies
         run: flutter pub get
 
