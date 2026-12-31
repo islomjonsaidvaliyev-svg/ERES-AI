@@ -1,8 +1,0 @@
-[extend]
-useDefault = true
-
-[[allowlists]]
-description = "False positive: ERES local SharedPreferences key, not a credential"
-paths = ['''lib/features/planner/daily_planner_page\.dart''']
-regexTarget = "line"
-regexes = ['''_storageKey = 'eres_daily_planner_v1' ''', '''_storageKey = 'eres_daily_planner_v1';''']
