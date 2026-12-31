@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 
-/// ERES design tokens. The palette follows the approved Solar Amber direction.
+/// ERES Arctic Blue design tokens.
 abstract final class EresColors {
-  static const deep = Color(0xFF17130D);
-  static const surface = Color(0xFF332719);
-  static const amber = Color(0xFFC58A36);
-  static const glow = Color(0xFFF0C77D);
-  static const cream = Color(0xFFFFF7E8);
-  static const lightCanvas = Color(0xFFFFF9EF);
-  static const lightSurface = Color(0xFFFFFFFF);
-  static const darkText = Color(0xFF211A12);
-  static const muted = Color(0xFF9B8A73);
-  static const outline = Color(0xFF665039);
+  static const deep = Color(0xFF0B1018);
+  static const surface = Color(0xFF182433);
+  static const raised = Color(0xFF213247);
+  static const iceBlue = Color(0xFF8BD8FF);
+  static const frost = Color(0xFFD9F2FF);
+  static const frostWhite = Color(0xFFEAF7FF);
+  static const lightCanvas = Color(0xFFF2F8FC);
+  static const lightSurface = Color(0xDFFFFFFF);
+  static const darkText = Color(0xFF102131);
+  static const muted = Color(0xFF8FA9BC);
+  static const outline = Color(0xFF42627B);
+  static const success = Color(0xFF70CBA8);
+  static const error = Color(0xFFFF737D);
 }
 
 abstract final class EresTheme {
@@ -21,12 +24,14 @@ abstract final class EresTheme {
   static ThemeData _build(Brightness brightness) {
     final dark = brightness == Brightness.dark;
     final scheme = ColorScheme.fromSeed(
-      seedColor: EresColors.amber,
+      seedColor: EresColors.iceBlue,
       brightness: brightness,
-      primary: EresColors.amber,
-      secondary: EresColors.glow,
-      surface: dark ? EresColors.deep : EresColors.lightSurface,
+      primary: EresColors.iceBlue,
+      secondary: EresColors.frost,
+      surface: dark ? EresColors.surface : EresColors.lightSurface,
+      error: EresColors.error,
     );
+    final foreground = dark ? EresColors.frostWhite : EresColors.darkText;
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
@@ -36,30 +41,32 @@ abstract final class EresTheme {
       visualDensity: VisualDensity.standard,
       appBarTheme: AppBarTheme(
         backgroundColor: dark ? EresColors.deep : EresColors.lightCanvas,
-        foregroundColor: dark ? EresColors.cream : EresColors.darkText,
+        foregroundColor: foreground,
         elevation: 0,
         centerTitle: false,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: dark ? const Color(0xFF211A12) : Colors.white,
-        indicatorColor: EresColors.amber.withValues(alpha: .18),
+        backgroundColor: (dark ? EresColors.surface : Colors.white).withValues(alpha: .82),
+        indicatorColor: EresColors.iceBlue.withValues(alpha: dark ? .20 : .25),
         labelTextStyle: WidgetStatePropertyAll(
-          TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
-            color: dark ? EresColors.cream : EresColors.darkText,
-          ),
+          TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: foreground),
         ),
       ),
       cardTheme: CardThemeData(
-        color: dark ? EresColors.surface : EresColors.lightSurface,
+        color: (dark ? EresColors.surface : Colors.white).withValues(alpha: .76),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
           side: BorderSide(
-            color: dark ? EresColors.outline.withValues(alpha: .42) : EresColors.amber.withValues(alpha: .16),
+            color: dark
+                ? EresColors.iceBlue.withValues(alpha: .18)
+                : EresColors.outline.withValues(alpha: .12),
           ),
         ),
+      ),
+      dividerTheme: DividerThemeData(
+        color: EresColors.iceBlue.withValues(alpha: dark ? .14 : .18),
+        thickness: 1,
       ),
     );
   }
