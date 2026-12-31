@@ -183,7 +183,7 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
               width: double.infinity,
               padding: const EdgeInsets.all(11),
               decoration: BoxDecoration(color: EresColors.elevatedSurface, borderRadius: BorderRadius.circular(12)),
-              child: Text('Oxirgi buyruq: $_lastCommand', style: const TextStyle(fontSize: 12, color: Color(0xFF172B3A))),
+              child: Text('Oxirgi buyruq: $_lastCommand', style: const TextStyle(fontSize: 12, color: EresColors.pureWhite)),
             ),
           ],
           const SizedBox(height: 12),

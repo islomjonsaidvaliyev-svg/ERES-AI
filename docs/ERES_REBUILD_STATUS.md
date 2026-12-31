@@ -1,27 +1,29 @@
-# ERES v2 Rebuild — Phase 2 Chat and Settings
+# ERES v2 Rebuild — Phase 3 Voice, Vision and Memory
 
 Date: 2026-12-31
-Branch: rebuild/phase-2-chat-settings
-Base: rebuild/phase-1-app-foundation
+Branch: rebuild/phase-3-voice-vision-memory
+Base: rebuild/phase-2-chat-settings
 
 ## Implemented
-- Migrated Chat screen text, message bubbles, input composer, microphone state, send action, typing/loading indicators, and error presentation to the Obsidian Violet tokens.
-- Migrated Settings screen heading, Gemini provider panel, model/status labels, secure API-key field, save action, status feedback, and privacy note to the same dark visual system.
-- Kept chat history loading/saving, AI generation, voice input/output, background voice command handling, and API-key secure-storage calls unchanged.
-- Expanded palette assertions to cover the user-approved color values.
-- No new runtime dependencies.
+- Applied the shared Obsidian Violet palette to the Home background voice card, including last-command text and status hierarchy.
+- Migrated Vision page background, app bar, image preview surface, empty state, analyze action, error text, result panel, and supporting privacy note.
+- Added a restrained AnimatedSwitcher transition for Vision analysis results.
+- Migrated Memory Timeline background, heading, helper text, add action, empty state, timeline markers, memory surfaces, note/date text, and delete icon to shared theme tokens.
+- Preserved existing wake-word/background service calls, image picker and Gemini image analysis flow, and SharedPreferences memory serialization/add/delete behavior.
+- No new runtime dependencies or permission changes.
 
 ## Scope boundary
-This phase covers Chat and Provider Settings only. It does not add new provider integrations or change API behavior. Other feature screens may still have legacy styling and are not considered migrated.
+This phase is a visual migration of Voice card, Vision page, and Memory page. It does not add always-on microphone capabilities, new image providers, cloud memory sync, or new AI behavior.
 
 ## Verification
-- GitHub source writes completed and were re-fetched for review.
-- A source scan found no remaining hard-coded legacy hex palette values in the Chat screen.
-- Flutter/Dart execution was not available through this GitHub-only operation.
+- Updated source files were re-fetched from the phase branch.
+- A source scan found no remaining legacy light-palette hex values or hard-coded white/red colors in the three migrated files.
+- Flutter/Dart SDK execution was not available through this GitHub-only operation.
 - dart format, flutter analyze, flutter test, APK build, screenshot review, and physical-device checks are NOT VERIFIED.
-- Added tests must not be described as passed until executed in a Flutter environment or CI.
+- No claim of runtime success is made until CI/device verification.
 
 ## Next gate
-1. Run formatter, analyzer, and test suite.
-2. Review Chat and Settings screenshots at 320dp, 360dp, 393dp, and 440dp, including keyboard-open state.
-3. Fix any regressions before migrating Voice, Vision, Memory, Planner, and Android Control.
+1. Run dart format, flutter analyze, and flutter test in a Flutter environment.
+2. Review Voice, Vision, and Memory at compact Android widths, text scaling, and keyboard-open states.
+3. Fix any compile/layout regressions.
+4. Continue with Planner, Productivity, Tools, and Android Control.

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../core/services/ai_service.dart';
+import '../../core/theme/eres_colors.dart';
 
 class VisionPage extends StatefulWidget {
   const VisionPage({super.key});
@@ -46,17 +47,18 @@ class _VisionPageState extends State<VisionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF2F8FC),
-      appBar: AppBar(title: const Text('ERES Vision'), backgroundColor: const Color(0xFFF2F8FC)),
+      backgroundColor: EresColors.obsidianBlack,
+      appBar: AppBar(title: const Text('ERES Vision'), backgroundColor: EresColors.obsidianBlack),
       body: ListView(
         padding: const EdgeInsets.all(18),
         children: [
           Container(
             height: 280,
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22), border: Border.all(color: const Color(0xFFDDECF5))),
+            decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(22), border: Border.all(color: EresColors.slateBorder)),
+            boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 20, offset: Offset(0, 8))],
             clipBehavior: Clip.antiAlias,
             child: _image == null
-                ? const Center(child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.image_search_rounded, size: 58, color: Color(0xFF8ABBD8)), SizedBox(height: 12), Text('Rasm tanlang yoki kamera oching', style: TextStyle(color: Color(0xFF718797)))]))
+                ? const Center(child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.image_search_rounded, size: 58, color: EresColors.electricViolet), SizedBox(height: 12), Text('Rasm tanlang yoki kamera oching', style: TextStyle(color: EresColors.mutedGray))]))
                 : Image.file(File(_image!.path), fit: BoxFit.contain),
           ),
           const SizedBox(height: 14),
@@ -68,17 +70,17 @@ class _VisionPageState extends State<VisionPage> {
           const SizedBox(height: 10),
           FilledButton.icon(
             onPressed: _image == null || _busy ? null : _analyze,
-            icon: _busy ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Icon(Icons.auto_awesome_rounded),
+            icon: _busy ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: EresColors.pureWhite)) : const Icon(Icons.auto_awesome_rounded),
             label: Text(_busy ? 'Tahlil qilinmoqda…' : 'ERES bilan tahlil qilish'),
-            style: FilledButton.styleFrom(backgroundColor: const Color(0xFF4E9BCB), minimumSize: const Size.fromHeight(50)),
+            style: FilledButton.styleFrom(backgroundColor: EresColors.electricViolet, foregroundColor: EresColors.pureWhite, minimumSize: const Size.fromHeight(50)),
           ),
-          if (_error != null) ...[const SizedBox(height: 14), Text(_error!, style: const TextStyle(color: Colors.red))],
+          if (_error != null) ...[const SizedBox(height: 14), Text(_error!, style: const TextStyle(color: EresColors.coralRed))],
           if (_answer != null) ...[
             const SizedBox(height: 18),
-            Container(padding: const EdgeInsets.all(17), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)), child: SelectableText(_answer!, style: const TextStyle(height: 1.5, color: Color(0xFF172B3A)))),
+            AnimatedSwitcher(duration: const Duration(milliseconds: 280), child: Container(key: ValueKey(_answer), width: double.infinity, padding: const EdgeInsets.all(17), decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(20), border: Border.all(color: EresColors.slateBorder)), child: SelectableText(_answer!, style: const TextStyle(height: 1.5, color: EresColors.pureWhite)))),
           ],
           const SizedBox(height: 12),
-          const Text('Vision tahlili Gemini API orqali bajariladi. Rasm tahlil uchun providerga yuboriladi.', style: TextStyle(fontSize: 11, color: Color(0xFF718797))),
+          const Text('Vision tahlili Gemini API orqali bajariladi. Rasm tahlil uchun providerga yuboriladi.', style: TextStyle(fontSize: 11, color: EresColors.mutedGray)),
         ],
       ),
     );
