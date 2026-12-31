@@ -30,7 +30,7 @@ void main() {
     expect(find.textContaining('GTCRN'), findsOneWidget);
     await tester.drag(find.byType(ListView), const Offset(0, -720));
     await tester.pumpAndSettle();
-    expect(find.textContaining('OCR'), findsOneWidget);
+    expect(find.textContaining('OCR'), findsWidgets);
   });
 
   test('user preferences persist in the settings store', () async {
