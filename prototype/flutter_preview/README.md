@@ -32,4 +32,4 @@ The Home screen now opens an AI Capability Center preview containing the ten req
 
 Important: these are preview states, not detected device states. Microphone, Accessibility, MediaProjection, notification, overlay, model files, GigaAM, CAM++, GTCRN, OCR, and cloud provider integrations are not connected by this UI-only prototype. Do not treat a displayed status as a real permission grant or successful model health check.
 
-The expanded Live Island settings preview includes enable/disable, expanded panel, response preview, voice animation, ongoing notification, and position controls. Native overlay/foreground-service behavior and shared persistent state are still pending Android implementation.
+The expanded Live Island settings preview includes enable/disable, expanded panel, response preview, voice animation, ongoing notification, and position controls. This prototype's overlay/foreground-service behavior is still a separate design preview; the root Stage 2 Flutter app now contains a native Android companion service and basic floating status pill.
