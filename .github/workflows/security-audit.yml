@@ -76,4 +76,4 @@ jobs:
           CGO_ENABLED=0 go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Scan Dart and other supported dependencies
-        run: osv-scanner scan source -r .
+        run: osv-scanner scan source -r --no-ignore .
