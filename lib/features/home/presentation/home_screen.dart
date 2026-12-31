@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/motion/eres_motion.dart';
-import '../../../core/theme/eres_theme.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -510,6 +509,14 @@ class _ModulePreview extends StatelessWidget {
           const SizedBox(height: 10),
           Text(module.title, style: theme.textTheme.titleSmall),
           const SizedBox(height: 3),
+          Text(
+            module.subtitle,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colors.onSurfaceVariant,
+              fontSize: 11,
+            ),
+          ),
+          const SizedBox(height: 5),
           Text(
             'Keyingi bosqich',
             style: theme.textTheme.labelSmall?.copyWith(
