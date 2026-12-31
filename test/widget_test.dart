@@ -1,19 +1,14 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eres_ai/main.dart';
 
 void main() {
   testWidgets('ERES animated home exposes its core features', (tester) async {
-    tester.view.physicalSize = const ui.Size(430, 900);
+    tester.view.physicalSize = const Size(430, 900);
     tester.view.devicePixelRatio = 1;
-    tester.platformDispatcher.accessibilityFeaturesTestValue =
-        const ui.AccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 
-    await tester.pumpWidget(const EresApp());
+    await tester.pumpWidget(const EresApp(disableAnimationsForTest: true));
     await tester.pump(const Duration(milliseconds: 450));
 
     expect(find.text('ERES'), findsOneWidget);
