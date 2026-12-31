@@ -135,6 +135,7 @@ class _AiChatPageState extends State<AiChatPage> {
     _jumpToBottom();
 
     try {
+      if (!mounted) return;
       final localReply = await DeviceCommandService().handle(context, prompt);
       final reply = localReply ?? await _ai.generateReply(_messages);
       if (!mounted) return;
