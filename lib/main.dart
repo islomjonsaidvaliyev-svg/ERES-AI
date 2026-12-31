@@ -253,12 +253,12 @@ class HomePage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(color: EresColors.slateBorder),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.circle, size: 7, color: EresColors.success),
-                      SizedBox(width: 7),
-                      Text('ERES TAYYOR', style: TextStyle(fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800, color: ink)),
+                      const EresStatusPulse(color: EresColors.success, size: 7),
+                      const SizedBox(width: 7),
+                      const Text('ERES TAYYOR', style: TextStyle(fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800, color: ink)),
                     ],
                   ),
                 ),
