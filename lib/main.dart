@@ -95,6 +95,7 @@ class _EresHomeState extends State<EresHome> {
         if (text.isNotEmpty) controller.text = text;
       }
       if (type == 'final' || type == 'error') {
+        EresNativeBridge.updateLiveIslandStatus(type == 'final' ? 'Ovoz qabul qilindi' : 'Ovoz xatosi');
         setState(() => listening = false);
         if (type == 'error') {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -102,6 +103,7 @@ class _EresHomeState extends State<EresHome> {
           );
         }
       } else if (type == 'ready' || type == 'speech_start') {
+        EresNativeBridge.updateLiveIslandStatus('Tinglayapti');
         setState(() => listening = true);
       }
     });
@@ -110,6 +112,7 @@ class _EresHomeState extends State<EresHome> {
   Future<void> _sendPrompt() async {
     final prompt = controller.text.trim();
     if (prompt.isEmpty || sending) return;
+    EresNativeBridge.updateLiveIslandStatus('O‘ylayapti');
     setState(() {
       conversation.add({'role': 'user', 'text': prompt});
       controller.clear();
@@ -119,9 +122,11 @@ class _EresHomeState extends State<EresHome> {
       final answer = await aiService.send(brain: route.toLowerCase(), prompt: prompt);
       if (!mounted) return;
       setState(() => conversation.add({'role': 'assistant', 'text': answer}));
+      EresNativeBridge.updateLiveIslandStatus('Javob tayyor');
     } catch (error) {
       if (!mounted) return;
       setState(() => conversation.add({'role': 'error', 'text': error.toString()}));
+      EresNativeBridge.updateLiveIslandStatus('Xatolik');
     } finally {
       if (mounted) setState(() => sending = false);
     }
@@ -139,6 +144,7 @@ class _EresHomeState extends State<EresHome> {
     final status = await EresNativeBridge.startSpeechRecognition();
     if (!mounted) return;
     if (status == 'listening') {
+      EresNativeBridge.updateLiveIslandStatus('Tinglayapti');
       setState(() => listening = true);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -274,7 +280,7 @@ class _EresHomeState extends State<EresHome> {
           IconButton(
             tooltip: listening ? 'Tinglashni to‘xtatish' : 'Ovoz orqali yozish',
             onPressed: listening
-                ? () async { await EresNativeBridge.stopSpeechRecognition(); if (mounted) setState(() => listening = false); }
+                ? () async { await EresNativeBridge.stopSpeechRecognition(); EresNativeBridge.updateLiveIslandStatus('Tayyor'); if (mounted) setState(() => listening = false); }
                 : _startVoiceInput,
             icon: Icon(listening ? Icons.stop_circle : Icons.mic_none, color: listening ? Colors.redAccent : null),
           ),
