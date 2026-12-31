@@ -528,7 +528,7 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
                       const BoxShadow(color: Color(0x339B30FF), blurRadius: 12, spreadRadius: -2),
                     ],
                   ),
-                  child: const Icon(Icons.auto_awesome_rounded, size: 37, color: EresColors.deepIndigoViolet),
+                  child: const Icon(Icons.auto_awesome_rounded, size: 37, color: EresColors.pureWhite),
                 ),
               ),
             ),
