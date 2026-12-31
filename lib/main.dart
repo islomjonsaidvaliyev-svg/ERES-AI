@@ -247,7 +247,8 @@ class _CapabilityCenterPageState extends State<CapabilityCenterPage> {
               if (v) {
                 final result = await EresNativeBridge.startLiveIsland();
                 await widget.settings.setLiveIslandEnabled(true);
-                if (result == 'started_notification_only' && mounted) {
+                if (!mounted) return;
+                if (result == 'started_notification_only') {
                   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Live Island bildirishnoma rejimida ishga tushdi. Suzuvchi panel uchun overlay ruxsati kerak.')));
                 }
               } else {
@@ -255,6 +256,7 @@ class _CapabilityCenterPageState extends State<CapabilityCenterPage> {
                 await widget.settings.setLiveIslandEnabled(false);
               }
               await Future<void>.delayed(const Duration(milliseconds: 350));
+              if (!mounted) return;
               await _refresh();
             },
           ),
