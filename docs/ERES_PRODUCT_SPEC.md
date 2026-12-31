@@ -12,20 +12,22 @@ ERES is one universal personal assistant, not a collection of disconnected demo 
 ## Visual system
 
 - Themes: dark and light, automatically following Android system theme.
-- Primary palette: Solar Amber.
-  - Deep background: #17130D
-  - Elevated surface: #332719
-  - Main accent: #C58A36
-  - Highlight: #F0C77D
-  - Light text/surface: #FFF7E8
-- Style: Holographic + Liquid Glass + Spatial 3D + Cinematic UI.
-- Overall character: Luxury Premium.
-- Motion: subtle and fluid, with selected 3D/physics/reactive AI motion. Adapt effects to device performance and support reduced motion.
-- Startup: living interface / adaptive startup; short, staged reveal, reduced automatically on slower devices.
-- Orb: hybrid 3D particle orb with audio-reactive and state-reactive behavior. Position adapts by context: prominent on Home, compact in chat, central in voice.
-- Navigation: glass sidebar, expanded with labels and compact icon-only collapsed mode. Mobile layout must remain thumb-friendly.
-- Home: adaptive, modular workspace. Users can add/remove, reorder, resize, hide/show widgets, save layouts, and use multiple pages. Initial layout includes AI state/model, tasks/reminders, phone permission/status, local/cloud AI status, and quick chat.
-- Windows: floating glass windows where useful; avoid obstructing core mobile navigation.
+- Primary palette: Arctic Blue.
+  - Deep background: #0B1018
+  - Graphite surface: #182433
+  - Main accent: #8BD8FF
+  - Frost highlight: #D9F2FF
+  - Light canvas: #F2F8FC
+- Style: Matte Premium + Frosted Glass, with restrained Liquid Motion and selected Spatial 3D details.
+- Overall character: elegant, calm, premium and readable; avoid excessive neon.
+- Motion: Fusion Motion — liquid morphing, energy flow and spatial depth. Keep motion purposeful, support reduced motion and adapt effects to device performance.
+- Startup: cinematic adaptive launch; the ERES Fusion Symbol forms from a restrained blue energy core, then transitions into Home. Allow skip/reduced motion.
+- Orb: Liquid Core / Fusion Symbol identity with state-reactive and audio-reactive motion. Orb Reaction + Energy Flow for AI responses.
+- Navigation: custom animated floating glass navigation, morphing active icons, spring motion, gesture transitions and restrained ice-blue glow. Mobile layout must remain thumb-friendly.
+- Home: Dashboard First adaptive workspace. Users can add/remove, reorder and resize widgets. Initial layout includes time/date, tasks/reminders, device status, AI activity and quick actions; Liquid Core is an optional widget.
+- Live Island: Smart Living Island with adaptive expansion, liquid morphing, interactive progress and audio-reactive states, subject to Android overlay/notification permissions.
+- Chat: a cohesive ERES-native interface, not a visually unrelated chat product.
+- Windows: floating frosted-glass panels where useful; avoid obstructing core mobile navigation.
 - Response rendering: adaptive text, code, cards, charts, and checklists.
 
 ## Navigation and modules
@@ -106,7 +108,7 @@ Keep the current Flutter app and its working services as the starting point. Ref
 
 ## Delivery sequence
 
-1. Design tokens and app shell (Solar Amber, adaptive themes, glass sidebar, responsive Home).
+1. Design tokens and app shell (Arctic Blue, adaptive themes, Matte Premium + Frosted Glass, responsive Home).
 2. Home dashboard and navigation.
 3. Chat composer and attachment experience.
 4. Provider/model studio and Ollama adapter.
