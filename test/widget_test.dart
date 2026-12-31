@@ -22,7 +22,7 @@ void main() {
     await tester.pumpWidget(EresApp(settings: settings));
     await tester.tap(find.text('Imkoniyatlar'));
     await tester.pump(const Duration(milliseconds: 100));
-    await tester.drag(find.byType(ListView), const Offset(0, -1200));
+    await tester.ensureVisible(find.textContaining('CAM++'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Mikrofon'), findsOneWidget);
     expect(find.textContaining('GigaAM'), findsOneWidget);
@@ -39,7 +39,7 @@ void main() {
     await tester.pumpWidget(EresApp(settings: settings));
     await tester.tap(find.text('Sozlama'));
     await tester.pump(const Duration(milliseconds: 100));
-    await tester.drag(find.byType(ListView), const Offset(0, -1200));
+    await tester.ensureVisible(find.textContaining('Live Island'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('Live Island'), findsOneWidget);
   });
