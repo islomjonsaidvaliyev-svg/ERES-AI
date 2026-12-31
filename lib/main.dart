@@ -301,6 +301,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
         _PermissionRow('Bildirishnomalar', snapshot['notifications'], loading),
         _PermissionRow('Boshqa ilovalar ustida ko‘rsatish', snapshot['overlay'], loading),
         _PermissionRow('Accessibility xizmati', snapshot['accessibility'], loading),
+        ListTile(leading: Icon(snapshot['liveIslandRunning'] == true ? Icons.radio_button_checked : Icons.radio_button_unchecked, color: snapshot['liveIslandRunning'] == true ? Colors.green : Colors.grey), title: const Text('Live Island xizmati'), subtitle: Text(loading ? 'Tekshirilmoqda…' : snapshot['liveIslandRunning'] == true ? 'Faol' : 'To‘xtatilgan')),
       ])),
       const SizedBox(height: 12),
       FilledButton.icon(onPressed: refresh, icon: const Icon(Icons.refresh), label: const Text('Holatni qayta tekshirish')),
