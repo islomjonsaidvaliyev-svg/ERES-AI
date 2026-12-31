@@ -12,7 +12,10 @@ const _muted = Color(0xFF718797);
 const _blue = Color(0xFF4E9BCB);
 
 class AiChatPage extends StatefulWidget {
-  const AiChatPage({super.key});
+  const AiChatPage({super.key, this.initialPrompt, this.onInitialPromptConsumed});
+
+  final String? initialPrompt;
+  final VoidCallback? onInitialPromptConsumed;
 
   @override
   State<AiChatPage> createState() => _AiChatPageState();
@@ -35,6 +38,11 @@ class _AiChatPageState extends State<AiChatPage> {
   @override
   void initState() {
     super.initState();
+    final initial = widget.initialPrompt?.trim();
+    if (initial != null && initial.isNotEmpty) {
+      _input.text = initial;
+      WidgetsBinding.instance.addPostFrameCallback((_) => widget.onInitialPromptConsumed?.call());
+    }
     _loadHistory();
     _backgroundSubscription = _backgroundVoice.events.listen((event) {
       if (event['type'] == 'command') {
