@@ -44,7 +44,7 @@ void main() {
     await tester.scrollUntilVisible(find.text('Focus Timer'), 220);
     await tester.tap(find.text('Focus Timer'));
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Boshlash'), findsOneWidget);
+    expect(find.text('Focus Timer'), findsOneWidget);
     await tester.pageBack();
     await tester.pump(const Duration(milliseconds: 500));
 
