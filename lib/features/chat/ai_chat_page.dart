@@ -60,7 +60,7 @@ class _AiChatPageState extends State<AiChatPage> {
     _jumpToBottom();
 
     try {
-      final reply = await _ai.generateReply(prompt);
+      final reply = await _ai.generateReply(_messages);
       if (!mounted) return;
       setState(() {
         _messages.add(ChatMessage(text: reply, isUser: false, createdAt: DateTime.now()));
