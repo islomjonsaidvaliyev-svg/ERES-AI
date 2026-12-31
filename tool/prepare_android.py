@@ -128,6 +128,58 @@ gradle = APP_GRADLE if APP_GRADLE.exists() else APP_GRADLE_GROOVY
 if not gradle.exists():
     raise SystemExit("app/build.gradle(.kts) not found.")
 gradle_text = gradle.read_text(encoding="utf-8")
+
+# Keep Android builds aligned with current notification plugin requirements.
+gradle_text = re.sub(
+    r"compileSdk\s*=\s*(?:flutter\.compileSdkVersion|[0-9]+)",
+    "compileSdk = 37",
+    gradle_text,
+    count=1,
+)
+if gradle.name.endswith(".kts"):
+    if "isCoreLibraryDesugaringEnabled" not in gradle_text:
+        gradle_text = re.sub(
+            r"(compileOptions\s*\{)",
+            r"\1\n        isCoreLibraryDesugaringEnabled = true",
+            gradle_text,
+            count=1,
+        )
+    if "coreLibraryDesugaring(" not in gradle_text:
+        gradle_text = re.sub(
+            r"(dependencies\s*\{)",
+            r'\1\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")',
+            gradle_text,
+            count=1,
+        )
+    if "com.alphacephei:vosk-android" not in gradle_text:
+        gradle_text = re.sub(
+            r"(dependencies\s*\{)",
+            r'\1\n    implementation("com.alphacephei:vosk-android:0.3.75")',
+            gradle_text,
+            count=1,
+        )
+else:
+    if "coreLibraryDesugaringEnabled true" not in gradle_text:
+        gradle_text = re.sub(
+            r"(compileOptions\s*\{)",
+            r"\1\n        coreLibraryDesugaringEnabled true",
+            gradle_text,
+            count=1,
+        )
+    if "coreLibraryDesugaring " not in gradle_text:
+        gradle_text = re.sub(
+            r"(dependencies\s*\{)",
+            r"\1\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'",
+            gradle_text,
+            count=1,
+        )
+    if "com.alphacephei:vosk-android" not in gradle_text:
+        gradle_text = re.sub(
+            r"(dependencies\s*\{)",
+            r"\1\n    implementation 'com.alphacephei:vosk-android:0.3.75'",
+            gradle_text,
+            count=1,
+        )
 if "com.alphacephei:vosk-android" not in gradle_text:
     if gradle.name.endswith(".kts"):
         dependency = '    implementation("com.alphacephei:vosk-android:0.3.75")'
