@@ -154,13 +154,13 @@ if not gradle.exists():
 gradle_text = gradle.read_text(encoding="utf-8")
 
 # Keep Android builds aligned with current notification plugin requirements.
-gradle_text = re.sub(
-    r"compileSdk\s*=\s*(?:flutter\.compileSdkVersion|[0-9]+)",
-    "compileSdk = 37",
-    gradle_text,
-    count=1,
-)
 if gradle.name.endswith(".kts"):
+    gradle_text = re.sub(
+        r"compileSdk\s*=\s*(?:flutter\.compileSdkVersion|[0-9]+)",
+        "compileSdk = 37",
+        gradle_text,
+        count=1,
+    )
     if "isCoreLibraryDesugaringEnabled" not in gradle_text:
         gradle_text = re.sub(
             r"(compileOptions\s*\{)",
@@ -168,21 +168,17 @@ if gradle.name.endswith(".kts"):
             gradle_text,
             count=1,
         )
-    if "coreLibraryDesugaring(" not in gradle_text:
-        gradle_text = re.sub(
-            r"(dependencies\s*\{)",
-            r'\1\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")',
-            gradle_text,
-            count=1,
-        )
-    if "com.alphacephei:vosk-android" not in gradle_text:
-        gradle_text = re.sub(
-            r"(dependencies\s*\{)",
-            r'\1\n    implementation("com.alphacephei:vosk-android:0.3.75")',
-            gradle_text,
-            count=1,
-        )
+    required_dependencies = [
+        '    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")',
+        '    implementation("com.alphacephei:vosk-android:0.3.75")',
+    ]
 else:
+    gradle_text = re.sub(
+        r"compileSdkVersion\s+(?:flutter\.compileSdkVersion|[0-9]+)",
+        "compileSdkVersion 37",
+        gradle_text,
+        count=1,
+    )
     if "coreLibraryDesugaringEnabled true" not in gradle_text:
         gradle_text = re.sub(
             r"(compileOptions\s*\{)",
@@ -190,32 +186,31 @@ else:
             gradle_text,
             count=1,
         )
-    if "coreLibraryDesugaring " not in gradle_text:
+    required_dependencies = [
+        "    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'",
+        "    implementation 'com.alphacephei:vosk-android:0.3.75'",
+    ]
+
+if not re.search(r"dependencies\s*\{", gradle_text):
+    raise SystemExit("Gradle dependencies block not found.")
+for dependency in required_dependencies:
+    marker = "coreLibraryDesugaring" if "coreLibraryDesugaring" in dependency else "com.alphacephei:vosk-android"
+    if marker not in gradle_text:
         gradle_text = re.sub(
             r"(dependencies\s*\{)",
-            r"\1\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'",
+            lambda match: match.group(1) + "\n" + dependency,
             gradle_text,
             count=1,
         )
-    if "com.alphacephei:vosk-android" not in gradle_text:
-        gradle_text = re.sub(
-            r"(dependencies\s*\{)",
-            r"\1\n    implementation 'com.alphacephei:vosk-android:0.3.75'",
-            gradle_text,
-            count=1,
-        )
+
+if "coreLibraryDesugaring" not in gradle_text or "desugar_jdk_libs" not in gradle_text:
+    raise SystemExit("Core library desugaring dependency was not configured.")
 if "com.alphacephei:vosk-android" not in gradle_text:
-    if gradle.name.endswith(".kts"):
-        dependency = '    implementation("com.alphacephei:vosk-android:0.3.75")'
-    else:
-        dependency = "    implementation 'com.alphacephei:vosk-android:0.3.75'"
-    gradle_text = re.sub(
-        r"dependencies\s*\{",
-        lambda match: match.group(0) + "\n" + dependency,
-        gradle_text,
-        count=1,
-    )
-    gradle.write_text(gradle_text, encoding="utf-8")
+    raise SystemExit("Vosk Android dependency was not configured.")
+
+# Always write the Gradle changes. The previous code only wrote inside the
+# Vosk fallback branch, so desugaring could be enabled without its dependency.
+gradle.write_text(gradle_text, encoding="utf-8")
 
 voice_dir = ROOT / "android/app/src/main/kotlin" / Path(*package.split(".")) / "voice"
 voice_dir.mkdir(parents=True, exist_ok=True)
