@@ -96,3 +96,12 @@ The 3D renderer remains intentionally unselected. A WebView-backed GLB viewer ad
 - The seven-state enum and reduced-motion fallback tests remain in place.
 - Flutter format, dependency resolution, analyzer, automated tests, APK build, and physical-device profiling have **not** been executed in this environment.
 - The Rive artwork and Blender GLB source/export are still production assets to be authored and validated separately.
+
+
+## Phase 9 — Core hardening and accessibility
+
+- Repaired the background voice event handler so its status branch and method boundaries are complete.
+- Background voice `status` events now update the shared Core state according to the service's running state.
+- Wrapped the Core visual in a live-region semantic label (for example, `ERES Core: listening`) so assistive technology can announce state changes.
+- Added a widget test for the Core live-region label and extended the reduced-motion fallback test to check semantics.
+- This is source-level work only until CI and a real Android build complete. The Rive artwork and Blender GLB are still not present.
