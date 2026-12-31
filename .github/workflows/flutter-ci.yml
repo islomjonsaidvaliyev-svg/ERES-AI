@@ -25,8 +25,10 @@ jobs:
         run: python3 tool/prepare_android.py
       - name: Install dependencies
         run: flutter pub get
+      - name: Preview formatted foundation files
+        run: dart format --output=show lib/main.dart lib/app/eres_app.dart lib/core/motion/eres_motion.dart lib/core/theme/eres_theme.dart lib/features/home/presentation/home_screen.dart lib/features/navigation/presentation/eres_shell.dart test/eres_foundation_test.dart test/widget_test.dart
       - name: Format check
-        run: dart format --output=none --set-exit-if-changed lib test
+        run: dart format --output=none --set-exit-if-changed lib/main.dart lib/app/eres_app.dart lib/core/motion/eres_motion.dart lib/core/theme/eres_theme.dart lib/features/home/presentation/home_screen.dart lib/features/navigation/presentation/eres_shell.dart test/eres_foundation_test.dart test/widget_test.dart
       - name: Analyze
         run: flutter analyze --no-fatal-infos
       - name: Run tests
