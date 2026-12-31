@@ -19,10 +19,15 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('TEZKOR FUNKSIYALAR'), 220);
     expect(find.text('TEZKOR FUNKSIYALAR'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Vision AI'), 160);
     expect(find.text('Vision AI'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Ilovalar'), 160);
     expect(find.text('Ilovalar'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Xotira'), 160);
     expect(find.text('Xotira'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Eslatmalar'), 160);
     expect(find.text('Eslatmalar'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('AI Chat'), 160);
     expect(find.text('AI Chat'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('ERES Productivity'), 220);
     expect(find.text('ERES Productivity'), findsOneWidget);
