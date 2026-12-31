@@ -9,11 +9,11 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('ERES home renders honest disconnected model status', (tester) async {
+  testWidgets('ERES home renders local brain mode and core controls', (tester) async {
     final settings = EresSettings(await SharedPreferences.getInstance());
     await tester.pumpWidget(EresApp(settings: settings));
     expect(find.text('ERES'), findsOneWidget);
-    expect(find.text('AI modeli ulanmagan'), findsOneWidget);
+    expect(find.text('Local AI rejimi'), findsOneWidget);
     expect(find.text('Faol miya'), findsOneWidget);
   });
 
