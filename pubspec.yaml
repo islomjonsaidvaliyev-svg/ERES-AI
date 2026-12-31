@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   google_generative_ai: ^0.4.7
+  image_picker: ^1.2.1
   flutter_secure_storage: ^9.2.4
   shared_preferences: ^2.5.3
   speech_to_text: ^7.4.0
