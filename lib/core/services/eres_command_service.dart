@@ -304,7 +304,9 @@ class EresCommandService {
     final matches = items.where((item) {
       if (item is! Map || item['note'] is! String) return false;
       final note = normalize(item['note'] as String);
-      return terms.isEmpty || terms.any((term) =>\n          note.contains(term) ||\n          note.split(' ').any((word) => word.startsWith(term)));
+      return terms.isEmpty || terms.any((term) =>
+          note.contains(term) ||
+          note.split(' ').any((word) => word.startsWith(term)));
     }).take(5).toList();
     if (matches.isEmpty) {
       return 'Bu haqda saqlangan eslatma topilmadi. Avval “ERES, eslab qol: ...” deb ayting.';
