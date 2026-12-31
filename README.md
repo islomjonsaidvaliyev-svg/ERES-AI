@@ -13,7 +13,7 @@ ERES is an Android-first personal AI assistant built with Flutter and Dart.
 - Recent conversation turns are sent to Gemini for contextual replies.
 - Push-to-talk speech input using the Android speech recognition service.
 - Text-to-speech playback for individual ERES replies.
-- Local Android actions that do not need an AI API key: open supported apps, launch web search, prepare an alarm in Clock, create a Calendar event draft, search contacts after runtime permission, open the phone dialer, and prepare an SMS draft.
+- Local Android actions that do not need an AI API key: open supported apps, launch web search, prepare an alarm in Clock, schedule private ERES notifications, search contacts after runtime permission, open the phone dialer, and prepare an SMS draft.
 - GitHub Actions workflow for analysis, tests, and Android APK artifact generation.
 
 ## Configure Gemini
@@ -46,7 +46,7 @@ flutter build apk --release
 
 ## Current limitations
 
-The Gemini text-chat, basic voice input/output, and local Android action paths are implemented in source but still require a successful CI build and real-device verification. Speech recognition uses the device's available speech service; supported languages and offline availability depend on Android and installed speech services. Voice capture starts only after the user taps the microphone. Contact search requires the user to grant Contacts permission; Calendar reminders currently open the system event form and require the user to save it. Persistent cross-session assistant memory, web-connected answer retrieval, advanced agent tools, and full Android device automation are not implemented. The current Agents screen is a UI preview, not an active autonomous agent system.
+The Gemini text-chat, basic voice input/output, and local Android action paths are implemented in source but still require a successful CI build and real-device verification. Speech recognition uses the device's available speech service; supported languages and offline availability depend on Android and installed speech services. Voice capture starts only after the user taps the microphone. Contact search requires the user to grant Contacts permission. ERES local reminders use Android notifications and approximate-time scheduling; notification permission and battery policies may affect delivery. Persistent cross-session assistant memory, web-connected answer retrieval, advanced agent tools, and full Android device automation are not implemented. The current Agents screen is a UI preview, not an active autonomous agent system.
 
 ## Voice setup and privacy
 
@@ -108,7 +108,7 @@ The Chat screen checks a small set of common Uzbek commands before calling Gemin
 - “+998… raqamiga telefon qil” — asks you to confirm the number and opens the dialer. ERES does not place the call itself.
 - “+998… raqamiga ‘Salom’ deb yubor” — asks you to review/edit the recipient and text, then opens the SMS app. ERES never sends the SMS automatically.
 
-These commands are handled locally by Android intents and do not require a Gemini key. Availability depends on the apps installed on the device. Contact-name lookup, calendar reminders, messaging through third-party apps, and more advanced actions are later milestones. AI chat and general reasoning still require the user to add their own provider API key; each installation stores its key locally in Android secure storage.
+These commands are handled locally by Android intents and do not require a Gemini key. Availability depends on the apps installed on the device. Contact-name lookup, messaging through third-party apps, and more advanced actions remain later milestones. Local ERES reminders are stored as scheduled Android notifications and can be reviewed or cancelled from the Home screen's Reminders control. AI chat and general reasoning still require the user to add their own provider API key; each installation stores its key locally in Android secure storage.
 
 
 ## Free and open-source Android capability stack
