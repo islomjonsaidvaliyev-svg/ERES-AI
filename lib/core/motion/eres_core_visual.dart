@@ -89,6 +89,8 @@ class _EresCoreVisualState extends State<EresCoreVisual> {
           );
 
     return Semantics(
+      container: true,
+      excludeSemantics: true,
       label: 'ERES Core: ${widget.state.name}',
       liveRegion: true,
       child: SizedBox(
