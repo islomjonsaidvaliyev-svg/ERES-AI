@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'pages/brain_settings_page.dart';
+import 'services/eres_ai_service.dart';
 import 'services/eres_native_bridge.dart';
 import 'services/eres_settings.dart';
 
@@ -75,6 +77,9 @@ class _EresHomeState extends State<EresHome> {
   int tab = 0;
   late String route;
   final controller = TextEditingController();
+  final aiService = EresAiService();
+  final List<Map<String, String>> conversation = [];
+  bool sending = false;
   StreamSubscription<Map<String, dynamic>>? voiceSubscription;
   bool listening = false;
 
@@ -100,6 +105,26 @@ class _EresHomeState extends State<EresHome> {
         setState(() => listening = true);
       }
     });
+  }
+
+  Future<void> _sendPrompt() async {
+    final prompt = controller.text.trim();
+    if (prompt.isEmpty || sending) return;
+    setState(() {
+      conversation.add({'role': 'user', 'text': prompt});
+      controller.clear();
+      sending = true;
+    });
+    try {
+      final answer = await aiService.send(brain: route.toLowerCase(), prompt: prompt);
+      if (!mounted) return;
+      setState(() => conversation.add({'role': 'assistant', 'text': answer}));
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => conversation.add({'role': 'error', 'text': error.toString()}));
+    } finally {
+      if (mounted) setState(() => sending = false);
+    }
   }
 
   Future<void> _startVoiceInput() async {
@@ -137,7 +162,7 @@ class _EresHomeState extends State<EresHome> {
       _homePage(context),
       CapabilityCenterPage(settings: widget.settings),
       const _TasksPage(),
-      _SettingsPage(settings: widget.settings, onThemeChanged: widget.onThemeChanged),
+      _SettingsPage(settings: widget.settings, onThemeChanged: widget.onThemeChanged, aiService: aiService),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -203,10 +228,28 @@ class _EresHomeState extends State<EresHome> {
         const Text('AI modeli ulanmagan', style: TextStyle(color: Colors.orange)),
       ])),
       const SizedBox(height: 20),
+      ...conversation.map((message) => Align(
+        alignment: message['role'] == 'user' ? Alignment.centerRight : Alignment.centerLeft,
+        child: Card(
+          color: message['role'] == 'error'
+              ? Theme.of(context).colorScheme.errorContainer
+              : message['role'] == 'user'
+                  ? Theme.of(context).colorScheme.primaryContainer
+                  : null,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(message['text'] ?? ''),
+          ),
+        ),
+      )),
+      if (sending) const Padding(
+        padding: EdgeInsets.all(12),
+        child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)), SizedBox(width: 10), Text('ERES javob tayyorlamoqda…')]),
+      ),
       Card(child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(children: [
-          Expanded(child: TextField(controller: controller, decoration: const InputDecoration(hintText: 'ERES’ga vazifa yozing…', border: InputBorder.none))),
+          Expanded(child: TextField(controller: controller, minLines: 1, maxLines: 4, decoration: const InputDecoration(hintText: 'ERES’ga xabar yozing…', border: InputBorder.none))),
           IconButton(
             tooltip: listening ? 'Tinglashni to‘xtatish' : 'Ovoz orqali yozish',
             onPressed: listening
@@ -214,7 +257,11 @@ class _EresHomeState extends State<EresHome> {
                 : _startVoiceInput,
             icon: Icon(listening ? Icons.stop_circle : Icons.mic_none, color: listening ? Colors.redAccent : null),
           ),
-          IconButton(onPressed: () => _showInfo(context, 'AI hali ulanmagan', 'Ovozdan matnga funksiyasi Android nutq xizmatiga ulanmoqda. AI javobi uchun Local yoki Cloud modelni keyingi bosqichda ulaymiz.'), icon: const Icon(Icons.arrow_upward)),
+          IconButton(
+            tooltip: 'Yuborish',
+            onPressed: sending ? null : _sendPrompt,
+            icon: sending ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.arrow_upward),
+          ),
         ]),
       )),
       const SizedBox(height: 18),
@@ -391,9 +438,10 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
 }
 
 class _SettingsPage extends StatefulWidget {
-  const _SettingsPage({required this.settings, required this.onThemeChanged});
+  const _SettingsPage({required this.settings, required this.onThemeChanged, required this.aiService});
   final EresSettings settings;
   final ValueChanged<bool> onThemeChanged;
+  final EresAiService aiService;
   @override
   State<_SettingsPage> createState() => _SettingsPageState();
 }
@@ -403,6 +451,7 @@ class _SettingsPageState extends State<_SettingsPage> {
     Text('Sozlamalar', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
     Card(child: SwitchListTile(title: const Text('Dark mode'), value: widget.settings.darkMode, onChanged: (v) async { await widget.settings.setDarkMode(v); widget.onThemeChanged(v); setState(() {}); })),
     Card(child: ListTile(title: const Text('Live Island boshqaruvi'), subtitle: const Text('Faollashtirish va Android ruxsatlari'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CapabilityCenterPage(settings: widget.settings))))),
+    Card(child: ListTile(title: const Text('Local / Cloud AI ulanishlari'), subtitle: const Text('Ollama serveri va Cloud provider sozlamalari'), leading: const Icon(Icons.memory), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => BrainSettingsPage(service: widget.aiService))))),
     Card(child: SwitchListTile(title: const Text('Javob matnini ko‘rsatish'), subtitle: const Text('Live Island kengaytirilganda javob preview'), value: widget.settings.showResponsePreview, onChanged: (v) async { await widget.settings.setShowResponsePreview(v); setState(() {}); })),
     Card(child: SwitchListTile(title: const Text('Ovoz animatsiyasi'), value: widget.settings.voiceAnimation, onChanged: (v) async { await widget.settings.setVoiceAnimation(v); setState(() {}); })),
     Card(child: ListTile(title: const Text('Ruxsatlar va diagnostika'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DiagnosticsPage())))),
