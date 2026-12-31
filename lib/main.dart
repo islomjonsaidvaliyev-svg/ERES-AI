@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -74,12 +75,58 @@ class _EresHomeState extends State<EresHome> {
   int tab = 0;
   late String route;
   final controller = TextEditingController();
+  StreamSubscription<Map<String, dynamic>>? voiceSubscription;
+  bool listening = false;
 
   @override
-  void initState() { super.initState(); route = widget.settings.preferredBrain == 'cloud' ? 'Cloud' : 'Local'; }
+  void initState() {
+    super.initState();
+    route = widget.settings.preferredBrain == 'cloud' ? 'Cloud' : 'Local';
+    voiceSubscription = EresNativeBridge.voiceEvents.listen((event) {
+      if (!mounted) return;
+      final type = event['type'];
+      if (type == 'partial' || type == 'final') {
+        final text = (event['text'] ?? '').toString();
+        if (text.isNotEmpty) controller.text = text;
+      }
+      if (type == 'final' || type == 'error') {
+        setState(() => listening = false);
+        if (type == 'error') {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text((event['message'] ?? 'Ovozni aniqlashda xato').toString())),
+          );
+        }
+      } else if (type == 'ready' || type == 'speech_start') {
+        setState(() => listening = true);
+      }
+    });
+  }
+
+  Future<void> _startVoiceInput() async {
+    final permission = await EresNativeBridge.requestMicrophone();
+    if (!mounted) return;
+    if (permission != 'granted') {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Mikrofon ruxsatini bering, so‘ng mikrofon tugmasini qayta bosing.')),
+      );
+      return;
+    }
+    final status = await EresNativeBridge.startSpeechRecognition();
+    if (!mounted) return;
+    if (status == 'listening') {
+      setState(() => listening = true);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(status == 'recognizer_unavailable'
+            ? 'Bu qurilmada Android nutq xizmati mavjud emas.'
+            : 'Ovoz xizmati ishga tushmadi: $status')),
+      );
+    }
+  }
 
   @override
   void dispose() {
+    voiceSubscription?.cancel();
     controller.dispose();
     super.dispose();
   }
@@ -160,7 +207,14 @@ class _EresHomeState extends State<EresHome> {
         padding: const EdgeInsets.all(12),
         child: Row(children: [
           Expanded(child: TextField(controller: controller, decoration: const InputDecoration(hintText: 'ERES’ga vazifa yozing…', border: InputBorder.none))),
-          IconButton(onPressed: () => _showInfo(context, 'AI hali ulanmagan', 'Local yoki Cloud model sozlangandan keyin bu yerda haqiqiy javoblar paydo bo‘ladi.'), icon: const Icon(Icons.arrow_upward)),
+          IconButton(
+            tooltip: listening ? 'Tinglashni to‘xtatish' : 'Ovoz orqali yozish',
+            onPressed: listening
+                ? () async { await EresNativeBridge.stopSpeechRecognition(); if (mounted) setState(() => listening = false); }
+                : _startVoiceInput,
+            icon: Icon(listening ? Icons.stop_circle : Icons.mic_none, color: listening ? Colors.redAccent : null),
+          ),
+          IconButton(onPressed: () => _showInfo(context, 'AI hali ulanmagan', 'Ovozdan matnga funksiyasi Android nutq xizmatiga ulanmoqda. AI javobi uchun Local yoki Cloud modelni keyingi bosqichda ulaymiz.'), icon: const Icon(Icons.arrow_upward)),
         ]),
       )),
       const SizedBox(height: 18),
