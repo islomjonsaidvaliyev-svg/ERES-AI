@@ -11,6 +11,7 @@ class EresHomePage extends StatefulWidget {
     required this.onOpenSettings,
     required this.onOpenControl,
     required this.onOpenMemory,
+    required this.onSendCommand,
   });
 
   final VoidCallback onOpenChat;
@@ -18,6 +19,7 @@ class EresHomePage extends StatefulWidget {
   final VoidCallback onOpenSettings;
   final VoidCallback onOpenControl;
   final VoidCallback onOpenMemory;
+  final ValueChanged<String> onSendCommand;
 
   @override
   State<EresHomePage> createState() => _EresHomePageState();
@@ -40,11 +42,13 @@ class _EresHomePageState extends State<EresHomePage> {
       : const Color(0xFF89765E);
 
   void _sendCommand() {
-    if (_command.text.trim().isEmpty) {
+    final prompt = _command.text.trim();
+    if (prompt.isEmpty) {
       widget.onOpenChat();
       return;
     }
-    widget.onOpenChat();
+    widget.onSendCommand(prompt);
+    _command.clear();
   }
 
   @override
