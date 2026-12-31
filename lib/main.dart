@@ -13,6 +13,7 @@ import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
 import 'core/theme/eres_colors.dart';
 import 'core/theme/eres_theme.dart';
+import 'core/motion/eres_motion.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -71,9 +72,8 @@ class _EresShellState extends State<EresShell> {
     return Scaffold(
       body: SafeArea(
         child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 320),
-          switchInCurve: Curves.easeOutCubic,
-          switchOutCurve: Curves.easeInCubic,
+          duration: EresMotion.duration(context, EresMotion.page),
+          transitionBuilder: eresMotionTransition,
           child: KeyedSubtree(
             key: ValueKey(selected),
             child: pages[selected],
@@ -491,7 +491,22 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
   late final AnimationController controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 5200),
-  )..repeat();
+  );
+
+  void _syncMotion() {
+    if (EresMotion.reduced(context)) {
+      if (controller.isAnimating) controller.stop();
+      controller.value = 0;
+    } else if (!controller.isAnimating) {
+      controller.repeat();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncMotion();
+  }
 
   @override
   void dispose() {
@@ -582,12 +597,13 @@ class ActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: EresColors.charcoalSurface,
+    return EresPressable(
+      onTap: onTap,
+      semanticLabel: '$title. $subtitle',
       borderRadius: BorderRadius.circular(19),
-      child: InkWell(
+      child: Material(
+        color: EresColors.charcoalSurface,
         borderRadius: BorderRadius.circular(19),
-        onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
