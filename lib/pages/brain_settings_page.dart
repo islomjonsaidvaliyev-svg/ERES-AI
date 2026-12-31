@@ -20,6 +20,8 @@ class _BrainSettingsPageState extends State<BrainSettingsPage> {
   bool saving = false;
   bool obscureKey = true;
   bool testingLocal = false;
+  bool testingCloud = false;
+  String cloudTestStatus = 'Hali tekshirilmagan';
   String localTestStatus = 'Hali tekshirilmagan';
 
   @override
@@ -66,6 +68,32 @@ class _BrainSettingsPageState extends State<BrainSettingsPage> {
       setState(() => localTestStatus = 'Ulanmadi: $error');
     } finally {
       if (mounted) setState(() => testingLocal = false);
+    }
+  }
+
+  Future<void> _testCloud() async {
+    setState(() { testingCloud = true; cloudTestStatus = 'Cloud providerga test so‘rovi yuborilmoqda…'; });
+    try {
+      await widget.service.saveConfig(EresBrainConfig(
+        localUrl: localUrl.text,
+        localModel: localModel.text,
+        cloudUrl: cloudUrl.text,
+        cloudModel: cloudModel.text,
+        cloudApiKey: cloudKey.text.trim(),
+      ));
+      final reply = await widget.service.send(
+        brain: 'cloud',
+        prompt: 'ERES ulanish testi. Faqat “Ulanish muvaffaqiyatli” deb javob bering.',
+      );
+      if (!mounted) return;
+      setState(() => cloudTestStatus = reply.isNotEmpty
+          ? 'Ulandi. Provider javob qaytardi.'
+          : 'Provider bo‘sh javob qaytardi.');
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => cloudTestStatus = 'Ulanmadi: $error');
+    } finally {
+      if (mounted) setState(() => testingCloud = false);
     }
   }
 
@@ -148,6 +176,20 @@ class _BrainSettingsPageState extends State<BrainSettingsPage> {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: testingCloud ? null : _testCloud,
+                    icon: testingCloud
+                        ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                        : const Icon(Icons.cloud_done_outlined),
+                    label: const Text('Cloud ulanishini sinash'),
+                  ),
+                  Text(
+                    cloudTestStatus,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 4),
+                  const Text('Sinov providerga haqiqiy test so‘rovini yuboradi va oz miqdorda API foydalanishini keltirib chiqarishi mumkin.'),
                   const SizedBox(height: 18),
                   FilledButton.icon(
                     onPressed: saving ? null : _save,
