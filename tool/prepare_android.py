@@ -64,8 +64,35 @@ queries = """    <queries>
         </intent>
     </queries>
 """
-if "android.speech.action.RECOGNIZE_SPEECH" not in content:
+if "<queries>" not in content:
     content = content.replace("<application", queries + "    <application", 1)
+else:
+    extra_queries = [
+        ('android.speech.action.RECOGNIZE_SPEECH', '''        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>'''),
+        ('android.intent.action.MAIN', '''        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>'''),
+        ('android.intent.action.WEB_SEARCH', '''        <intent>
+            <action android:name="android.intent.action.WEB_SEARCH" />
+        </intent>'''),
+        ('android.intent.action.DIAL', '''        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>'''),
+        ('android.intent.action.SENDTO', '''        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>'''),
+        ('android.intent.action.SET_ALARM', '''        <intent>
+            <action android:name="android.intent.action.SET_ALARM" />
+        </intent>'''),
+    ]
+    for marker, query_xml in extra_queries:
+        if marker not in content:
+            content = content.replace("</queries>", query_xml + "\\n    </queries>", 1)
 
 service_declaration = f"""        <service
             android:name="{package}.voice.EresVoiceService"
