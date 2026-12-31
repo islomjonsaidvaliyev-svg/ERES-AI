@@ -96,10 +96,10 @@ class _QuickToolsPageState extends State<QuickToolsPage> {
       child: FilledButton(
         onPressed: onTap,
         style: FilledButton.styleFrom(
-          backgroundColor: accent ? const EresColors.electricViolet : isOperator ? const EresColors.elevatedSurface : EresColors.charcoalSurface,
-          foregroundColor: accent ? EresColors.pureWhite : const EresColors.neutralStone,
+          backgroundColor: accent ? EresColors.electricViolet : isOperator ? EresColors.elevatedSurface : EresColors.charcoalSurface,
+          foregroundColor: accent ? EresColors.pureWhite : EresColors.neutralStone,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: accent ? const EresColors.electricViolet : const EresColors.slateBorder)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: accent ? EresColors.electricViolet : EresColors.slateBorder)),
         ),
         child: Text(label, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
       ),
@@ -130,9 +130,9 @@ class _QuickToolsPageState extends State<QuickToolsPage> {
       _key('=', onTap: _equals, accent: true),
     ];
     return Scaffold(
-      backgroundColor: const EresColors.obsidianBlack,
+      backgroundColor: EresColors.obsidianBlack,
       appBar: AppBar(
-        backgroundColor: const EresColors.obsidianBlack,
+        backgroundColor: EresColors.obsidianBlack,
         title: const Text('Quick Tools', style: TextStyle(fontWeight: FontWeight.w800)),
         actions: [IconButton(tooltip: 'Natijani nusxalash', onPressed: _copyResult, icon: const Icon(Icons.copy_rounded))],
       ),
