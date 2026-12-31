@@ -25,10 +25,14 @@ class EresCompanionService : Service() {
     private var windowManager: WindowManager? = null
     private var islandView: View? = null
     private var layoutParams: WindowManager.LayoutParams? = null
+    private var statusLabel: TextView? = null
+    private var statusText: String = "Tayyor"
 
     companion object {
         const val ACTION_STOP = "ai.eres.eres.action.STOP_COMPANION"
         const val ACTION_REFRESH = "ai.eres.eres.action.REFRESH_COMPANION"
+        const val ACTION_UPDATE = "ai.eres.eres.action.UPDATE_COMPANION"
+        const val EXTRA_STATUS = "status"
         private const val CHANNEL_ID = "eres_companion"
         private const val NOTIFICATION_ID = 4102
         @Volatile var isRunning: Boolean = false
@@ -50,6 +54,12 @@ class EresCompanionService : Service() {
             }
             ACTION_REFRESH -> {
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)) showIsland()
+                return START_STICKY
+            }
+            ACTION_UPDATE -> {
+                statusText = intent.getStringExtra(EXTRA_STATUS)?.take(60) ?: statusText
+                statusLabel?.text = "ERES  •  $statusText"
+                (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(NOTIFICATION_ID, buildNotification())
                 return START_STICKY
             }
         }
@@ -93,7 +103,7 @@ class EresCompanionService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("ERES faol")
-            .setContentText("Live Island yordamchi sessiyasi ishlayapti")
+            .setContentText("Live Island · $statusText")
             .setCategory(Notification.CATEGORY_SERVICE)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -125,7 +135,7 @@ class EresCompanionService : Service() {
             setPadding(0, 0, 10, 0)
         }
         val label = TextView(this).apply {
-            text = "ERES  •  Live"
+            text = "ERES  •  $statusText"
             textSize = 13f
             setTextColor(0xFFFFFFFF.toInt())
             typeface = Typeface.DEFAULT_BOLD
@@ -138,6 +148,7 @@ class EresCompanionService : Service() {
             setOnClickListener { removeIsland() }
             contentDescription = "Live Island panelini yopish"
         }
+        statusLabel = label
         root.addView(orb)
         root.addView(label)
         root.addView(close)
@@ -170,6 +181,7 @@ class EresCompanionService : Service() {
         try { windowManager?.removeView(view) } catch (_: Exception) { }
         islandView = null
         layoutParams = null
+        statusLabel = null
     }
 
     private inner class DragListener(private val params: WindowManager.LayoutParams) : View.OnTouchListener {
@@ -177,6 +189,7 @@ class EresCompanionService : Service() {
         private var startY = 0
         private var touchX = 0f
         private var touchY = 0f
+        private var moved = false
         override fun onTouch(view: View, event: MotionEvent): Boolean {
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
@@ -184,12 +197,22 @@ class EresCompanionService : Service() {
                     startY = params.y
                     touchX = event.rawX
                     touchY = event.rawY
+                    moved = false
                     return true
                 }
                 MotionEvent.ACTION_MOVE -> {
+                    if (kotlin.math.abs(event.rawX - touchX) > 8 || kotlin.math.abs(event.rawY - touchY) > 8) moved = true
                     params.x = startX + (event.rawX - touchX).toInt()
                     params.y = startY + (event.rawY - touchY).toInt()
                     try { windowManager?.updateViewLayout(view, params) } catch (_: Exception) { }
+                    return true
+                }
+                MotionEvent.ACTION_UP -> {
+                    if (!moved) {
+                        val launch = packageManager.getLaunchIntentForPackage(packageName)
+                        launch?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                        if (launch != null) startActivity(launch)
+                    }
                     return true
                 }
             }
