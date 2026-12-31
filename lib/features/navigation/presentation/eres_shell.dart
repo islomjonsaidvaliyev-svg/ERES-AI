@@ -15,7 +15,7 @@ class _EresShellState extends State<EresShell> {
   static const _destinations = <_Destination>[
     _Destination('Home', Icons.home_rounded, Icons.home_outlined),
     _Destination('Chat', Icons.chat_bubble_rounded, Icons.chat_bubble_outline),
-    _Destination('Core', Icons.blur_on_rounded, Icons.blur_on_outlined),
+    _Destination('Core', Icons.blur_on_rounded, Icons.blur_on_rounded),
     _Destination('Workspace', Icons.grid_view_rounded, Icons.grid_view_outlined),
     _Destination('Settings', Icons.settings_rounded, Icons.settings_outlined),
   ];
