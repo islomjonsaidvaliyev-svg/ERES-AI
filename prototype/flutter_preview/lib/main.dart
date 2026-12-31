@@ -324,6 +324,8 @@ class _OrbPainter extends CustomPainter {
     canvas.drawCircle(c, radius * pulse, core);
     final border = Paint()..color = color.withValues(alpha: .8)..style = PaintingStyle.stroke..strokeWidth = 1;
     canvas.drawCircle(c, radius * pulse, border);
+  }
+
   @override
   bool shouldRepaint(covariant _OrbPainter old) => old.phase != phase || old.color != color || old.state != state || old.reduced != reduced;
 }
