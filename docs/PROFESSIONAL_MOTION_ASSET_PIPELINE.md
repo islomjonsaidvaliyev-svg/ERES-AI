@@ -78,3 +78,21 @@ Every shipped animation, icon, and model must have a recorded source, license, a
 - No `.glb` model renderer or 3D asset is integrated yet. The 3D renderer decision remains gated on a real Android device benchmark.
 
 The integration tests cover the state-name contract and reduced-motion fallback. Flutter dependency resolution, analyzer, test execution, APK build, and physical-device profiling still need to run in CI or on a development device.
+
+## Phase 8 — Live state integration
+
+The seven-state contract is now driven by real app events rather than a permanently hard-coded Home state:
+
+- Chat submission emits `thinking`; a returned response emits `success`; request failures emit `error`; the Core returns to `idle` after a short acknowledgement interval.
+- Foreground microphone recognition emits `listening`; stopping recognition emits `paused`; speech-recognition errors emit `error`.
+- The background voice card emits `listening` when its service starts, `paused` when it stops, and `error` when startup or its event stream fails.
+- Home displays a matching state label and status color. The Core animation receives the same state value through the Rive View Model contract.
+
+The 3D renderer remains intentionally unselected. A WebView-backed GLB viewer adds a platform view and Android local-HTTP configuration; it must be evaluated on the target device before becoming part of the Home screen. Do not interpret the existing animated orb as a GLB model or the absent `.riv` file as completed artwork.
+
+## Phase 8 verification status
+
+- Source-level wiring added for Chat, foreground microphone, background voice, and Home status presentation.
+- The seven-state enum and reduced-motion fallback tests remain in place.
+- Flutter format, dependency resolution, analyzer, automated tests, APK build, and physical-device profiling have **not** been executed in this environment.
+- The Rive artwork and Blender GLB source/export are still production assets to be authored and validated separately.
