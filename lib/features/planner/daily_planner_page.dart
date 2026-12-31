@@ -35,7 +35,7 @@ class _DailyPlannerPageState extends State<DailyPlannerPage> {
   Future<void> _loadTasks() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_storageKey);
+      final raw = prefs.getString(_plannerPrefsKey);
       if (raw != null) {
         final decoded = jsonDecode(raw);
         if (decoded is List) {
@@ -52,7 +52,7 @@ class _DailyPlannerPageState extends State<DailyPlannerPage> {
   Future<void> _persist() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_storageKey, jsonEncode(_tasks.map((task) => task.toJson()).toList()));
+      await prefs.setString(_plannerPrefsKey, jsonEncode(_tasks.map((task) => task.toJson()).toList()));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Vazifalarni saqlashda xatolik yuz berdi.')));

@@ -8,6 +8,7 @@ import 'features/voice/background_voice_card.dart';
 import 'features/planner/daily_planner_page.dart';
 import 'features/focus/focus_timer_page.dart';
 import 'features/tools/quick_tools_page.dart';
+import 'features/productivity/productivity_hub_page.dart';
 import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
 
@@ -180,6 +181,8 @@ class HomePage extends StatelessWidget {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const FocusTimerPage()));
   }
 
+  void _openProductivity(BuildContext context) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ProductivityHubPage()));
+
   void _openTools(BuildContext context) {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const QuickToolsPage()));
   }
@@ -307,6 +310,8 @@ class HomePage extends StatelessWidget {
         ]),
         const SizedBox(height: 11),
         ActionTile(icon: Icons.calculate_rounded, title: 'Quick Tools', subtitle: 'Kalkulyator va hisob-kitob', onTap: () => _openTools(context)),
+        const SizedBox(height: 11),
+        ActionTile(icon: Icons.bolt_rounded, title: 'ERES Productivity', subtitle: 'Clipboard, Notes, Voice, Routines va boshqalar', onTap: () => _openProductivity(context)),
         const SizedBox(height: 20),
         Container(
           padding: const EdgeInsets.all(16),
