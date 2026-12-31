@@ -42,9 +42,11 @@ void main() {
 
   testWidgets('Live Island settings can be changed in the preview', (tester) async {
     await tester.pumpWidget(const EresPreviewApp());
+    await tester.ensureVisible(find.text('AI imkoniyatlari va Live Island'));
     await tester.tap(find.text('AI imkoniyatlari va Live Island'));
     await tester.pump(const Duration(milliseconds: 400));
-    await tester.ensureVisible(find.text('Javob matnini ko‘rsatish'));
+    await tester.drag(find.byType(ListView), const Offset(0, -1400));
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
     final responseSwitch = tester.widget<SwitchListTile>(
       find.widgetWithText(SwitchListTile, 'Javob matnini ko‘rsatish'),
