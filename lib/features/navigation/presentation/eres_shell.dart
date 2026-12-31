@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/motion/eres_motion.dart';
 import '../../home/presentation/home_screen.dart';
 
 class EresShell extends StatefulWidget {
@@ -15,19 +16,23 @@ class _EresShellState extends State<EresShell> {
   static const _destinations = <_Destination>[
     _Destination('Home', Icons.home_rounded, Icons.home_outlined),
     _Destination('Chat', Icons.chat_bubble_rounded, Icons.chat_bubble_outline),
-    _Destination('Core', Icons.blur_on_rounded, Icons.blur_on_rounded),
+    _Destination('Core', Icons.blur_on_rounded, Icons.blur_on_outlined),
     _Destination('Workspace', Icons.grid_view_rounded, Icons.grid_view_outlined),
     _Destination('Settings', Icons.settings_rounded, Icons.settings_outlined),
   ];
 
   void _select(int index) {
+    if (index == _selectedIndex) return;
     setState(() => _selectedIndex = index);
   }
 
   @override
   Widget build(BuildContext context) {
     final pages = <Widget>[
-      HomeScreen(onOpenChat: () => _select(1)),
+      HomeScreen(
+        onOpenChat: () => _select(1),
+        onOpenSettings: () => _select(4),
+      ),
       const _ModulePlaceholder(
         title: 'Chat',
         description: 'AI Brain moduli keyingi bosqichda ulanadi.',
@@ -53,6 +58,7 @@ class _EresShellState extends State<EresShell> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= 700;
+        final reduceMotion = MediaQuery.of(context).disableAnimations;
         return Scaffold(
           body: SafeArea(
             child: Row(
@@ -72,9 +78,32 @@ class _EresShellState extends State<EresShell> {
                     ],
                   ),
                 Expanded(
-                  child: IndexedStack(
-                    index: _selectedIndex,
-                    children: pages,
+                  child: AnimatedSwitcher(
+                    duration: reduceMotion
+                        ? Duration.zero
+                        : EresMotion.standard,
+                    reverseDuration: reduceMotion
+                        ? Duration.zero
+                        : EresMotion.micro,
+                    switchInCurve: EresMotion.enterCurve,
+                    switchOutCurve: EresMotion.exitCurve,
+                    transitionBuilder: (child, animation) {
+                      final slide = Tween<Offset>(
+                        begin: reduceMotion ? Offset.zero : EresMotion.pageOffset,
+                        end: Offset.zero,
+                      ).animate(animation);
+                      return FadeTransition(
+                        opacity: animation,
+                        child: SlideTransition(
+                          position: slide,
+                          child: child,
+                        ),
+                      );
+                    },
+                    child: KeyedSubtree(
+                      key: ValueKey<int>(_selectedIndex),
+                      child: pages[_selectedIndex],
+                    ),
                   ),
                 ),
               ],
@@ -135,7 +164,9 @@ class _ModulePlaceholder extends StatelessWidget {
             Text(
               description,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
             ),
           ],
         ),
