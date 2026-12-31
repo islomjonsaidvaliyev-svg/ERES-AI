@@ -363,6 +363,22 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
       const SizedBox(height: 12),
       FilledButton.icon(onPressed: refresh, icon: const Icon(Icons.refresh), label: const Text('Holatni qayta tekshirish')),
       const SizedBox(height: 8),
+      OutlinedButton.icon(
+        onPressed: () async {
+          final availability = await EresNativeBridge.voiceAvailability();
+          if (!mounted) return;
+          if (availability['uzbekTtsAvailable'] == true) {
+            final status = await EresNativeBridge.speakText('Salom. Men ERES yordamchisiman. Ovoz tizimi sinovdan o‘tdi.');
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('O‘zbekcha TTS: $status')));
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Qurilmada o‘zbekcha TTS ovozi topilmadi. Android TTS sozlamalaridan ovoz paketini tekshiring.')));
+          }
+        },
+        icon: const Icon(Icons.record_voice_over),
+        label: const Text('O‘zbekcha ovozni sinash'),
+      ),
+      const SizedBox(height: 8),
       FilledButton.icon(onPressed: () async { await EresNativeBridge.requestNotifications(); }, icon: const Icon(Icons.notifications_active_outlined), label: const Text('Bildirishnoma ruxsatini so‘rash')),
       const SizedBox(height: 8),
       OutlinedButton.icon(onPressed: () async { await EresNativeBridge.openOverlaySettings(); }, icon: const Icon(Icons.open_in_new), label: const Text('Suzuvchi panel ruxsatini sozlash')),
