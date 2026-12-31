@@ -29,3 +29,14 @@ Turn the Stage 1 visual direction into a complete, navigable, accessible Flutter
 
 ## Exit criteria
 Stage 2 is accepted only when all primary screens are implemented, navigation and key journeys pass tests, no critical analyzer issues remain, and physical-device QA evidence is attached.
+
+
+## Live Agent acceptance criteria
+- Live Island has collapsed and expanded layouts with truthful listening/thinking/speaking/acting/paused/offline/error states.
+- Active responses and task progress are visible while minimized when Android permits background execution.
+- Voice capture is explicit, visibly indicated, and has immediate mute/end controls; no covert always-on listening.
+- Screen viewing requires Android MediaProjection consent, visible active-sharing status, and a stop action.
+- Accessibility-based UI operation requires manual enablement in Android Settings and remains limited by platform/app security.
+- Sensitive or consequential actions require exact-target user confirmation.
+- Overlay denial falls back to notification controls; force stop and revoked permissions stop active work.
+- Physical-device tests cover minimized state, Recents dismissal, screen sharing, accessibility revocation, battery saver, and Android version differences.
