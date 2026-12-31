@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/services/ai_service.dart';
+import '../../core/services/voice_service.dart';
 import 'data/chat_history_store.dart';
 import 'models/chat_message.dart';
 
@@ -19,9 +20,12 @@ class _AiChatPageState extends State<AiChatPage> {
   final _scroll = ScrollController();
   final _ai = AiService();
   final _history = ChatHistoryStore();
+  final _voice = VoiceService();
   final List<ChatMessage> _messages = [];
   bool _loading = true;
   bool _sending = false;
+  bool _listening = false;
+  bool _voiceAvailable = false;
   String? _error;
 
   @override
@@ -43,16 +47,69 @@ class _AiChatPageState extends State<AiChatPage> {
   void dispose() {
     _input.dispose();
     _scroll.dispose();
+    _voice.dispose();
     super.dispose();
+  }
+
+  Future<void> _toggleListening() async {
+    if (_listening) {
+      await _voice.stopListening();
+      if (mounted) setState(() => _listening = false);
+      return;
+    }
+
+    setState(() => _error = null);
+    try {
+      final available = await _voice.initialize(
+        onStatus: (status) {
+          if (!mounted) return;
+          setState(() => _listening = status == 'listening');
+        },
+        onError: (message) {
+          if (!mounted) return;
+          setState(() {
+            _listening = false;
+            _error = 'Ovoz tanishda xatolik: $message';
+          });
+        },
+      );
+      if (!mounted) return;
+      _voiceAvailable = available;
+      if (!available) {
+        setState(() => _error = 'Bu qurilmada nutqni tanish xizmati topilmadi.');
+        return;
+      }
+      await _voice.startListening(
+        onResult: (words, isFinal) {
+          if (!mounted) return;
+          setState(() {
+            _input.text = words;
+            _input.selection = TextSelection.collapsed(offset: words.length);
+            if (isFinal) _listening = false;
+          });
+        },
+      );
+      if (mounted) setState(() => _listening = true);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _listening = false;
+        _error = 'Mikrofonni ishga tushirib bo‘lmadi: $error';
+      });
+    }
   }
 
   Future<void> _send() async {
     final prompt = _input.text.trim();
     if (prompt.isEmpty || _sending) return;
 
+    if (_listening) {
+      await _voice.stopListening();
+    }
     _input.clear();
     setState(() {
       _error = null;
+      _listening = false;
       _sending = true;
       _messages.add(ChatMessage(text: prompt, isUser: true, createdAt: DateTime.now()));
     });
@@ -97,15 +154,24 @@ class _AiChatPageState extends State<AiChatPage> {
     });
   }
 
+  Future<void> _speakMessage(String text) async {
+    try {
+      await _voice.stopSpeaking();
+      await _voice.speak(text);
+    } catch (error) {
+      if (mounted) setState(() => _error = 'Ovoz chiqarib bo‘lmadi: $error');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(22, 24, 22, 14),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(22, 24, 22, 14),
           child: Row(
             children: [
-              Expanded(
+              const Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -115,7 +181,12 @@ class _AiChatPageState extends State<AiChatPage> {
                   ],
                 ),
               ),
-              Icon(Icons.auto_awesome_rounded, color: _blue, size: 25),
+              IconButton(
+                tooltip: 'Ovozli javobni to‘xtatish',
+                onPressed: _voice.stopSpeaking,
+                icon: const Icon(Icons.volume_off_rounded, color: _muted),
+              ),
+              const Icon(Icons.auto_awesome_rounded, color: _blue, size: 25),
             ],
           ),
         ),
@@ -129,10 +200,12 @@ class _AiChatPageState extends State<AiChatPage> {
                       padding: const EdgeInsets.fromLTRB(18, 10, 18, 18),
                       itemCount: _messages.length + (_sending ? 1 : 0),
                       itemBuilder: (context, index) {
-                        if (index == _messages.length) {
-                          return const _TypingBubble();
-                        }
-                        return _MessageBubble(message: _messages[index]);
+                        if (index == _messages.length) return const _TypingBubble();
+                        final message = _messages[index];
+                        return _MessageBubble(
+                          message: message,
+                          onSpeak: message.isUser ? null : () => _speakMessage(message.text),
+                        );
                       },
                     ),
         ),
@@ -148,6 +221,11 @@ class _AiChatPageState extends State<AiChatPage> {
               ),
               child: Text(_error!, style: const TextStyle(color: Color(0xFF8A4D20), fontSize: 12)),
             ),
+          ),
+        if (_listening)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 5),
+            child: Text('Tinglayapman… gapiring, so‘ng mikrofonni bosing', style: TextStyle(color: _blue, fontSize: 11, fontWeight: FontWeight.w600)),
           ),
         SafeArea(
           top: false,
@@ -179,10 +257,25 @@ class _AiChatPageState extends State<AiChatPage> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 9),
+                const SizedBox(width: 7),
                 SizedBox(
-                  height: 52,
-                  width: 52,
+                  height: 50,
+                  width: 48,
+                  child: IconButton.filledTonal(
+                    tooltip: _listening ? 'Tinglashni to‘xtatish' : 'Ovoz orqali yozish',
+                    onPressed: _sending ? null : _toggleListening,
+                    style: IconButton.styleFrom(
+                      backgroundColor: _listening ? const Color(0xFFFFE8E5) : const Color(0xFFE5F2F9),
+                      foregroundColor: _listening ? const Color(0xFFC65B50) : _blue,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    ),
+                    icon: Icon(_listening ? Icons.mic_rounded : Icons.mic_none_rounded),
+                  ),
+                ),
+                const SizedBox(width: 7),
+                SizedBox(
+                  height: 50,
+                  width: 50,
                   child: FilledButton(
                     onPressed: _sending ? null : _send,
                     style: FilledButton.styleFrom(
@@ -219,7 +312,7 @@ class _EmptyChat extends StatelessWidget {
             const SizedBox(height: 15),
             const Text('Suhbatni boshlang', style: TextStyle(color: _ink, fontSize: 18, fontWeight: FontWeight.w700)),
             const SizedBox(height: 7),
-            Text('Savolingizni yozing. Gemini ulangan bo‘lsa, ERES javob beradi.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.4)),
+            Text('Savolingizni yozing yoki mikrofon orqali gapiring. Gemini ulangan bo‘lsa, ERES javob beradi.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.4)),
           ],
         ),
       ),
@@ -228,8 +321,9 @@ class _EmptyChat extends StatelessWidget {
 }
 
 class _MessageBubble extends StatelessWidget {
-  const _MessageBubble({required this.message});
+  const _MessageBubble({required this.message, this.onSpeak});
   final ChatMessage message;
+  final VoidCallback? onSpeak;
 
   @override
   Widget build(BuildContext context) {
@@ -237,9 +331,9 @@ class _MessageBubble extends StatelessWidget {
     return Align(
       alignment: user ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
-        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .82),
+        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .84),
         margin: const EdgeInsets.only(bottom: 11),
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
         decoration: BoxDecoration(
           color: user ? const Color(0xFFDDEFFA) : Colors.white,
           borderRadius: BorderRadius.only(
@@ -249,7 +343,24 @@ class _MessageBubble extends StatelessWidget {
             bottomRight: Radius.circular(user ? 5 : 18),
           ),
         ),
-        child: SelectableText(message.text, style: const TextStyle(color: _ink, height: 1.45, fontSize: 14)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SelectableText(message.text, style: const TextStyle(color: _ink, height: 1.45, fontSize: 14)),
+            if (onSpeak != null)
+              Align(
+                alignment: Alignment.centerRight,
+                child: IconButton(
+                  visualDensity: VisualDensity.compact,
+                  constraints: const BoxConstraints(minWidth: 34, minHeight: 30),
+                  padding: EdgeInsets.zero,
+                  tooltip: 'Javobni ovoz chiqarib o‘qish',
+                  onPressed: onSpeak,
+                  icon: const Icon(Icons.volume_up_rounded, size: 18, color: _blue),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
