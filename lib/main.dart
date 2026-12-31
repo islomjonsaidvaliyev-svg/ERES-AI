@@ -11,6 +11,8 @@ import 'features/tools/quick_tools_page.dart';
 import 'features/productivity/productivity_hub_page.dart';
 import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
+import 'core/theme/eres_colors.dart';
+import 'core/theme/eres_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,10 +24,10 @@ Future<void> main() async {
   runApp(const EresApp());
 }
 
-const Color ink = Color(0xFF172B3A);
-const Color muted = Color(0xFF718797);
-const Color blue = Color(0xFF4E9BCB);
-const Color pale = Color(0xFFF2F8FC);
+const Color ink = EresColors.pureWhite;
+const Color muted = EresColors.mutedGray;
+const Color blue = EresColors.electricViolet;
+const Color pale = EresColors.obsidianBlack;
 
 class EresApp extends StatelessWidget {
   const EresApp({super.key});
@@ -90,8 +92,8 @@ class _EresShellState extends State<EresShell> {
       bottomNavigationBar: NavigationBar(
         height: 72,
         selectedIndex: selected,
-        backgroundColor: Colors.white.withValues(alpha: .94),
-        indicatorColor: const Color(0xFFDDEFFA),
+        backgroundColor: EresColors.charcoalSurface,
+        indicatorColor: EresColors.deepIndigoViolet,
         onDestinationSelected: (value) => setState(() => selected = value),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: 'Home'),
@@ -204,14 +206,14 @@ class HomePage extends StatelessWidget {
             height: 44,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFB9DDF8), Color(0xFFD8D8FF)],
+                colors: [EresColors.deepIndigoViolet, EresColors.electricViolet],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(16),
               boxShadow: softShadow,
             ),
-            child: const Icon(Icons.auto_awesome_rounded, color: Color(0xFF345A91)),
+            child: const Icon(Icons.auto_awesome_rounded, color: EresColors.pureWhite),
           ),
           const SizedBox(width: 12),
           const Expanded(
@@ -234,36 +236,36 @@ class HomePage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFFE9F4FF), Color(0xFFF0EEFF), Color(0xFFF8FBFF)],
+              colors: [EresColors.charcoalSurface, EresColors.elevatedSurface, EresColors.subtleViolet],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: Colors.white, width: 1.4),
+            border: Border.all(color: EresColors.slateBorder, width: 1.2),
             boxShadow: softShadow,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('SALOM!', style: TextStyle(color: Color(0xFF5B78A5), fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w800)),
+              const Text('SALOM!', style: TextStyle(color: EresColors.mutedGray, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w800)),
               const SizedBox(height: 5),
               const Text('Nima yordam kerak?', style: TextStyle(color: ink, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -.6)),
               const SizedBox(height: 2),
               const Text('ERES sizning buyruqlaringizni kutmoqda.', style: TextStyle(color: muted, fontSize: 12)),
-              const Center(child: EresAvatar()),
+              const Center(child: EresOrb()),
               Center(
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: .82),
+                    color: EresColors.elevatedSurface,
                     borderRadius: BorderRadius.circular(30),
-                    border: Border.all(color: const Color(0xFFD9E7F6)),
+                    border: Border.all(color: EresColors.slateBorder),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.circle, size: 7, color: Color(0xFF54B88A)),
+                      Icon(Icons.circle, size: 7, color: EresColors.success),
                       SizedBox(width: 7),
                       Text('ERES TAYYOR', style: TextStyle(fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800, color: ink)),
                     ],
@@ -532,10 +534,10 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
                     ),
                     boxShadow: [
                       BoxShadow(color: blue.withValues(alpha: .25), blurRadius: 38, spreadRadius: 5),
-                      const BoxShadow(color: Colors.white, blurRadius: 12, spreadRadius: -2),
+                      const BoxShadow(color: Color(0x339B30FF), blurRadius: 12, spreadRadius: -2),
                     ],
                   ),
-                  child: const Icon(Icons.auto_awesome_rounded, size: 37, color: Color(0xFF397FA9)),
+                  child: const Icon(Icons.auto_awesome_rounded, size: 37, color: EresColors.deepIndigoViolet),
                 ),
               ),
             ),
@@ -561,7 +563,7 @@ class OrbPainter extends CustomPainter {
         ..color = blue.withValues(alpha: .22 - i * .035);
       canvas.drawCircle(center, radius + math.sin(time + i) * 3, paint);
     }
-    final dotPaint = Paint()..color = const Color(0xFF73B7DD);
+    final dotPaint = Paint()..color = EresColors.electricViolet;
     for (var i = 0; i < 9; i++) {
       final angle = time * .35 + i * math.pi * 2 / 9;
       final radius = 112.0 + math.sin(time + i) * 5;
@@ -599,7 +601,7 @@ class ActionTile extends StatelessWidget {
           padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(19),
-            border: Border.all(color: const Color(0xFFE7F0F5)),
+            border: Border.all(color: EresColors.slateBorder),
             boxShadow: softShadow,
           ),
           child: Column(
@@ -659,7 +661,7 @@ class _ChatPageState extends State<ChatPage> {
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(15),
                 decoration: BoxDecoration(
-                  color: index == 0 ? Colors.white : const Color(0xFFDDEFFA),
+                  color: index == 0 ? EresColors.charcoalSurface : EresColors.subtleViolet,
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: Text(messages[index], style: const TextStyle(color: ink, height: 1.45)),
@@ -678,7 +680,7 @@ class _ChatPageState extends State<ChatPage> {
                   decoration: InputDecoration(
                     hintText: 'Message ERES...',
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: EresColors.charcoalSurface,
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
                   ),
                 ),
@@ -725,10 +727,10 @@ class AgentTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(17),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE7F0F5))),
+      decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(20), border: Border.all(color: EresColors.slateBorder)),
       child: Row(
         children: [
-          Container(width: 46, height: 46, decoration: BoxDecoration(color: const Color(0xFFEAF5FB), borderRadius: BorderRadius.circular(15)), child: Icon(icon, color: blue)),
+          Container(width: 46, height: 46, decoration: BoxDecoration(color: EresColors.subtleViolet, borderRadius: BorderRadius.circular(15)), child: Icon(icon, color: blue)),
           const SizedBox(width: 13),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title, style: const TextStyle(fontWeight: FontWeight.w700, color: ink)),
@@ -756,7 +758,7 @@ class SettingsPage extends StatelessWidget {
         SettingTile(icon: Icons.psychology_outlined, title: 'AI provider', subtitle: 'Not connected'),
         SettingTile(icon: Icons.memory_outlined, title: 'Memory', subtitle: 'Local storage setup pending'),
         SettingTile(icon: Icons.mic_none_rounded, title: 'Voice', subtitle: 'Permissions and speech setup pending'),
-        SettingTile(icon: Icons.palette_outlined, title: 'Appearance', subtitle: 'Light theme'),
+        SettingTile(icon: Icons.palette_outlined, title: 'Appearance', subtitle: 'Obsidian Violet'),
         SettingTile(icon: Icons.shield_outlined, title: 'Privacy & security', subtitle: 'Review permissions and data'),
         SettingTile(icon: Icons.info_outline_rounded, title: 'About ERES', subtitle: 'Version 0.1.0'),
       ],
@@ -777,7 +779,7 @@ class SettingTile extends StatelessWidget {
       title: Text(title, style: const TextStyle(color: ink, fontWeight: FontWeight.w600)),
       subtitle: Text(subtitle, style: const TextStyle(color: muted, fontSize: 11)),
       trailing: const Icon(Icons.chevron_right_rounded, color: muted),
-      tileColor: Colors.white,
+      tileColor: EresColors.charcoalSurface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
       minLeadingWidth: 28,
     );
@@ -802,5 +804,5 @@ class PageHeader extends StatelessWidget {
 }
 
 const softShadow = [
-  BoxShadow(color: Color(0x0B31536A), blurRadius: 18, offset: Offset(0, 7)),
+  BoxShadow(color: Color(0x33000000), blurRadius: 18, offset: Offset(0, 7)),
 ];
