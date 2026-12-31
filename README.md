@@ -20,6 +20,12 @@ Android-first Flutter app. Uzbek Latin-first. Local-first by default.
 8. APK Build & Release Artifact
 
 ## Current status
-Stage 1 — Creative Design & Design System: in progress.
+Stage 1 — Creative Design & Design System: specification drafted; project-owner review and visual/device evidence pending. Not accepted yet.
 
-Read the creative direction, design system, acceptance gate and project-local Agent Skills before implementation. Stage 1 is design/research only; Flutter scaffolding starts after its acceptance gate.
+Key documents:
+- Creative direction: `docs/design/creative-direction.md`
+- Design system: `docs/design/design-system.md`
+- Motion specification: `docs/design/motion-system.md`
+- Stage 1 acceptance: `docs/qa/stage-1-acceptance.md`
+
+Stage 1 remains design/research only. Flutter scaffolding starts after the acceptance gate. Do not mark Stage 1 accepted based on documentation alone.
