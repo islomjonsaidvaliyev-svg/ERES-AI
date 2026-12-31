@@ -73,24 +73,28 @@ class _EresCoreVisualState extends State<EresCoreVisual> {
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    if (reduceMotion) {
-      return SizedBox(width: widget.width, height: widget.height, child: widget.fallback);
-    }
+    final visual = reduceMotion
+        ? widget.fallback
+        : rive.RiveWidgetBuilder(
+            fileLoader: _fileLoader,
+            controller: _createController,
+            builder: (context, state) => switch (state) {
+              rive.RiveLoading() => widget.fallback,
+              rive.RiveFailed() => widget.fallback,
+              rive.RiveLoaded() => rive.RiveWidget(
+                  controller: state.controller,
+                  fit: rive.Fit.contain,
+                ),
+            },
+          );
 
-    return SizedBox(
-      width: widget.width,
-      height: widget.height,
-      child: rive.RiveWidgetBuilder(
-        fileLoader: _fileLoader,
-        controller: _createController,
-        builder: (context, state) => switch (state) {
-          rive.RiveLoading() => widget.fallback,
-          rive.RiveFailed() => widget.fallback,
-          rive.RiveLoaded() => rive.RiveWidget(
-              controller: state.controller,
-              fit: rive.Fit.contain,
-            ),
-        },
+    return Semantics(
+      label: 'ERES Core: ${widget.state.name}',
+      liveRegion: true,
+      child: SizedBox(
+        width: widget.width,
+        height: widget.height,
+        child: visual,
       ),
     );
   }
