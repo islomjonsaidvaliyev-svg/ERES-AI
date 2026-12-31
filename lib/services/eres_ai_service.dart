@@ -88,7 +88,7 @@ class EresAiService {
                   'role': 'system',
                   'content': 'Siz ERES yordamchisisiz. Har doim o‘zbek tilida, lotin yozuvida, aniq va foydali javob bering. Texnik nomlar, API, Flutter, Android, Termux kabi atamalarni asl shaklida qoldiring. Bilmagan narsangizni to‘qimang.'
                 },
-                ...history.where((item) => item['role'] == 'user' || item['role'] == 'assistant').toList().take(20),
+                ...history.where((item) => item['role'] == 'user' || item['role'] == 'assistant').toList().take(20).map((item) => {'role': item['role']!, 'content': item['text'] ?? ''}),
               ],
             }),
           )
