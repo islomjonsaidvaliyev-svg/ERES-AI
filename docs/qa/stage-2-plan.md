@@ -40,3 +40,12 @@ Stage 2 is accepted only when all primary screens are implemented, navigation an
 - Sensitive or consequential actions require exact-target user confirmation.
 - Overlay denial falls back to notification controls; force stop and revoked permissions stop active work.
 - Physical-device tests cover minimized state, Recents dismissal, screen sharing, accessibility revocation, battery saver, and Android version differences.
+
+
+## AI Capability Center acceptance criteria
+- A dedicated capability dashboard lists the ten requested functions and their current runtime states.
+- Status counts are computed dynamically; the example 3 Ready / 5 Setup required / 2 Off is not hard-coded.
+- Full app and expanded Live Island show consistent capability state and safe quick controls.
+- Complex or sensitive enrollment and Android permission flows open the full app/system settings.
+- Local model readiness is verified by model-file/runtime checks; cloud AI remains clearly opt-in with data disclosure.
+- Voice profile data has local-first handling, explicit enrollment, reset/delete controls, and is not treated as secure authentication.
