@@ -88,6 +88,8 @@ void main() {
                   ? 'Sharq'
                   : 'Book';
       expect(await service.handle(answer), contains('To‘g‘ri'));
+      expect(await service.handle('Zakovat savoli ber'), contains('Zakovat savoli'));
+      expect(await service.handle('96'), contains('Ball: 1/2'));
     });
 
     test('automation voice command stores mode preference', () async {
