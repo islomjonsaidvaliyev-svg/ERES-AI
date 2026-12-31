@@ -186,7 +186,7 @@ class EresCommandService {
     return '${names[key]} rejimi sozlamasi ${enabled ? 'yoqildi' : 'o‘chirildi'}. Eslatma: tegishli Android hodisa integratsiyasi hali ulanmagan bo‘lsa, bu faqat sozlama hisoblanadi.';
   }
 
-  Future<void> _stopAll() async {
+  Future<void> _cancelFocusNotification() async {\n    try {\n      await LocalReminderService.instance.cancel(_focusNotificationId);\n    } catch (_) {\n      // The command remains safe when notifications are unavailable in tests or on-device.\n    }\n  }\n\n  Future<void> _stopAll() async {
     final prefs = await SharedPreferences.getInstance();
     Map<String, dynamic> settings = {};
     try { settings = Map<String, dynamic>.from(_decode(prefs.getString(_automationKey) ?? '{}')); } catch (_) {}
