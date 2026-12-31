@@ -83,7 +83,7 @@ abstract final class EresTheme {
             color: scheme.onSurface,
             fontSize: 16,
             height: 1.3,
-            fontWeight: FontWeight.w650,
+            fontWeight: FontWeight.w600,
           ),
           bodyLarge: TextStyle(
             color: scheme.onSurface,
