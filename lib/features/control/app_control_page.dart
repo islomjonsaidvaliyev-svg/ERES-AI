@@ -20,7 +20,7 @@ class AppControlPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const EresColors.obsidianBlack,
+      backgroundColor: EresColors.obsidianBlack,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
@@ -34,7 +34,7 @@ class AppControlPage extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: const LinearGradient(colors: [EresColors.charcoalSurface, EresColors.charcoalSurface]),
                 borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: const EresColors.slateBorder),
+                border: Border.all(color: EresColors.slateBorder),
               ),
               child: Row(children: [
                 const Icon(Icons.auto_awesome_rounded, size: 30, color: EresColors.electricViolet),
@@ -46,7 +46,7 @@ class AppControlPage extends StatelessWidget {
             OutlinedButton.icon(
               icon: const Icon(Icons.document_scanner_rounded),
               label: const Text('ERES Vision — rasmni tahlil qilish'),
-              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(54), foregroundColor: const EresColors.electricViolet),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(54), foregroundColor: EresColors.electricViolet),
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const VisionPage())),
             ),
             const SizedBox(height: 22),
@@ -77,7 +77,7 @@ class AppControlPage extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.all(14),
                       child: Row(children: [
-                        Icon(app.icon, color: const EresColors.electricViolet, size: 25),
+                        Icon(app.icon, color: EresColors.electricViolet, size: 25),
                         const SizedBox(width: 10),
                         Expanded(child: Text(app.name, style: const TextStyle(fontWeight: FontWeight.w700, color: EresColors.pureWhite))),
                         const Icon(Icons.open_in_new_rounded, size: 15, color: EresColors.mutedGray),
