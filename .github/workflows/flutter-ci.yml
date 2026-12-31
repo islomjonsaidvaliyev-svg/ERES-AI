@@ -17,6 +17,8 @@ jobs:
           channel: stable
       - name: Generate Android platform files
         run: flutter create --platforms=android .
+      - name: Configure Android voice permissions
+        run: python3 tool/prepare_android.py
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze
