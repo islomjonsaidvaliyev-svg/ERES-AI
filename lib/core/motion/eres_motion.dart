@@ -93,8 +93,8 @@ class _EresStaggeredColumnState extends State<EresStaggeredColumn>
   }
 
   Widget _buildItem(int index, Widget child) {
-    final start = (index * widget.stagger).clamp(0.0, 0.72);
-    final end = (start + widget.itemDuration).clamp(start + 0.01, 1.0);
+    final start = (index * widget.stagger).clamp(0.0, 0.72).toDouble();
+    final end = (start + widget.itemDuration).clamp(start + 0.01, 1.0).toDouble();
     final animation = CurvedAnimation(
       parent: _controller,
       curve: Interval(start, end, curve: EresMotion.enterCurve),
