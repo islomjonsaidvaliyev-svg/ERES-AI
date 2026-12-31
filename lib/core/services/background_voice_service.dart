@@ -39,6 +39,8 @@ class BackgroundVoiceService {
       return await _methods.invokeMethod<String>('takePendingCommand');
     } on PlatformException {
       return null;
+    } on MissingPluginException {
+      return null;
     }
   }
 
@@ -46,6 +48,8 @@ class BackgroundVoiceService {
     try {
       return await _methods.invokeMethod<bool>('isRunning') ?? false;
     } on PlatformException {
+      return false;
+    } on MissingPluginException {
       return false;
     }
   }
