@@ -173,7 +173,7 @@ class _AiChatPageState extends State<AiChatPage> {
   String _friendlyError(Object error) {
     final message = error.toString().replaceFirst('Exception: ', '');
     if (message.contains('API key') || message.contains('kaliti')) {
-      return 'Avval Settings bo‘limida Gemini API kalitini saqlang.';
+      return 'Tanlangan AI provider sozlamalarini tekshiring: Local endpoint yoki Gemini API kaliti.';
     }
     return 'Ulanishda muammo yuz berdi. Internet va API sozlamalarini tekshiring. ($message)';
   }
@@ -348,7 +348,7 @@ class _EmptyChat extends StatelessWidget {
             const SizedBox(height: 15),
             const Text('Suhbatni boshlang', style: TextStyle(color: _ink, fontSize: 18, fontWeight: FontWeight.w700)),
             const SizedBox(height: 7),
-            Text('Savolingizni yozing yoki mikrofon orqali gapiring. Gemini ulangan bo‘lsa, ERES javob beradi.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.4)),
+            Text('Savolingizni yozing yoki mikrofon orqali gapiring. Local AI yoki Gemini provider sozlangan bo‘lsa, ERES javob beradi.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.4)),
           ],
         ),
       ),
