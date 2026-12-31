@@ -238,10 +238,24 @@ class _CapabilityCenterPageState extends State<CapabilityCenterPage> {
           ),
           const Divider(height: 1),
           SwitchListTile(
-            title: const Text('Live Island sozlamasi'),
-            subtitle: const Text('Hozircha saqlanadigan afzallik; floating overlay hali ulanmagan.'),
-            value: widget.settings.liveIslandEnabled,
-            onChanged: (v) async { await widget.settings.setLiveIslandEnabled(v); setState(() {}); },
+            title: const Text('Live Island'),
+            subtitle: Text(native['liveIslandRunning'] == true
+                ? 'Faol: floating panel yoki bildirishnoma ishlayapti.'
+                : 'O‘chiq. Yoqilganda doimiy bildirishnoma ishga tushadi.'),
+            value: native['liveIslandRunning'] == true,
+            onChanged: (v) async {
+              if (v) {
+                final result = await EresNativeBridge.startLiveIsland();
+                await widget.settings.setLiveIslandEnabled(true);
+                if (result == 'started_notification_only' && mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Live Island bildirishnoma rejimida ishga tushdi. Suzuvchi panel uchun overlay ruxsati kerak.')));
+                }
+              } else {
+                await EresNativeBridge.stopLiveIsland();
+                await widget.settings.setLiveIslandEnabled(false);
+              }
+              await _refresh();
+            },
           ),
         ])),
         const SizedBox(height: 12),
@@ -273,6 +287,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
   @override
   void initState() { super.initState(); refresh(); }
   Future<void> refresh() async {
+    await EresNativeBridge.refreshLiveIsland();
     final result = await EresNativeBridge.permissionSnapshot();
     if (!mounted) return;
     setState(() { snapshot = result; loading = false; });
@@ -311,7 +326,7 @@ class _SettingsPageState extends State<_SettingsPage> {
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(16), children: [
     Text('Sozlamalar', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
     Card(child: SwitchListTile(title: const Text('Dark mode'), value: widget.settings.darkMode, onChanged: (v) async { await widget.settings.setDarkMode(v); widget.onThemeChanged(v); setState(() {}); })),
-    Card(child: SwitchListTile(title: const Text('Live Island'), subtitle: const Text('Saqlanadigan afzallik; overlay hali native ulanmagan.'), value: widget.settings.liveIslandEnabled, onChanged: (v) async { await widget.settings.setLiveIslandEnabled(v); setState(() {}); })),
+    Card(child: ListTile(title: const Text('Live Island boshqaruvi'), subtitle: const Text('Faollashtirish va Android ruxsatlari'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CapabilityCenterPage(settings: widget.settings))))),
     Card(child: SwitchListTile(title: const Text('Javob matnini ko‘rsatish'), subtitle: const Text('Live Island kengaytirilganda javob preview'), value: widget.settings.showResponsePreview, onChanged: (v) async { await widget.settings.setShowResponsePreview(v); setState(() {}); })),
     Card(child: SwitchListTile(title: const Text('Ovoz animatsiyasi'), value: widget.settings.voiceAnimation, onChanged: (v) async { await widget.settings.setVoiceAnimation(v); setState(() {}); })),
     Card(child: ListTile(title: const Text('Ruxsatlar va diagnostika'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DiagnosticsPage())))),
