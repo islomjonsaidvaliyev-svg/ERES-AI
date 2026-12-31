@@ -15,9 +15,24 @@ text = manifest.read_text()
 permissions = [
     '    <uses-permission android:name="android.permission.RECORD_AUDIO" />',
     '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
+    '    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />',
+    '    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />',
+    '    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />',
 ]
 for permission in permissions:
     if permission not in text:
         text = text.replace("<application", permission + "\n    <application", 1)
+service = """        <service
+            android:name="ai.eres.eres.EresCompanionService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-started ERES assistant companion session with visible controls" />
+        </service>
+"""
+if "ai.eres.eres.EresCompanionService" not in text:
+    text = text.replace("</application>", service + "    </application>")
 manifest.write_text(text)
 print("ERES Android native bridge installed.")
