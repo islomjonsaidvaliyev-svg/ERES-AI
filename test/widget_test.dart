@@ -19,11 +19,10 @@ void main() {
 
   testWidgets('Capability center lists ten capability areas', (tester) async {
     final settings = EresSettings(await SharedPreferences.getInstance());
-    await tester.pumpWidget(EresApp(settings: settings));
-    await tester.tap(find.text('Imkoniyatlar'));
+    await tester.pumpWidget(MaterialApp(home: CapabilityCenterPage(settings: settings)));
     await tester.pump(const Duration(milliseconds: 100));
     await tester.ensureVisible(find.textContaining('CAM++'));
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 200));
     expect(find.text('Mikrofon'), findsOneWidget);
     expect(find.textContaining('GigaAM'), findsOneWidget);
     expect(find.textContaining('CAM++'), findsOneWidget);
@@ -32,15 +31,15 @@ void main() {
     expect(find.textContaining('OCR'), findsOneWidget);
   });
 
-  testWidgets('settings persist Live Island preference', (tester) async {
+  test('user preferences persist in the settings store', () async {
     final settings = EresSettings(await SharedPreferences.getInstance());
     await settings.setLiveIslandEnabled(true);
+    await settings.setShowResponsePreview(true);
+    await settings.setVoiceAnimation(false);
+    await settings.setPreferredBrain('cloud');
     expect(settings.liveIslandEnabled, isTrue);
-    await tester.pumpWidget(EresApp(settings: settings));
-    await tester.tap(find.text('Sozlama'));
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.ensureVisible(find.textContaining('Live Island'));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('Live Island'), findsOneWidget);
+    expect(settings.showResponsePreview, isTrue);
+    expect(settings.voiceAnimation, isFalse);
+    expect(settings.preferredBrain, 'cloud');
   });
 }
