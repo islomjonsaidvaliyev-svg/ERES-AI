@@ -177,15 +177,19 @@ class _CommandCapsule extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(8, 5, 7, 5),
-      decoration: BoxDecoration(
-        color: dark ? const Color(0xCC182433).withValues(alpha: .96) : Colors.white,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: EresColors.iceBlue.withValues(alpha: .5)),
-        boxShadow: [BoxShadow(color: EresColors.iceBlue.withValues(alpha: .12), blurRadius: 22, offset: const Offset(0, 7))],
-      ),
-      child: Row(children: [
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(28),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(8, 5, 7, 5),
+          decoration: BoxDecoration(
+            color: (dark ? EresColors.surface : Colors.white).withValues(alpha: .68),
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: EresColors.iceBlue.withValues(alpha: .34)),
+            boxShadow: [BoxShadow(color: EresColors.iceBlue.withValues(alpha: .10), blurRadius: 22, offset: const Offset(0, 7))],
+          ),
+          child: Row(children: [
         IconButton(onPressed: onMic, icon: const Icon(Icons.mic_none_rounded, color: EresColors.frost)),
         Expanded(child: TextField(
           controller: controller,
@@ -204,7 +208,9 @@ class _CommandCapsule extends StatelessWidget {
           style: IconButton.styleFrom(backgroundColor: EresColors.iceBlue, foregroundColor: EresColors.deep),
           icon: const Icon(Icons.arrow_forward_rounded),
         ),
-      ]),
+          ]),
+        ),
+      ),
     );
   }
 }
