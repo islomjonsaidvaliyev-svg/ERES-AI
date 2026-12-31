@@ -1,0 +1,121 @@
+import 'package:flutter/material.dart';
+
+import '../services/eres_ai_service.dart';
+
+class BrainSettingsPage extends StatefulWidget {
+  const BrainSettingsPage({super.key, required this.service});
+  final EresAiService service;
+
+  @override
+  State<BrainSettingsPage> createState() => _BrainSettingsPageState();
+}
+
+class _BrainSettingsPageState extends State<BrainSettingsPage> {
+  final localUrl = TextEditingController();
+  final localModel = TextEditingController();
+  final cloudUrl = TextEditingController();
+  final cloudModel = TextEditingController();
+  final cloudKey = TextEditingController();
+  bool loading = true;
+  bool saving = false;
+  bool obscureKey = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final config = await widget.service.loadConfig();
+    if (!mounted) return;
+    localUrl.text = config.localUrl;
+    localModel.text = config.localModel;
+    cloudUrl.text = config.cloudUrl;
+    cloudModel.text = config.cloudModel;
+    cloudKey.text = config.cloudApiKey;
+    setState(() => loading = false);
+  }
+
+  Future<void> _save() async {
+    setState(() => saving = true);
+    try {
+      await widget.service.saveConfig(EresBrainConfig(
+        localUrl: localUrl.text,
+        localModel: localModel.text,
+        cloudUrl: cloudUrl.text,
+        cloudModel: cloudModel.text,
+        cloudApiKey: cloudKey.text.trim(),
+      ));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('AI ulanish sozlamalari xavfsiz saqlandi.')),
+      );
+      Navigator.pop(context);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Saqlash xatosi: $error')));
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    localUrl.dispose();
+    localModel.dispose();
+    cloudUrl.dispose();
+    cloudModel.dispose();
+    cloudKey.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('AI miyalarini sozlash')),
+        body: loading
+            ? const Center(child: CircularProgressIndicator())
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Text('Local AI · Ollama', style: Theme.of(context).textTheme.titleLarge),
+                  const SizedBox(height: 6),
+                  const Text('Telefoningizdagi Termux/Ollama serveri bilan ishlaydi. Server ishlayotgan bo‘lishi kerak.'),
+                  const SizedBox(height: 12),
+                  TextField(controller: localUrl, decoration: const InputDecoration(labelText: 'Local server URL', hintText: 'http://127.0.0.1:11434')),
+                  const SizedBox(height: 10),
+                  TextField(controller: localModel, decoration: const InputDecoration(labelText: 'Local model', hintText: 'qwen2.5:1.5b')),
+                  const SizedBox(height: 24),
+                  Text('Cloud AI · OpenAI-compatible', style: Theme.of(context).textTheme.titleLarge),
+                  const SizedBox(height: 6),
+                  const Text('HTTPS endpoint va provider bergan API key kerak. API key telefonning secure storage qismida saqlanadi.'),
+                  const SizedBox(height: 12),
+                  TextField(controller: cloudUrl, decoration: const InputDecoration(labelText: 'Cloud API base URL', hintText: 'https://api.openai.com/v1')),
+                  const SizedBox(height: 10),
+                  TextField(controller: cloudModel, decoration: const InputDecoration(labelText: 'Cloud model', hintText: 'gpt-4o-mini')),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: cloudKey,
+                    obscureText: obscureKey,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    decoration: InputDecoration(
+                      labelText: 'Cloud API key',
+                      suffixIcon: IconButton(
+                        onPressed: () => setState(() => obscureKey = !obscureKey),
+                        icon: Icon(obscureKey ? Icons.visibility : Icons.visibility_off),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  FilledButton.icon(
+                    onPressed: saving ? null : _save,
+                    icon: saving ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.save),
+                    label: const Text('Sozlamalarni saqlash'),
+                  ),
+                  const SizedBox(height: 10),
+                  const Text('Xavfsizlik: Local HTTP faqat shu qurilmadagi loopback manziliga ruxsat etiladi. Cloud ulanishi HTTPS bilan ishlaydi. API keyni hech kimga yubormang.'),
+                ],
+              ),
+      );
+}
