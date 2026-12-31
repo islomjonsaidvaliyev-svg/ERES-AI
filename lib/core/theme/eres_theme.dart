@@ -70,7 +70,7 @@ abstract final class EresTheme {
             color: scheme.onSurface,
             fontSize: 27,
             height: 1.16,
-            fontWeight: FontWeight.w750,
+            fontWeight: FontWeight.w700,
             letterSpacing: -0.7,
           ),
           titleLarge: TextStyle(
