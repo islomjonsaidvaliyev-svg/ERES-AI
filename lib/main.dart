@@ -110,7 +110,7 @@ class _EresHomeState extends State<EresHome> {
       controller.clear();
       sending = true;
     });
-    unawaited(memoryService.save(conversation));
+    unawaited(memoryService.save(List<Map<String, String>>.from(conversation)));
     try {
       final answer = await aiService.send(
         brain: route.toLowerCase(),
@@ -261,7 +261,7 @@ class _EresHomeState extends State<EresHome> {
       )),
       const SizedBox(height: 22),
       Center(child: Column(children: [
-        EresOrb(state: listening ? 'listening' : sending ? 'thinking' : 'idle'),
+        EresOrb(state: listening ? 'listening' : sending || preparingVoice ? 'thinking' : 'idle'),
         const SizedBox(height: 10),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 220),
