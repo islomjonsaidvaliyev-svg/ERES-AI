@@ -31,6 +31,7 @@ permissions = [
     "android.permission.POST_NOTIFICATIONS",
     "android.permission.WAKE_LOCK",
     "com.android.alarm.permission.SET_ALARM",
+    "android.permission.READ_CONTACTS",
 ]
 for permission in permissions:
     if permission not in content:
