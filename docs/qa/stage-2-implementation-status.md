@@ -7,15 +7,17 @@ Status: implementation in progress; not production-ready and not yet device-acce
 - Home, AI capability center, tasks placeholder, settings and diagnostics pages.
 - Honest Local/Cloud routing labels; no AI provider is claimed connected.
 - Persistent preferences through SharedPreferences: theme, preferred brain route, Live Island preference, response preview and voice animation.
-- Native Android MethodChannel for microphone permission request, notification permission request, live permission snapshot, app settings and overlay settings intent.
+- Native Android MethodChannel for microphone and notification permission requests, live permission snapshot, app settings and overlay settings intent.
+- User-started Android foreground companion service with an ongoing notification and a stop action.
+- Optional draggable, dismissible floating ERES pill when the user grants overlay special access; notification-only fallback when overlay access is denied.
 - Native permission snapshot checks microphone, Android 13+ notification permission, overlay special access and whether an Accessibility service belonging to this app is enabled.
 - Permission values are read from Android at runtime; they are not hardcoded as granted.
 - Orb animation respects Android/Flutter reduced-motion accessibility setting.
 - Widget tests for home, capability list and preference persistence.
 
 ## Native limitations that remain
-- Live Island floating window is not implemented. The saved toggle is only a preference.
-- No foreground service or ongoing notification service is implemented yet.
+- The current floating pill is only a compact status surface; expanded conversation, task progress, voice controls and rich orb states are not implemented yet.
+- The foreground service uses Android's special-use type and requires policy review before any public Play distribution; actual background operation remains subject to OS and manufacturer limits.
 - No MediaProjection screen capture session or stop indicator is implemented.
 - No ERES AccessibilityService is declared or implemented; the app only detects whether one of its own services is enabled.
 - No speech capture/playback pipeline, GigaAM, CAM++, GTCRN, OCR engine, speaker separation or wake-word engine is bundled.
