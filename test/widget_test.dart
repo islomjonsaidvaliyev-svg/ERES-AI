@@ -20,6 +20,7 @@ void main() {
     await tester.pumpWidget(const EresApp());
     await tester.pump(const Duration(milliseconds: 900));
 
+    await tester.ensureVisible(find.text('AI Chat'));
     await tester.tap(find.text('AI Chat'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 320));
@@ -42,11 +43,20 @@ void main() {
 
   testWidgets('main navigation exposes five primary destinations',
       (tester) async {
+    await tester.view.setPhysicalSize(const Size(390, 844));
+    await tester.view.setDevicePixelRatio(1);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const EresApp());
     await tester.pump(const Duration(milliseconds: 900));
 
+    final navigation = find.byType(NavigationBar);
     for (final label in ['Home', 'Chat', 'Core', 'Workspace', 'Settings']) {
-      expect(find.text(label), findsOneWidget);
+      expect(
+        find.descendant(of: navigation, matching: find.text(label)),
+        findsOneWidget,
+      );
     }
   });
 }
