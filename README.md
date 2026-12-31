@@ -131,3 +131,20 @@ ERES prioritizes permissively licensed, free-to-use components and native Androi
 - Calls open the Dialer; SMS opens a draft; Calendar opens an event form; alarms open the Clock form. The user confirms each action in Android.
 - AI chat requires the user's own provider API key. Local Android commands do not require an API key.
 - “Hey ERES” remains unverified on a physical phone. A wake phrase must not be advertised as working until a correctly licensed ERES-specific model and real-device tests are complete.
+
+
+## Automated security review
+
+The repository has a separate **ERES Security Audit** GitHub Actions workflow. It runs on pushes, pull requests, manual dispatch, and weekly schedule:
+
+- **Gitleaks** checks the Git history for accidentally committed API keys, tokens, and passwords. If a real key is exposed, revoke/rotate it; deleting the line alone does not make a leaked key safe.
+- **MobSF mobsfscan** checks the generated Android Kotlin/Manifest/XML sources and the native templates for known insecure mobile-code patterns. Its SARIF report is saved as a GitHub Actions artifact.
+- **OSV-Scanner** checks the resolved Dart and other supported dependencies against known vulnerability advisories.
+
+These are automated defensive checks for this repository, not proof that the app is unhackable. The MobSF source scanner does not test every Dart UI path or the running APK. A complete mobile assessment still needs the built APK, a controlled Android emulator/device, runtime permission and storage checks, and review of network traffic. Dynamic tests must only target ERES builds and systems we own or have explicit permission to assess.
+
+Useful upstream projects:
+- [MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF) — Android/iOS app static and dynamic security assessment.
+- [mobsfscan](https://github.com/MobSF/mobsfscan) — source-level Android/iOS security checks for Kotlin, Java and Android XML.
+- [OSV-Scanner](https://github.com/google/osv-scanner) — known dependency vulnerability scanning, including Dart ecosystem support.
+- [Gitleaks](https://github.com/gitleaks/gitleaks) — exposed secret detection in Git history.
