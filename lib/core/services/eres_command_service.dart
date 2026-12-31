@@ -65,7 +65,7 @@ class EresCommandService {
       'yodda saqla',
       'joyini eslab qol',
     ])) {
-      final note = _extractAfter(input, [
+      final note = _extractAfterRaw(rawInput, [
         'eslab qol',
         'xotiraga saqla',
         'yodda saqla',
@@ -247,6 +247,20 @@ class EresCommandService {
 
   bool _contains(String input, List<String> phrases) =>
       phrases.any(input.contains);
+
+  String _extractAfterRaw(String rawInput, List<String> triggers) {
+    final lower = rawInput.toLowerCase();
+    for (final trigger in triggers) {
+      final index = lower.indexOf(trigger);
+      if (index >= 0) {
+        return rawInput
+            .substring(index + trigger.length)
+            .replaceFirst(RegExp(r'^[ :,-]+'), '')
+            .trim();
+      }
+    }
+    return '';
+  }
 
   String _extractAfter(String input, List<String> triggers) {
     for (final trigger in triggers) {
