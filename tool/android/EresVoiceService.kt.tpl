@@ -109,7 +109,6 @@ class EresVoiceService : Service() {
             model = loadedModel
             recognizer = Recognizer(loadedModel, SAMPLE_RATE.toFloat(), WAKE_GRAMMAR)
             emit("status", "Model tayyor. “Hey ERES” deb chaqiring.")
-            updateNotification("“Hey ERES” uyg‘otuvchi so‘zi kutilmoqda")
 
             val minBuffer = AudioRecord.getMinBufferSize(
                 SAMPLE_RATE,
@@ -131,6 +130,7 @@ class EresVoiceService : Service() {
             }
             audioRecord = recorder
             recorder.startRecording()
+            updateNotification("Mikrofon faol · “Hey ERES” kutilmoqda")
 
             val buffer = ByteArray(3200)
             while (alive.get()) {
@@ -292,8 +292,8 @@ class EresVoiceService : Service() {
         }
         val notification = builder
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
-            .setContentTitle("ERES VOICE — MIKROFON FAOL")
-            .setContentText("Ovoz xizmati yoqilgan · “Hey ERES” kutilmoqda")
+            .setContentTitle("ERES VOICE — ISHGA TUSHMOQDA")
+            .setContentText("Ovoz xizmati ishga tushmoqda · STOP bilan bekor qiling")
             .setOngoing(true)
             .setCategory(Notification.CATEGORY_SERVICE)
             .setContentIntent(openPending)
