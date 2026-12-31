@@ -66,7 +66,7 @@ The project skills are guidance authored for ERES. No source code or binary asse
 - Android microphone foreground-service type and restrictions: https://developer.android.com/develop/background-work/services/fgs/service-types
 - Flutter Agent Skills architecture guide: https://github.com/flutter/agent-plugins/blob/main/skills/flutter-apply-architecture-best-practices/SKILL.md
 
-The architecture sources converge on clear UI/data separation, repositories as the data source of truth, unidirectional state flow, adaptive layouts, testable boundaries, and explicit lifecycle/permission constraints. The Flutter team recommends MVVM-style views/view models with repositories and services; the domain layer remains optional and should only be added when complexity warrants it.
+The architecture sources converge on clear UI/data separation, repositories as the data source of truth, unidirectional state flow, adaptive layouts, testable boundaries, and explicit lifecycle/permission constraints. The Flutter team recommends MVVM-style views/view models with repositories and services; the domain layer remains optional and should only be added when complexity warrants it. The Flutter Authors' `flutter-apply-architecture-best-practices` Agent Skill was read from `flutter/agent-plugins`; its repository license is BSD-3-Clause. Its layer boundaries and feature workflow informed this rebuild, but no third-party source code was copied.
 
 ## Current foundation implementation
 
