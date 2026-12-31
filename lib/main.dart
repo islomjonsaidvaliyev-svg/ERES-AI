@@ -11,6 +11,8 @@ import 'features/tools/quick_tools_page.dart';
 import 'features/productivity/productivity_hub_page.dart';
 import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
+import 'core/theme/eres_theme.dart';
+import 'features/home/eres_home_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,16 +37,9 @@ class EresApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'ERES AI',
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: pale,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: blue,
-          brightness: Brightness.light,
-          surface: Colors.white,
-        ),
-        fontFamily: 'Roboto',
-      ),
+      theme: EresTheme.light(),
+      darkTheme: EresTheme.dark(),
+      themeMode: ThemeMode.system,
       home: const EresShell(),
     );
   }
@@ -63,7 +58,7 @@ class _EresShellState extends State<EresShell> {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      HomePage(
+      EresHomePage(
         onOpenChat: () => setState(() => selected = 1),
         onOpenReminders: () => _showPendingReminders(context),
         onOpenSettings: () => setState(() => selected = 4),
