@@ -36,7 +36,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 320));
 
-    expect(find.text('Ilova sozlamalari keyingi bosqichda quriladi.'), findsOneWidget);
+    expect(find.text('Ilova sozlamalari keyingi bosqichda quriladi.'),
+        findsOneWidget);
   });
 
   testWidgets('main navigation exposes five primary destinations',

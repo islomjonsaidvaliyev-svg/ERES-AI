@@ -108,8 +108,7 @@ abstract final class EresTheme {
       brightness: brightness,
       colorScheme: scheme,
       textTheme: textTheme,
-      scaffoldBackgroundColor:
-          isDark ? EresPalette.ink : EresPalette.canvas,
+      scaffoldBackgroundColor: isDark ? EresPalette.ink : EresPalette.canvas,
       appBarTheme: AppBarTheme(
         backgroundColor: isDark ? EresPalette.ink : EresPalette.canvas,
         foregroundColor: scheme.onSurface,

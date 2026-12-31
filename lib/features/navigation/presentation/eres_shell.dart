@@ -17,7 +17,8 @@ class _EresShellState extends State<EresShell> {
     _Destination('Home', Icons.home_rounded, Icons.home_outlined),
     _Destination('Chat', Icons.chat_bubble_rounded, Icons.chat_bubble_outline),
     _Destination('Core', Icons.blur_on_rounded, Icons.blur_on_outlined),
-    _Destination('Workspace', Icons.grid_view_rounded, Icons.grid_view_outlined),
+    _Destination(
+        'Workspace', Icons.grid_view_rounded, Icons.grid_view_outlined),
     _Destination('Settings', Icons.settings_rounded, Icons.settings_outlined),
   ];
 
@@ -40,12 +41,14 @@ class _EresShellState extends State<EresShell> {
       ),
       const _ModulePlaceholder(
         title: 'ERES Core',
-        description: 'Core holatlari va ovoz boshqaruvi alohida bosqichda quriladi.',
+        description:
+            'Core holatlari va ovoz boshqaruvi alohida bosqichda quriladi.',
         icon: Icons.blur_on_rounded,
       ),
       const _ModulePlaceholder(
         title: 'Workspace',
-        description: 'Vazifalar, xotira va fayllar keyingi bosqichlarda ulanadi.',
+        description:
+            'Vazifalar, xotira va fayllar keyingi bosqichlarda ulanadi.',
         icon: Icons.grid_view_rounded,
       ),
       const _ModulePlaceholder(
@@ -79,17 +82,16 @@ class _EresShellState extends State<EresShell> {
                   ),
                 Expanded(
                   child: AnimatedSwitcher(
-                    duration: reduceMotion
-                        ? Duration.zero
-                        : EresMotion.standard,
-                    reverseDuration: reduceMotion
-                        ? Duration.zero
-                        : EresMotion.micro,
+                    duration:
+                        reduceMotion ? Duration.zero : EresMotion.standard,
+                    reverseDuration:
+                        reduceMotion ? Duration.zero : EresMotion.micro,
                     switchInCurve: EresMotion.enterCurve,
                     switchOutCurve: EresMotion.exitCurve,
                     transitionBuilder: (child, animation) {
                       final slide = Tween<Offset>(
-                        begin: reduceMotion ? Offset.zero : EresMotion.pageOffset,
+                        begin:
+                            reduceMotion ? Offset.zero : EresMotion.pageOffset,
                         end: Offset.zero,
                       ).animate(animation);
                       return FadeTransition(

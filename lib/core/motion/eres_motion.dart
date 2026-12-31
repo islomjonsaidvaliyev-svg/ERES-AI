@@ -94,7 +94,8 @@ class _EresStaggeredColumnState extends State<EresStaggeredColumn>
 
   Widget _buildItem(int index, Widget child) {
     final start = (index * widget.stagger).clamp(0.0, 0.72).toDouble();
-    final end = (start + widget.itemDuration).clamp(start + 0.01, 1.0).toDouble();
+    final end =
+        (start + widget.itemDuration).clamp(start + 0.01, 1.0).toDouble();
     final animation = CurvedAnimation(
       parent: _controller,
       curve: Interval(start, end, curve: EresMotion.enterCurve),
@@ -222,7 +223,8 @@ class _EresCoreOrbState extends State<EresCoreOrb>
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: primary.withValues(alpha: 0.18 + pulse * 0.1),
+                            color:
+                                primary.withValues(alpha: 0.18 + pulse * 0.1),
                             blurRadius: 26 + pulse * 8,
                             spreadRadius: 1,
                           ),
@@ -253,7 +255,6 @@ class _EresCoreOrbState extends State<EresCoreOrb>
     );
   }
 }
-
 
 /// Adds immediate, low-amplitude press feedback without replacing the child's
 /// own InkWell, button semantics, or tap callback.
