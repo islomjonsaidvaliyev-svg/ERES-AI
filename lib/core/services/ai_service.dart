@@ -63,7 +63,8 @@ class AiService {
         !uri.hasScheme ||
         !const {'http', 'https'}.contains(uri.scheme) ||
         uri.host.isEmpty ||
-        uri.userInfo.isNotEmpty) {
+        uri.userInfo.isNotEmpty ||
+        (uri.scheme == 'http' && !_isPrivateNetworkHost(uri.host))) {
       throw ArgumentError(
         'Endpoint to‘liq http(s) URL bo‘lishi kerak; login/parolni URL ichiga yozmang.',
       );
@@ -74,6 +75,27 @@ class AiService {
     final prefs = await _preferences;
     await prefs.setString(_localEndpointKey, uri.toString());
     await prefs.setString(_localModelKey, model.trim());
+  }
+
+  bool _isPrivateNetworkHost(String host) {
+    final normalized = host.toLowerCase();
+    if (normalized == 'localhost' ||
+        normalized.endsWith('.localhost') ||
+        normalized.endsWith('.local')) {
+      return true;
+    }
+    final address = InternetAddress.tryParse(normalized);
+    if (address == null) return false;
+    if (address.type == InternetAddressType.IPv4) {
+      final bytes = address.rawAddress;
+      return bytes[0] == 10 ||
+          bytes[0] == 127 ||
+          (bytes[0] == 169 && bytes[1] == 254) ||
+          (bytes[0] == 172 && bytes[1] >= 16 && bytes[1] <= 31) ||
+          (bytes[0] == 192 && bytes[1] == 168);
+    }
+    final bytes = address.rawAddress;
+    return address.isLoopback || (bytes[0] & 0xfe) == 0xfc;
   }
 
   Future<bool> hasApiKey() async {
