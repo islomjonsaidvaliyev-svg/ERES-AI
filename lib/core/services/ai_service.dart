@@ -58,15 +58,10 @@ class AiService {
     required String endpoint,
     required String model,
   }) async {
-    final uri = Uri.tryParse(endpoint.trim());
-    if (uri == null ||
-        !uri.hasScheme ||
-        !const {'http', 'https'}.contains(uri.scheme) ||
-        uri.host.isEmpty ||
-        uri.userInfo.isNotEmpty ||
-        (uri.scheme == 'http' && !_isPrivateNetworkHost(uri.host))) {
+    if (!isValidLocalEndpoint(endpoint)) {
       throw ArgumentError(
-        'Endpoint to‘liq http(s) URL bo‘lishi kerak; login/parolni URL ichiga yozmang.',
+        'Endpoint to‘liq URL bo‘lishi kerak. Oddiy HTTP faqat localhost yoki '
+        'private tarmoq manzillariga ruxsat etiladi; login/parolni URL ichiga yozmang.',
       );
     }
     if (model.trim().isEmpty) {
@@ -77,7 +72,17 @@ class AiService {
     await prefs.setString(_localModelKey, model.trim());
   }
 
-  bool _isPrivateNetworkHost(String host) {
+  static bool isValidLocalEndpoint(String endpoint) {
+    final uri = Uri.tryParse(endpoint.trim());
+    return uri != null &&
+        uri.hasScheme &&
+        const {'http', 'https'}.contains(uri.scheme) &&
+        uri.host.isNotEmpty &&
+        uri.userInfo.isEmpty &&
+        (uri.scheme == 'https' || _isPrivateNetworkHost(uri.host));
+  }
+
+  static bool _isPrivateNetworkHost(String host) {
     final normalized = host.toLowerCase();
     if (normalized == 'localhost' ||
         normalized.endsWith('.localhost') ||
