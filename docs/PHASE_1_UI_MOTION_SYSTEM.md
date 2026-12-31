@@ -50,7 +50,7 @@ No third-party code, screenshots, fonts, or binary assets were copied into the E
 | Core orb | 3.6s gentle scale/halo breathing | Idle visual | Identity only; not listening | Static orb |
 | Main navigation | Fade + small horizontal slide | Destination change | Page continuity | Instant switch |
 | Theme | Material theme interpolation | System light/dark change | Appearance change | Flutter platform behavior |
-| Buttons and cards | Material ink response | Touch | Press acknowledgement | No custom movement |
+| Chat launch card | Ink response + 0.985 scale press feedback | Touch down/up | Press acknowledgement | Static scale + ink response |
 
 ### Motion constraints
 
