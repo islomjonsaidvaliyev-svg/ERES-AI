@@ -133,6 +133,7 @@ class EresCommandService {
       if (input.contains(phrase)) {
         final prefix = input.substring(0, input.indexOf(phrase)).replaceAll('eres', '').trim();
         if (prefix.isNotEmpty) return prefix;
+        if (phrase == 'kalit qayerda') return 'kalit';
       }
     }
     return '';
