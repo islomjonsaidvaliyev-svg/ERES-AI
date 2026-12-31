@@ -13,6 +13,7 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import android.os.SystemClock
 import org.json.JSONObject
 import org.vosk.LibVosk
@@ -61,6 +62,7 @@ class EresVoiceService : Service() {
     private var recognizer: Recognizer? = null
     private var commandMode = false
     private var commandStartedAt = 0L
+    private var wakeLock: PowerManager.WakeLock? = null
     private lateinit var notificationManager: NotificationManager
 
     override fun onCreate() {
@@ -176,6 +178,8 @@ class EresVoiceService : Service() {
             recognizer = null
             runCatching { model?.close() }
             model = null
+            runCatching { if (wakeLock?.isHeld == true) wakeLock?.release() }
+            wakeLock = null
         }
     }
 
@@ -303,6 +307,11 @@ class EresVoiceService : Service() {
         } else {
             startForeground(NOTIFICATION_ID, notification)
         }
+        val power = getSystemService(PowerManager::class.java)
+        wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ERES:BackgroundVoice").apply {
+            setReferenceCounted(false)
+            acquire()
+        }
     }
 
     private fun updateNotification(message: String) {
@@ -322,7 +331,7 @@ class EresVoiceService : Service() {
                 .setContentTitle("ERES — fon ovozli boshqaruv")
                 .setContentText(message)
                 .setOngoing(true)
-                .addAction(Notification.Action.Builder(null, "STOP", stopIntent).build())
+                .addAction(android.R.drawable.ic_menu_close_clear_cancel, "STOP", stopIntent)
                 .build()
         )
     }
@@ -332,14 +341,20 @@ class EresVoiceService : Service() {
     }
 
     private fun stopForegroundCompat() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) stopForeground(STOP_FOREGROUND_REMOVE)
-        else @Suppress("DEPRECATION") stopForeground(true)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+        } else {
+            @Suppress("DEPRECATION")
+            stopForeground(true)
+        }
     }
 
     private fun stopEngine() {
         alive.set(false)
         running = false
         runCatching { audioRecord?.stop() }
+        runCatching { if (wakeLock?.isHeld == true) wakeLock?.release() }
+        wakeLock = null
         emit("stopped", "Fon tinglashi to‘xtatildi.")
     }
 
