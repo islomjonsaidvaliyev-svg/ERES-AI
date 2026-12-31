@@ -20,6 +20,7 @@ import org.vosk.LibVosk
 import org.vosk.LogLevel
 import org.vosk.Model
 import org.vosk.Recognizer
+import __PACKAGE__.MainActivity
 import java.io.File
 import java.net.URL
 import java.util.concurrent.Executors
@@ -165,11 +166,13 @@ class EresVoiceService : Service() {
                 }
             }
         } catch (error: Exception) {
-            emit("error", error.message ?: "Ovoz xizmatida noma’lum xatolik")
-            alive.set(false)
-            running = false
-            stopForegroundCompat()
-            stopSelf()
+            if (alive.get()) {
+                emit("error", error.message ?: "Ovoz xizmatida noma’lum xatolik")
+                alive.set(false)
+                running = false
+                stopForegroundCompat()
+                stopSelf()
+            }
         } finally {
             runCatching { audioRecord?.stop() }
             runCatching { audioRecord?.release() }
