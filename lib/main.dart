@@ -84,7 +84,6 @@ class _EresHomeState extends State<EresHome> {
   bool sending = false;
   bool listening = false;
   bool preparingVoice = false;
-  double voiceDownloadProgress = 0;
 
   @override
   void initState() {
@@ -102,7 +101,11 @@ class _EresHomeState extends State<EresHome> {
       sending = true;
     });
     try {
-      final answer = await aiService.send(brain: route.toLowerCase(), prompt: prompt);
+      final answer = await aiService.send(
+        brain: route.toLowerCase(),
+        prompt: prompt,
+        history: List<Map<String, String>>.unmodifiable(conversation),
+      );
       if (!mounted) return;
       setState(() => conversation.add({'role': 'assistant', 'text': answer}));
       EresNativeBridge.updateLiveIslandStatus('Javob tayyor');
@@ -121,12 +124,10 @@ class _EresHomeState extends State<EresHome> {
       await _stopVoiceInput();
       return;
     }
-    setState(() { preparingVoice = true; voiceDownloadProgress = 0; });
+    setState(() => preparingVoice = true);
     EresNativeBridge.updateLiveIslandStatus('Ovoz modeli tayyorlanmoqda');
     try {
-      await voiceService.prepareModel(onProgress: (progress) {
-        if (mounted) setState(() => voiceDownloadProgress = progress.clamp(0, 100));
-      });
+      await voiceService.prepareModel();
       if (!mounted) return;
       await voiceService.start(onPartial: (text) {
         if (mounted) setState(() => controller.text = text);
@@ -306,9 +307,9 @@ class _EresHomeState extends State<EresHome> {
       if (preparingVoice) Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('O‘zbekcha offline model yuklanmoqda · ${voiceDownloadProgress.toStringAsFixed(0)}%'),
+          const Text('O‘zbekcha offline model tayyorlanmoqda. Birinchi marta model yuklanadi.'),
           const SizedBox(height: 5),
-          LinearProgressIndicator(value: voiceDownloadProgress > 0 ? voiceDownloadProgress / 100 : null),
+          const LinearProgressIndicator(),
         ]),
       ),
       Card(child: Padding(
@@ -377,9 +378,9 @@ class _CapabilityCenterPageState extends State<CapabilityCenterPage> {
   Widget build(BuildContext context) {
     final items = <_Capability>[
       _Capability('Mikrofon', 'Ovozli suhbat va foydalanuvchi boshlagan buyruqlar.', Icons.mic, native['microphone'] == true ? 'Ruxsat berilgan' : 'Ruxsat kerak', true),
-      const _Capability('Nutqni tanish · GigaAM', 'O‘zbekcha nutqni oflayn matnga aylantirish.', Icons.graphic_eq, 'Model ulanmagan', false),
+      const _Capability('Nutqni tanish · Whisper', 'O‘zbekcha nutqni qurilmaning o‘zida oflayn matnga aylantirish.', Icons.graphic_eq, 'Birinchi ishga tushirishda model yuklanadi', false),
       const _Capability('Egasi ovozi · CAM++', 'Ovoz profilini mahalliy boshqarish.', Icons.record_voice_over, 'Namuna kerak', false),
-      const _Capability('Ovozli javob · Gapiring', 'O‘zbekcha oflayn ovozli javob.', Icons.volume_up, 'Ovoz modeli ulanmagan', false),
+      const _Capability('Ovozli javob · Android TTS', 'Qurilmadagi TTS dvigateli orqali javobni o‘qish.', Icons.volume_up, 'O‘zbekcha ovoz mavjudligi qurilmaga bog‘liq', false),
       const _Capability('Uyg‘otish · ERES, eshit!', 'Ovozga moslash va foydalanuvchi yoqadigan wake phrase.', Icons.hearing, 'Kalibrlash kerak', false),
       const _Capability('Shovqin filtri · GTCRN', 'Mikrofon shovqinini kamaytirish.', Icons.graphic_eq_outlined, 'O‘chirilgan', false),
       const _Capability('Ovozni ajratish', 'Ovoz oqimida tanlangan ovozni ajratish.', Icons.spatial_audio, 'Ovoz pipeline ulanmagan', false),
