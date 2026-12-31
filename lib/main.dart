@@ -60,7 +60,7 @@ class _EresShellState extends State<EresShell> {
       HomePage(
         onOpenChat: () => setState(() => selected = 1),
         onOpenReminders: () => _showPendingReminders(context),
-        onOpenSettings: () => setState(() => selected = 3),
+        onOpenSettings: () => setState(() => selected = 4),
       ),
       const AiChatPage(),
       const AppControlPage(),
