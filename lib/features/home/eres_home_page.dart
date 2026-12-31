@@ -107,7 +107,7 @@ class _EresHomePageState extends State<EresHomePage> {
         const Center(child: _SolarOrb()),
         Center(
           child: Container(
-            margin: const EdgeInsets.only(top: -5, bottom: 18),
+            margin: const EdgeInsets.only(top: 0, bottom: 18),
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
             decoration: BoxDecoration(
               color: EresColors.iceBlue.withValues(alpha: dark ? .14 : .10),
