@@ -23,6 +23,10 @@ ERES is a personal AI Agent OS, not merely a chat screen. It combines an assista
 9. Skill-driven implementation. Read relevant project `SKILL.md` files and official docs before implementing each subsystem.
 10. Verify before declaring complete. Tests, APK artifact, installation and physical-device QA are separate gates.
 
+## AI brain architecture
+
+ERES must provide two brain modes: **Local Brain** and **Cloud Brain**, connected to one shared Agent Runtime. Local is the default privacy-first mode; it must never silently fall back to Cloud. Cloud is user-selected, provider-specific, and requires clear disclosure before prompts or attachments leave the device. Auto routing is optional, off by default, and may use only explicitly enabled providers. See `docs/ERES_DUAL_BRAIN_ARCHITECTURE.md` for the full contracts, privacy rules, capability routing and acceptance tests.
+
 ## Product modules
 
 ### 1. ERES Home
