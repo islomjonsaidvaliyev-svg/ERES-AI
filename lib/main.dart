@@ -11,6 +11,7 @@ import 'features/tools/quick_tools_page.dart';
 import 'features/productivity/productivity_hub_page.dart';
 import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
+import 'core/theme/eres_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,10 +23,10 @@ Future<void> main() async {
   runApp(const EresApp());
 }
 
-const Color ink = Color(0xFF172B3A);
-const Color muted = Color(0xFF718797);
-const Color blue = Color(0xFF4E9BCB);
-const Color pale = Color(0xFFF2F8FC);
+const Color ink = EresColors.textPrimaryLight;
+const Color muted = EresColors.textSecondaryLight;
+const Color blue = EresColors.primaryLight;
+const Color pale = EresColors.lightCanvas;
 
 class EresApp extends StatelessWidget {
   const EresApp({super.key});
@@ -35,16 +36,9 @@ class EresApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'ERES AI',
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: pale,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: blue,
-          brightness: Brightness.light,
-          surface: Colors.white,
-        ),
-        fontFamily: 'Roboto',
-      ),
+      theme: EresTheme.light(),
+      darkTheme: EresTheme.dark(),
+      themeMode: ThemeMode.system,
       home: const EresShell(),
     );
   }
@@ -90,8 +84,8 @@ class _EresShellState extends State<EresShell> {
       bottomNavigationBar: NavigationBar(
         height: 72,
         selectedIndex: selected,
-        backgroundColor: Colors.white.withValues(alpha: .94),
-        indicatorColor: const Color(0xFFDDEFFA),
+        backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: .94),
+        indicatorColor: Theme.of(context).colorScheme.primary.withValues(alpha: .16),
         onDestinationSelected: (value) => setState(() => selected = value),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: 'Home'),
