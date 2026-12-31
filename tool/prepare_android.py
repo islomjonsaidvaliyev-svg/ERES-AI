@@ -119,7 +119,7 @@ app_packages = [
 for app_package in app_packages:
     package_query = f'<package android:name="{app_package}" />'
     if package_query not in content:
-        content = content.replace("</queries>", f"        {package_query}\\n    </queries>", 1)
+        content = content.replace("</queries>", f"        {package_query}\n    </queries>", 1)
 
 service_declaration = f"""        <service
             android:name="{package}.voice.EresVoiceService"
