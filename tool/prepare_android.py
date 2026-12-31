@@ -105,6 +105,22 @@ else:
         if marker not in content:
             content = content.replace("</queries>", query_xml + "\n    </queries>", 1)
 
+# Android 11+ package visibility: expose only the apps shown in ERES App Control.
+app_packages = [
+    "org.telegram.messenger",
+    "com.google.android.youtube",
+    "com.android.chrome",
+    "com.google.android.apps.maps",
+    "com.android.settings",
+    "com.google.android.gm",
+    "com.android.vending",
+    "com.android.camera",
+]
+for app_package in app_packages:
+    package_query = f'<package android:name="{app_package}" />'
+    if package_query not in content:
+        content = content.replace("</queries>", f"        {package_query}\\n    </queries>", 1)
+
 service_declaration = f"""        <service
             android:name="{package}.voice.EresVoiceService"
             android:exported="false"
