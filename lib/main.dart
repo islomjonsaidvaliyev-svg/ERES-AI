@@ -603,24 +603,25 @@ class ActionTile extends StatelessWidget {
         semanticLabel: '$title. $subtitle',
         borderRadius: BorderRadius.circular(19),
         child: Material(
-        color: EresColors.charcoalSurface,
-        borderRadius: BorderRadius.circular(19),
-        child: Container(
-          padding: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(19),
-            border: Border.all(color: EresColors.slateBorder),
-            boxShadow: softShadow,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, color: blue, size: 23),
-              const SizedBox(height: 13),
-              Text(title, style: const TextStyle(color: ink, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 3),
-              Text(subtitle, style: const TextStyle(color: muted, fontSize: 11)),
-            ],
+          color: EresColors.charcoalSurface,
+          borderRadius: BorderRadius.circular(19),
+          child: Container(
+            padding: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(19),
+              border: Border.all(color: EresColors.slateBorder),
+              boxShadow: softShadow,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(icon, color: blue, size: 23),
+                const SizedBox(height: 13),
+                Text(title, style: const TextStyle(color: ink, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 3),
+                Text(subtitle, style: const TextStyle(color: muted, fontSize: 11)),
+              ],
+            ),
           ),
         ),
       ),
