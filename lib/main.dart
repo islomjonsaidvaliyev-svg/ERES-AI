@@ -54,18 +54,26 @@ class EresShell extends StatefulWidget {
 
 class _EresShellState extends State<EresShell> {
   int selected = 0;
+  EresCoreState _coreState = EresCoreState.idle;
+
+  void _setCoreState(EresCoreState next) {
+    if (!mounted || _coreState == next) return;
+    setState(() => _coreState = next);
+  }
 
   @override
   Widget build(BuildContext context) {
     final pages = [
       HomePage(
+        coreState: _coreState,
+        onCoreStateChanged: _setCoreState,
         onOpenChat: () => setState(() => selected = 1),
         onOpenReminders: () => _showPendingReminders(context),
         onOpenSettings: () => setState(() => selected = 4),
         onOpenControl: () => setState(() => selected = 2),
         onOpenMemory: () => setState(() => selected = 3),
       ),
-      const AiChatPage(),
+      AiChatPage(onCoreStateChanged: _setCoreState),
       const AppControlPage(),
       const MemoryPage(),
       const ProviderSettingsPage(),
@@ -154,6 +162,8 @@ Future<void> _showPendingReminders(BuildContext context) async {
 class HomePage extends StatelessWidget {
   const HomePage({
     super.key,
+    required this.coreState,
+    required this.onCoreStateChanged,
     required this.onOpenChat,
     required this.onOpenReminders,
     required this.onOpenSettings,
@@ -161,6 +171,8 @@ class HomePage extends StatelessWidget {
     required this.onOpenMemory,
   });
 
+  final EresCoreState coreState;
+  final ValueChanged<EresCoreState> onCoreStateChanged;
   final VoidCallback onOpenChat;
   final VoidCallback onOpenReminders;
   final VoidCallback onOpenSettings;
@@ -246,7 +258,7 @@ class HomePage extends StatelessWidget {
               const Text('ERES sizning buyruqlaringizni kutmoqda.', style: TextStyle(color: muted, fontSize: 12)),
               Center(
                 child: EresCoreVisual(
-                  state: EresCoreState.idle,
+                  state: coreState,
                   fallback: const EresOrb(),
                 ),
               ),
@@ -273,7 +285,7 @@ class HomePage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 18),
-        const BackgroundVoiceCard(),
+        BackgroundVoiceCard(onCoreStateChanged: onCoreStateChanged),
         const SizedBox(height: 22),
         Row(
           children: [
