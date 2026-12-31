@@ -91,7 +91,6 @@ class _EresHomeState extends State<EresHome> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 20,
@@ -122,7 +121,7 @@ class _EresHomeState extends State<EresHome> {
                   const SizedBox(height: 5),
                   Text('Bugun nimani amalga oshiramiz?', style: TextStyle(color: colors.onSurfaceVariant)),
                   const SizedBox(height: 20),
-                  _brainCard(context, colors, dark),
+                  _brainCard(context, colors),
                   const SizedBox(height: 18),
                   Center(child: Column(children: [
                     EresOrb(state: state, size: wide ? 206 : 184),
@@ -174,7 +173,7 @@ class _EresHomeState extends State<EresHome> {
     );
   }
 
-  Widget _brainCard(BuildContext context, ColorScheme colors, bool dark) => Card(
+  Widget _brainCard(BuildContext context, ColorScheme colors) => Card(
     child: Padding(
       padding: const EdgeInsets.all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
