@@ -32,9 +32,12 @@ void main() {
     await tester.scrollUntilVisible(find.text('ERES Productivity'), 220);
     expect(find.text('ERES Productivity'), findsOneWidget);
     await tester.tap(find.text('ERES Productivity'));
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Smart Clipboard'), findsOneWidget);
-    expect(find.text('Routine Automation'), findsOneWidget);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('ERES Hub'), findsOneWidget);
+    expect(find.text('Clipboard'), findsOneWidget);
+    expect(find.text('Quick'), findsOneWidget);
+    expect(find.text('Apps'), findsOneWidget);
     await tester.pageBack();
     await tester.pump(const Duration(milliseconds: 500));
 
