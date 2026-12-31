@@ -69,3 +69,32 @@ Status: planning specification; not implemented or accepted as production UI.
 - Screen operation: user reads the accessibility explanation -> manually enables Android Accessibility in Settings -> ERES verifies the state -> actions are limited to exposed, permitted UI elements.
 - Consequential actions always require an exact-action confirmation; no silent send/post/delete/purchase/security changes.
 - Minimized/background operation is supported only within Android foreground-service, microphone, overlay, and battery policies. Force stop ends active work.
+
+
+## ERES Permission Center
+
+Provide a dedicated, searchable permission dashboard. Each capability row must show: purpose, current verified state, whether it is optional/required for a specific feature, Android settings action, and a fallback when denied. Never display “Granted” based only on a previous tap; verify the live OS permission/service state.
+
+### Permission groups
+- Microphone: voice conversation and user-started voice commands.
+- Notifications: ongoing agent status, task progress, and Live Island notification fallback.
+- Contacts: find and select a contact by name; request only when the user invokes contact lookup.
+- Phone: initiate calls through supported Android intents/roles; access call history only where the OS, permission model, and distribution policy permit it.
+- Messages: read or reply only through supported Android roles/APIs and permissions. Do not assume unrestricted SMS access; explain any default-SMS-role requirement and offer share/compose fallback.
+- Location: foreground location for navigation and contextual help; background location only for a user-enabled arrival/departure reminder that genuinely needs it.
+- Calendar: view/create events only after the relevant access is granted.
+- Photos and media: prefer Android Photo Picker; request broader media access only when a specific feature genuinely requires it.
+- Nearby devices: Bluetooth headset and supported nearby-device connections.
+- Display over other apps: optional floating Live Island overlay.
+- Accessibility: optional user-enabled service for supported UI assistance; explain its scope and limitations before opening Settings.
+- Screen capture: per-session Android MediaProjection consent, with a visible sharing indicator and stop action.
+- Background execution: correctly declared foreground service and ongoing notification for eligible active work.
+- Auto-start/background allowance: manufacturer-specific guidance only where available; never promise that this overrides Android background limits.
+
+### Permission UX rules
+- Ask just in time, after the user invokes the feature, not as a wall of requests on first launch.
+- Explain the concrete feature benefit before opening the Android system permission dialog/settings.
+- Distinguish “Not requested”, “Granted”, “Denied”, “Permanently denied”, “Restricted by system”, and “Unavailable on this device”.
+- Offer “Not now” and a usable fallback wherever possible.
+- Provide a route to Android App info/settings to revoke permissions.
+- Do not request call-log, SMS, background-location, broad photo, or accessibility access unless the corresponding feature is implemented, necessary, policy-compliant, and clearly explained.
