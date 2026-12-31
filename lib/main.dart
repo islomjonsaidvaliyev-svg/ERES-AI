@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'pages/brain_settings_page.dart';
@@ -199,6 +200,26 @@ class _EresHomeState extends State<EresHome> {
         ]),
         actions: [
           IconButton(
+            tooltip: 'Suhbatni tozalash',
+            onPressed: sending || conversation.isEmpty ? null : () async {
+              final confirm = await showDialog<bool>(
+                context: context,
+                builder: (dialogContext) => AlertDialog(
+                  title: const Text('Suhbatni tozalaysizmi?'),
+                  content: const Text('Mahalliy saqlangan suhbat tarixi ham o‘chiriladi.'),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Bekor qilish')),
+                    FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Tozalash')),
+                  ],
+                ),
+              );
+              if (confirm != true) return;
+              await memoryService.clear();
+              if (mounted) setState(conversation.clear);
+            },
+            icon: const Icon(Icons.delete_sweep_outlined),
+          ),
+          IconButton(
             tooltip: 'Diagnostika',
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DiagnosticsPage())),
             icon: const Icon(Icons.health_and_safety_outlined),
@@ -292,7 +313,18 @@ class _EresHomeState extends State<EresHome> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: Text(message['text'] ?? '')),
-                if (message['role'] == 'assistant')
+                if (message['role'] == 'assistant') ...[
+                  IconButton(
+                    tooltip: 'Javobdan nusxa olish',
+                    onPressed: () async {
+                      await Clipboard.setData(ClipboardData(text: message['text'] ?? ''));
+                      if (!mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Javob nusxalandi.')),
+                      );
+                    },
+                    icon: const Icon(Icons.copy_outlined),
+                  ),
                   IconButton(
                     tooltip: 'Javobni ovoz chiqarib o‘qish',
                     onPressed: () async {
@@ -308,6 +340,7 @@ class _EresHomeState extends State<EresHome> {
                     },
                     icon: const Icon(Icons.volume_up_outlined),
                   ),
+                ],
               ],
             ),
           ),
