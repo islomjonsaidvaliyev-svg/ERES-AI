@@ -6,7 +6,7 @@ ERES is an Android-first personal AI assistant built with Flutter and Dart.
 
 - Flutter / Material 3 application shell.
 - Animated ERES orb drawn with a Flutter custom painter.
-- Home, Chat, Agents, and Settings navigation.
+- Redesigned animated Home dashboard with direct access to AI Chat, Vision AI, App Control, Memory Timeline, local Reminders, and Background Voice.
 - Google Gemini chat integration using the `google_generative_ai` package.
 - Secure on-device API-key storage using `flutter_secure_storage`.
 - Local chat history persistence using `shared_preferences`.
@@ -73,15 +73,15 @@ The Android build generates a native Vosk-based voice foreground service through
 - Wake phrase candidate: **“Hey ERES”** using a Vosk phrase grammar over the Uzbek model. This is not a dedicated trained wake-word model and is not yet validated on a physical phone.
 - First-use model download: approximately **51 MB**, downloaded once to the app's private files directory.
 - Recognition: Vosk Uzbek small model, processed locally on the phone.
-- Background mode: user must enable it from Settings while ERES is visible and grant microphone + notification permissions.
-- Android shows an ongoing notification with a **STOP** action. The app also provides a Stop switch in Settings.
+- Background mode: user must enable the Hey ERES switch on the Home screen while ERES is visible and grant microphone + notification permissions.
+- Android shows an ongoing **ERES VOICE — MIKROFON FAOL** notification with a **STOP** action. The Home screen also shows the current service state and a Stop switch.
 - Raw microphone audio is not saved or uploaded. Only the final recognized command is temporarily stored locally so the app can retrieve it after reopening.
 - Android Force Stop, revoked permissions, battery restrictions, and some manufacturer power managers can stop the service. ERES does not bypass these controls.
 - A partial wake lock is used while the user has explicitly enabled background listening; this can increase battery use.
 
 ### Current milestone boundary
 
-This milestone contains the Android foreground service, offline Uzbek model download, phrase-grammar/command recognition pipeline, and Flutter controls. It does **not** guarantee recognition while the app is backgrounded, execute every command from every app state, or provide a full Gemini voice conversation while the Flutter UI is closed. Background command delivery is currently handled when Chat is active or reopened. The phrase “Hey ERES” must be validated on real devices; if the Uzbek acoustic model does not reliably recognize it, a separately licensed dedicated model is required.
+This milestone contains the Android foreground service, offline Uzbek model download, phrase-grammar/command recognition pipeline, Home-screen controls, and a persistent microphone-active notification. It does **not** guarantee recognition while the app is backgrounded, execute every command from every app state, or provide a full Gemini voice conversation while the Flutter UI is closed. Background command delivery is currently handled when Chat is active or reopened. The phrase “Hey ERES” must be validated on real devices; if the Uzbek acoustic model does not reliably recognize it, a separately licensed dedicated model is required.
 
 ### Android generation
 
