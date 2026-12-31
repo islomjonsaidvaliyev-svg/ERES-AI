@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'pages/brain_settings_page.dart';
+import 'pages/memory_page.dart';
 import 'services/eres_ai_service.dart';
 import 'services/eres_native_bridge.dart';
 import 'services/eres_offline_voice_service.dart';
+import 'services/eres_memory_service.dart';
 import 'services/eres_settings.dart';
 
 Future<void> main() async {
@@ -80,6 +82,7 @@ class _EresHomeState extends State<EresHome> {
   final controller = TextEditingController();
   final aiService = EresAiService();
   final voiceService = EresOfflineVoiceService();
+  final memoryService = EresMemoryService();
   final List<Map<String, String>> conversation = [];
   bool sending = false;
   bool listening = false;
@@ -89,6 +92,13 @@ class _EresHomeState extends State<EresHome> {
   void initState() {
     super.initState();
     route = widget.settings.preferredBrain == 'cloud' ? 'Cloud' : 'Local';
+    _restoreConversation();
+  }
+
+  Future<void> _restoreConversation() async {
+    final saved = await memoryService.load();
+    if (!mounted) return;
+    setState(() { conversation..clear()..addAll(saved); });
   }
 
   Future<void> _sendPrompt() async {
@@ -100,6 +110,7 @@ class _EresHomeState extends State<EresHome> {
       controller.clear();
       sending = true;
     });
+    unawaited(memoryService.save(conversation));
     try {
       final answer = await aiService.send(
         brain: route.toLowerCase(),
@@ -108,6 +119,7 @@ class _EresHomeState extends State<EresHome> {
       );
       if (!mounted) return;
       setState(() => conversation.add({'role': 'assistant', 'text': answer}));
+      unawaited(memoryService.save(conversation));
       EresNativeBridge.updateLiveIslandStatus('Javob tayyor');
     } catch (error) {
       if (!mounted) return;
@@ -175,7 +187,7 @@ class _EresHomeState extends State<EresHome> {
       _homePage(context),
       CapabilityCenterPage(settings: widget.settings),
       const _TasksPage(),
-      _SettingsPage(settings: widget.settings, onThemeChanged: widget.onThemeChanged, aiService: aiService),
+      _SettingsPage(settings: widget.settings, onThemeChanged: widget.onThemeChanged, aiService: aiService, memoryService: memoryService),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -504,10 +516,11 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
 }
 
 class _SettingsPage extends StatefulWidget {
-  const _SettingsPage({required this.settings, required this.onThemeChanged, required this.aiService});
+  const _SettingsPage({required this.settings, required this.onThemeChanged, required this.aiService, required this.memoryService});
   final EresSettings settings;
   final ValueChanged<bool> onThemeChanged;
   final EresAiService aiService;
+  final EresMemoryService memoryService;
   @override
   State<_SettingsPage> createState() => _SettingsPageState();
 }
@@ -518,6 +531,7 @@ class _SettingsPageState extends State<_SettingsPage> {
     Card(child: SwitchListTile(title: const Text('Dark mode'), value: widget.settings.darkMode, onChanged: (v) async { await widget.settings.setDarkMode(v); widget.onThemeChanged(v); setState(() {}); })),
     Card(child: ListTile(title: const Text('Live Island boshqaruvi'), subtitle: const Text('Faollashtirish va Android ruxsatlari'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CapabilityCenterPage(settings: widget.settings))))),
     Card(child: ListTile(title: const Text('Local / Cloud AI ulanishlari'), subtitle: const Text('Ollama serveri va Cloud provider sozlamalari'), leading: const Icon(Icons.memory), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => BrainSettingsPage(service: widget.aiService))))),
+    Card(child: ListTile(title: const Text('Mahalliy suhbat xotirasi'), subtitle: const Text('Suhbatlar faqat shu qurilmada saqlanadi'), leading: const Icon(Icons.history), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => MemoryPage(service: widget.memoryService))))),
     Card(child: SwitchListTile(title: const Text('Javob matnini ko‘rsatish'), subtitle: const Text('Live Island kengaytirilganda javob preview'), value: widget.settings.showResponsePreview, onChanged: (v) async { await widget.settings.setShowResponsePreview(v); setState(() {}); })),
     Card(child: SwitchListTile(title: const Text('Ovoz animatsiyasi'), value: widget.settings.voiceAnimation, onChanged: (v) async { await widget.settings.setVoiceAnimation(v); setState(() {}); })),
     Card(child: ListTile(title: const Text('Ruxsatlar va diagnostika'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DiagnosticsPage())))),
