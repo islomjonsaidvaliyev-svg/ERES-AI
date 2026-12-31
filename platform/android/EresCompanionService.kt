@@ -1,5 +1,6 @@
 package ai.eres.eres
 
+import android.animation.ValueAnimator
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -27,6 +28,7 @@ class EresCompanionService : Service() {
     private var layoutParams: WindowManager.LayoutParams? = null
     private var statusLabel: TextView? = null
     private var statusText: String = "Tayyor"
+    private var pulseAnimator: ValueAnimator? = null
 
     companion object {
         const val ACTION_STOP = "ai.eres.eres.action.STOP_COMPANION"
@@ -129,7 +131,7 @@ class EresCompanionService : Service() {
             elevation = 14f
         }
         val orb = TextView(this).apply {
-            text = "◉"
+            text = "●"
             textSize = 21f
             setTextColor(0xFF75C4FF.toInt())
             setPadding(0, 0, 10, 0)
@@ -150,6 +152,19 @@ class EresCompanionService : Service() {
         }
         statusLabel = label
         root.addView(orb)
+        pulseAnimator?.cancel()
+        pulseAnimator = ValueAnimator.ofFloat(0.72f, 1.0f).apply {
+            duration = 1050
+            repeatMode = ValueAnimator.REVERSE
+            repeatCount = ValueAnimator.INFINITE
+            addUpdateListener { animation ->
+                val scale = animation.animatedValue as Float
+                orb.scaleX = scale
+                orb.scaleY = scale
+                orb.alpha = 0.68f + (scale - 0.72f) * 0.9f
+            }
+            start()
+        }
         root.addView(label)
         root.addView(close)
 
@@ -177,6 +192,8 @@ class EresCompanionService : Service() {
     }
 
     private fun removeIsland() {
+        pulseAnimator?.cancel()
+        pulseAnimator = null
         val view = islandView ?: return
         try { windowManager?.removeView(view) } catch (_: Exception) { }
         islandView = null
@@ -221,6 +238,8 @@ class EresCompanionService : Service() {
     }
 
     override fun onDestroy() {
+        pulseAnimator?.cancel()
+        pulseAnimator = null
         removeIsland()
         isRunning = false
         super.onDestroy()
