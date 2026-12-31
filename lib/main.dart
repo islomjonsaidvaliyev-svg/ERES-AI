@@ -1,0 +1,393 @@
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'services/eres_native_bridge.dart';
+import 'services/eres_settings.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final settings = EresSettings(await SharedPreferences.getInstance());
+  runApp(EresApp(settings: settings));
+}
+
+class EresApp extends StatefulWidget {
+  const EresApp({super.key, required this.settings});
+  final EresSettings settings;
+
+  @override
+  State<EresApp> createState() => _EresAppState();
+}
+
+class _EresAppState extends State<EresApp> {
+  late bool dark = widget.settings.darkMode;
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    title: 'ERES',
+    themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+    theme: _theme(Brightness.light),
+    darkTheme: _theme(Brightness.dark),
+    home: EresHome(
+      settings: widget.settings,
+      onThemeChanged: (value) async {
+        await widget.settings.setDarkMode(value);
+        setState(() => dark = value);
+      },
+    ),
+  );
+}
+
+ThemeData _theme(Brightness brightness) {
+  final isDark = brightness == Brightness.dark;
+  const blue = Color(0xFF69B7FF);
+  return ThemeData(
+    useMaterial3: true,
+    brightness: brightness,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: blue,
+      brightness: brightness,
+      surface: isDark ? const Color(0xFF121D29) : Colors.white,
+    ),
+    scaffoldBackgroundColor: isDark ? const Color(0xFF0B1118) : const Color(0xFFF4F8FC),
+    cardTheme: CardThemeData(
+      elevation: 0,
+      color: isDark ? const Color(0xFF121D29) : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: isDark ? const Color(0xFF26394B) : const Color(0xFFD5E0E9)),
+      ),
+    ),
+  );
+}
+
+class EresHome extends StatefulWidget {
+  const EresHome({super.key, required this.settings, required this.onThemeChanged});
+  final EresSettings settings;
+  final ValueChanged<bool> onThemeChanged;
+
+  @override
+  State<EresHome> createState() => _EresHomeState();
+}
+
+class _EresHomeState extends State<EresHome> {
+  int tab = 0;
+  String route = 'Local';
+  final controller = TextEditingController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      _homePage(context),
+      CapabilityCenterPage(settings: widget.settings),
+      const _TasksPage(),
+      _SettingsPage(settings: widget.settings, onThemeChanged: widget.onThemeChanged),
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        title: const Row(children: [
+          Icon(Icons.blur_circular, size: 25),
+          SizedBox(width: 9),
+          Text('ERES', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2)),
+        ]),
+        actions: [
+          IconButton(
+            tooltip: 'Diagnostika',
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DiagnosticsPage())),
+            icon: const Icon(Icons.health_and_safety_outlined),
+          ),
+        ],
+      ),
+      body: SafeArea(child: pages[tab]),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: tab,
+        onDestinationSelected: (value) => setState(() => tab = value),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.tune), label: 'Imkoniyatlar'),
+          NavigationDestination(icon: Icon(Icons.task_alt), label: 'Vazifalar'),
+          NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Sozlama'),
+        ],
+      ),
+    );
+  }
+
+  Widget _homePage(BuildContext context) => ListView(
+    padding: const EdgeInsets.fromLTRB(18, 10, 18, 24),
+    children: [
+      Text('Xush kelibsiz', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
+      const SizedBox(height: 5),
+      Text('Bugun nimani amalga oshiramiz?', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+      const SizedBox(height: 18),
+      Card(child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Row(children: [Icon(Icons.memory), SizedBox(width: 8), Text('Faol miya', style: TextStyle(fontWeight: FontWeight.w800)), Spacer(), _Tag('DEMO')]),
+          const SizedBox(height: 12),
+          SegmentedButton<String>(
+            segments: const [
+              ButtonSegment(value: 'Local', label: Text('Local'), icon: Icon(Icons.phone_android)),
+              ButtonSegment(value: 'Cloud', label: Text('Cloud'), icon: Icon(Icons.cloud_outlined)),
+            ],
+            selected: {route},
+            onSelectionChanged: (v) => setState(() => route = v.first),
+          ),
+          const SizedBox(height: 8),
+          Text(route == 'Local'
+              ? 'Mahalliy model hali ulanmagan. AI javobi tayyor deb ko‘rsatilmaydi.'
+              : 'Cloud provider ulanmagan. Ma’lumot uzatish hozircha amalga oshirilmaydi.',
+            style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+        ]),
+      )),
+      const SizedBox(height: 22),
+      Center(child: Column(children: [
+        const EresOrb(),
+        const SizedBox(height: 10),
+        Text('ERES tayyor', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+        const Text('AI modeli ulanmagan', style: TextStyle(color: Colors.orange)),
+      ])),
+      const SizedBox(height: 20),
+      Card(child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(children: [
+          Expanded(child: TextField(controller: controller, decoration: const InputDecoration(hintText: 'ERES’ga vazifa yozing…', border: InputBorder.none))),
+          IconButton(onPressed: () => _showInfo(context, 'AI hali ulanmagan', 'Local yoki Cloud model sozlangandan keyin bu yerda haqiqiy javoblar paydo bo‘ladi.'), icon: const Icon(Icons.arrow_upward)),
+        ]),
+      )),
+      const SizedBox(height: 18),
+      Text('Tezkor kirish', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+      const SizedBox(height: 8),
+      GridView.count(
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        childAspectRatio: 1.8,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        children: const [
+          _QuickCard(icon: Icons.graphic_eq, title: 'Ovoz', detail: 'Sozlash kerak'),
+          _QuickCard(icon: Icons.bubble_chart, title: 'Live Island', detail: 'Native bosqichda'),
+          _QuickCard(icon: Icons.memory, title: 'Xotira', detail: 'Mahalliy sozlama'),
+          _QuickCard(icon: Icons.security, title: 'Xavfsizlik', detail: 'Tasdiqlash yoqilgan'),
+        ],
+      ),
+    ],
+  );
+}
+
+class CapabilityCenterPage extends StatefulWidget {
+  const CapabilityCenterPage({super.key, required this.settings});
+  final EresSettings settings;
+  @override
+  State<CapabilityCenterPage> createState() => _CapabilityCenterPageState();
+}
+
+class _CapabilityCenterPageState extends State<CapabilityCenterPage> {
+  Map<String, dynamic> native = const {};
+  bool loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final state = await EresNativeBridge.permissionSnapshot();
+    if (!mounted) return;
+    setState(() { native = state; loading = false; });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = <_Capability>[
+      _Capability('Mikrofon', 'Ovozli suhbat va foydalanuvchi boshlagan buyruqlar.', Icons.mic, native['microphone'] == true ? 'Ruxsat berilgan' : 'Ruxsat kerak', true),
+      const _Capability('Nutqni tanish · GigaAM', 'O‘zbekcha nutqni oflayn matnga aylantirish.', Icons.graphic_eq, 'Model ulanmagan', false),
+      const _Capability('Egasi ovozi · CAM++', 'Ovoz profilini mahalliy boshqarish.', Icons.record_voice_over, 'Namuna kerak', false),
+      const _Capability('Ovozli javob · Gapiring', 'O‘zbekcha oflayn ovozli javob.', Icons.volume_up, 'Ovoz modeli ulanmagan', false),
+      const _Capability('Uyg‘otish · ERES, eshit!', 'Ovozga moslash va foydalanuvchi yoqadigan wake phrase.', Icons.hearing, 'Kalibrlash kerak', false),
+      const _Capability('Shovqin filtri · GTCRN', 'Mikrofon shovqinini kamaytirish.', Icons.graphic_eq_outlined, 'O‘chirilgan', false),
+      const _Capability('Ovozni ajratish', 'Ovoz oqimida tanlangan ovozni ajratish.', Icons.spatial_audio, 'Ovoz pipeline ulanmagan', false),
+      const _Capability('Ekran boshqaruvi', 'Accessibility orqali qo‘llab-quvvatlanadigan UI yordami.', Icons.accessibility_new, 'Xizmat ulanmagan', false),
+      const _Capability('Ekrandagi matn · OCR', 'Rasm va ekrandagi matnni aniqlash.', Icons.document_scanner, 'OCR engine ulanmagan', false),
+      const _Capability('Onlayn AI', 'Cloud model; so‘rovdan oldin ma’lumot uzatilishi ko‘rsatiladi.', Icons.cloud, 'Provider sozlanmagan', false),
+    ];
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text('AI imkoniyatlari', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+        const SizedBox(height: 5),
+        const Text('Holat faqat tekshirilgan integratsiyaga qarab ko‘rsatiladi.'),
+        const SizedBox(height: 14),
+        Card(child: Column(children: [
+          ListTile(
+            leading: const Icon(Icons.security),
+            title: const Text('Android ruxsatlari'),
+            subtitle: Text(loading ? 'Tekshirilmoqda…' : 'Mikrofon: ${native['microphone'] == true ? 'Ruxsat berilgan' : 'Ruxsat yo‘q'} · Bildirishnoma: ${native['notifications'] == true ? 'Ruxsat berilgan' : 'Ruxsat yo‘q'}'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DiagnosticsPage())),
+          ),
+          const Divider(height: 1),
+          SwitchListTile(
+            title: const Text('Live Island sozlamasi'),
+            subtitle: const Text('Hozircha saqlanadigan afzallik; floating overlay hali ulanmagan.'),
+            value: widget.settings.liveIslandEnabled,
+            onChanged: (v) async { await widget.settings.setLiveIslandEnabled(v); setState(() {}); },
+          ),
+        ])),
+        const SizedBox(height: 12),
+        ...items.map((item) => Card(child: ListTile(
+          leading: Icon(item.icon),
+          title: Text(item.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+          subtitle: Text('${item.description}\n${item.status}'),
+          isThreeLine: true,
+          trailing: item.permission ? const Icon(Icons.chevron_right) : const Icon(Icons.lock_outline),
+          onTap: item.permission ? () async {
+            await EresNativeBridge.requestMicrophone();
+            await _refresh();
+          } : () => _showInfo(context, item.name, '${item.status}. Bu imkoniyat keyingi integratsiya bosqichida ulanadi.'),
+        ))),
+      ],
+    );
+  }
+}
+
+class DiagnosticsPage extends StatefulWidget {
+  const DiagnosticsPage({super.key});
+  @override
+  State<DiagnosticsPage> createState() => _DiagnosticsPageState();
+}
+
+class _DiagnosticsPageState extends State<DiagnosticsPage> {
+  Map<String, dynamic> snapshot = {};
+  bool loading = true;
+  @override
+  void initState() { super.initState(); refresh(); }
+  Future<void> refresh() async {
+    final result = await EresNativeBridge.permissionSnapshot();
+    if (!mounted) return;
+    setState(() { snapshot = result; loading = false; });
+  }
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Ruxsatlar va diagnostika')),
+    body: ListView(padding: const EdgeInsets.all(16), children: [
+      Card(child: Column(children: [
+        _PermissionRow('Mikrofon', snapshot['microphone'], loading),
+        _PermissionRow('Bildirishnomalar', snapshot['notifications'], loading),
+        _PermissionRow('Boshqa ilovalar ustida ko‘rsatish', snapshot['overlay'], loading),
+        _PermissionRow('Accessibility xizmati', snapshot['accessibility'], loading),
+      ])),
+      const SizedBox(height: 12),
+      FilledButton.icon(onPressed: refresh, icon: const Icon(Icons.refresh), label: const Text('Holatni qayta tekshirish')),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(onPressed: () async { await EresNativeBridge.openOverlaySettings(); }, icon: const Icon(Icons.open_in_new), label: const Text('Overlay ruxsat sozlamalari')),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(onPressed: () async { await EresNativeBridge.openAppSettings(); }, icon: const Icon(Icons.settings), label: const Text('Ilova sozlamalari')),
+      const SizedBox(height: 14),
+      const Text('Eslatma: ruxsatlar Android tomonidan boshqariladi. Ruxsat berish ilova hali amalga oshirmagan funksiyani avtomatik ishga tushirmaydi.'),
+    ]),
+  );
+}
+
+class _SettingsPage extends StatefulWidget {
+  const _SettingsPage({required this.settings, required this.onThemeChanged});
+  final EresSettings settings;
+  final ValueChanged<bool> onThemeChanged;
+  @override
+  State<_SettingsPage> createState() => _SettingsPageState();
+}
+class _SettingsPageState extends State<_SettingsPage> {
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(16), children: [
+    Text('Sozlamalar', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+    Card(child: SwitchListTile(title: const Text('Dark mode'), value: widget.settings.darkMode, onChanged: (v) async { await widget.settings.setDarkMode(v); widget.onThemeChanged(v); setState(() {}); })),
+    Card(child: SwitchListTile(title: const Text('Live Island'), subtitle: const Text('Saqlanadigan afzallik; overlay hali native ulanmagan.'), value: widget.settings.liveIslandEnabled, onChanged: (v) async { await widget.settings.setLiveIslandEnabled(v); setState(() {}); })),
+    Card(child: ListTile(title: const Text('Ruxsatlar va diagnostika'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DiagnosticsPage())))),
+    Card(child: ListTile(title: const Text('Maxfiylik'), subtitle: const Text('Cloud ulanishi faollashganda ma’lumot uzatilishi oldindan ko‘rsatiladi.'))),
+  ]);
+}
+
+class _TasksPage extends StatelessWidget {
+  const _TasksPage();
+  @override
+  Widget build(BuildContext context) => const Center(child: Padding(
+    padding: EdgeInsets.all(28),
+    child: Column(mainAxisSize: MainAxisSize.min, children: [
+      Icon(Icons.inbox_outlined, size: 48),
+      SizedBox(height: 12),
+      Text('Hozircha vazifalar yo‘q', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
+      SizedBox(height: 6),
+      Text('Agent va model ulanishi tugagach, vazifalar shu yerda ko‘rinadi.', textAlign: TextAlign.center),
+    ]),
+  ));
+}
+
+class EresOrb extends StatefulWidget {
+  const EresOrb({super.key});
+  @override
+  State<EresOrb> createState() => _EresOrbState();
+}
+class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
+  late final controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 3400))..repeat();
+  @override
+  void dispose() { controller.dispose(); super.dispose(); }
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    return SizedBox(width: 184, height: 184, child: AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) {
+        final phase = reduced ? 0.0 : controller.value * 6.283;
+        final pulse = reduced ? 1.0 : 1 + .025 * (0.5 + .5 * (phase == 0 ? 0 : phase.sin()));
+        return CustomPaint(painter: _OrbPainter(phase, pulse));
+      },
+    ));
+  }
+}
+class _OrbPainter extends CustomPainter {
+  _OrbPainter(this.phase, this.pulse);
+  final double phase;
+  final double pulse;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    const color = Color(0xFF69B7FF);
+    final radius = size.shortestSide * .30;
+    canvas.drawCircle(center, radius * 1.55, Paint()..color = color.withValues(alpha: .10)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 20));
+    canvas.drawCircle(center, radius * 1.35, Paint()..color = color.withValues(alpha: .32)..style = PaintingStyle.stroke..strokeWidth = 1.5);
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius * 1.35), phase, 2.8, false, Paint()..color = color..style = PaintingStyle.stroke..strokeWidth = 3..strokeCap = StrokeCap.round);
+    canvas.drawCircle(center, radius * pulse, Paint()..shader = const RadialGradient(colors: [Color(0xFFB5E1FF), Color(0xFF2876B6), Color(0xFF101B27)]).createShader(Rect.fromCircle(center: center, radius: radius)));
+  }
+  @override
+  bool shouldRepaint(covariant _OrbPainter old) => old.phase != phase || old.pulse != pulse;
+}
+
+class _Tag extends StatelessWidget {
+  const _Tag(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => DecoratedBox(decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary.withValues(alpha: .12), borderRadius: BorderRadius.circular(20)), child: Padding(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5), child: Text(text, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 10, fontWeight: FontWeight.w800))));
+}
+class _QuickCard extends StatelessWidget {
+  const _QuickCard({required this.icon, required this.title, required this.detail});
+  final IconData icon; final String title; final String detail;
+  @override
+  Widget build(BuildContext context) => Card(child: Padding(padding: const EdgeInsets.all(12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [Icon(icon, color: Theme.of(context).colorScheme.primary), const SizedBox(height: 7), Text(title, style: const TextStyle(fontWeight: FontWeight.w800)), Text(detail, style: const TextStyle(fontSize: 11))])));
+}
+class _Capability {
+  const _Capability(this.name, this.description, this.icon, this.status, this.permission);
+  final String name, description, status; final IconData icon; final bool permission;
+}
+class _PermissionRow extends StatelessWidget {
+  const _PermissionRow(this.name, this.granted, this.loading);
+  final String name; final bool? granted; final bool loading;
+  @override
+  Widget build(BuildContext context) => ListTile(leading: Icon(granted == true ? Icons.check_circle : Icons.info_outline, color: granted == true ? Colors.green : Colors.orange), title: Text(name), subtitle: Text(loading ? 'Tekshirilmoqda…' : granted == true ? 'Ruxsat berilgan' : 'Ruxsat berilmagan'));
+}
+void _showInfo(BuildContext context, String title, String message) => showDialog<void>(context: context, builder: (context) => AlertDialog(title: Text(title), content: Text(message), actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Yopish'))]));
