@@ -56,7 +56,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
     _ticker?.cancel();
     _ticker = null;
     setState(() {
-      _remainingSeconds = left.clamp(0, _totalSeconds);
+      _remainingSeconds = left.clamp(0, _totalSeconds).toInt();
       _running = false;
       _finishAt = null;
     });
