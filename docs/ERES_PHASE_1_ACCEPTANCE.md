@@ -9,7 +9,8 @@
 - [x] Customizable Home dashboard requirements documented.
 - [x] ERES Orb state language documented.
 - [x] Motion and accessibility foundations documented.
-- [ ] Palette contrast pairs pass automated verification.
+- [x] Selected text-token contrast pairs spot-checked (see research log).
+- [ ] Full component/state/translucent-surface contrast audit.
 - [ ] Core layouts reviewed at compact, medium and expanded widths.
 - [ ] User approves or requests changes to the design direction.
 
@@ -18,7 +19,7 @@
 - [x] Flutter UI skill consulted.
 - [x] Flutter UX skill consulted.
 - [x] UI motion reference consulted and adapted to Flutter.
-- [x] ERES-specific skills drafted in this repository.
+- [x] ERES-specific design-system, Flutter UI, motion and orb skills committed.
 - [ ] Stage 1 consistency review completed.
 
 ## Engineering readiness
