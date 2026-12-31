@@ -206,3 +206,8 @@ Branch: `rebuild/phase-3-voice-vision-memory` (based on `rebuild/phase-2-chat-se
 ## Phase 4 — Planner, Productivity, Tools and Android Control
 
 Branch: `rebuild/phase-4-planner-productivity-control` (based on `rebuild/phase-3-voice-vision-memory`). Daily Planner, Focus Timer, Quick Tools, Productivity Hub, and App Control have been migrated to the shared Obsidian Violet palette while preserving their existing local storage, timer, clipboard, speech, reminder, and app-launch flows. See `docs/ERES_REBUILD_STATUS.md` for scope and verification status.
+
+
+## Phase 5 — Shared Motion System
+
+Branch: `rebuild/phase-5-motion-system` (based on `rebuild/phase-4-planner-productivity-control`). Adds shared motion tokens, accessible press feedback, reveal transitions, status pulse, page transitions, and reduced-motion-aware ERES Core animation. Includes focused widget tests. See `docs/ERES_REBUILD_STATUS.md` for scope and verification status.

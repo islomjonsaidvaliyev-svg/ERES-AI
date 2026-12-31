@@ -13,6 +13,7 @@ import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
 import 'core/theme/eres_colors.dart';
 import 'core/theme/eres_theme.dart';
+import 'core/motion/eres_motion.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -71,9 +72,8 @@ class _EresShellState extends State<EresShell> {
     return Scaffold(
       body: SafeArea(
         child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 320),
-          switchInCurve: Curves.easeOutCubic,
-          switchOutCurve: Curves.easeInCubic,
+          duration: EresMotion.duration(context, EresMotion.page),
+          transitionBuilder: eresMotionTransition,
           child: KeyedSubtree(
             key: ValueKey(selected),
             child: pages[selected],
@@ -253,12 +253,12 @@ class HomePage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(color: EresColors.slateBorder),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.circle, size: 7, color: EresColors.success),
-                      SizedBox(width: 7),
-                      Text('ERES TAYYOR', style: TextStyle(fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800, color: ink)),
+                      const EresStatusPulse(color: EresColors.success, size: 7),
+                      const SizedBox(width: 7),
+                      const Text('ERES TAYYOR', style: TextStyle(fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800, color: ink)),
                     ],
                   ),
                 ),
@@ -491,7 +491,22 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
   late final AnimationController controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 5200),
-  )..repeat();
+  );
+
+  void _syncMotion() {
+    if (EresMotion.reduced(context)) {
+      if (controller.isAnimating) controller.stop();
+      controller.value = 0;
+    } else if (!controller.isAnimating) {
+      controller.repeat();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncMotion();
+  }
 
   @override
   void dispose() {
@@ -582,28 +597,31 @@ class ActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: EresColors.charcoalSurface,
-      borderRadius: BorderRadius.circular(19),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(19),
+    return EresReveal(
+      child: EresPressable(
         onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(19),
-            border: Border.all(color: EresColors.slateBorder),
-            boxShadow: softShadow,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, color: blue, size: 23),
-              const SizedBox(height: 13),
-              Text(title, style: const TextStyle(color: ink, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 3),
-              Text(subtitle, style: const TextStyle(color: muted, fontSize: 11)),
-            ],
+        semanticLabel: '$title. $subtitle',
+        borderRadius: BorderRadius.circular(19),
+        child: Material(
+          color: EresColors.charcoalSurface,
+          borderRadius: BorderRadius.circular(19),
+          child: Container(
+            padding: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(19),
+              border: Border.all(color: EresColors.slateBorder),
+              boxShadow: softShadow,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(icon, color: blue, size: 23),
+                const SizedBox(height: 13),
+                Text(title, style: const TextStyle(color: ink, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 3),
+                Text(subtitle, style: const TextStyle(color: muted, fontSize: 11)),
+              ],
+            ),
           ),
         ),
       ),
