@@ -33,7 +33,11 @@ const Color blue = EresColors.electricViolet;
 const Color pale = EresColors.obsidianBlack;
 
 class EresApp extends StatelessWidget {
-  const EresApp({super.key});
+  const EresApp({super.key, this.disableAnimationsForTest = false});
+
+  /// Allows widget tests to exercise the same reduced-motion path as users
+  /// whose operating-system accessibility setting disables animations.
+  final bool disableAnimationsForTest;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +45,16 @@ class EresApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'ERES AI',
       theme: EresTheme.dark,
+      builder: (context, child) {
+        final media = MediaQuery.of(context);
+        return MediaQuery(
+          data: media.copyWith(
+            disableAnimations:
+                media.disableAnimations || disableAnimationsForTest,
+          ),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: const EresShell(),
     );
   }
