@@ -186,3 +186,8 @@ The rebuild is being developed on the `rebuild/eres-v2-foundation` branch. The e
 Check the local environment with `bash tool/eres_doctor.sh`. Run the configured local validation with `bash tool/verify.sh` when Flutter and the Android SDK are available.
 
 The project-local Agent Skills are stored in `.agents/skills/`. They are development playbooks, not runtime Android features.
+
+
+## ERES v2 — Phase 1 app foundation
+
+The Phase 1 implementation branch is `rebuild/phase-1-app-foundation` (based on `rebuild/eres-v2-foundation`). It introduces the approved Obsidian Violet palette and shared Material 3 dark theme, applies the new theme to the app shell/Home foundation, and adds theme tests. The feature screens are being migrated in small, behavior-preserving slices; this branch is not yet a completed app-wide redesign. See `docs/ERES_REBUILD_STATUS.md` for scope and verification status.
