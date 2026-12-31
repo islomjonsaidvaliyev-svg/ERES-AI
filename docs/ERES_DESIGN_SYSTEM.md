@@ -57,7 +57,7 @@ Ratios below are computed using WCAG relative luminance for the selected token p
 |---|---|---:|
 | `#102131` | `#F2F8FC` | 15.27:1 |
 | `#102131` | `#FFFFFF` | 16.36:1 |
-| `#526B7A` | `#F2F8FC` | 5.60:1 |
+| `#526B7A` | `#F2F8FC` | 5.24:1 |
 | `#D9F2FF` | `#0B1018` | 16.43:1 |
 | `#8FA9BC` | `#182433` | 6.40:1 |
 | `#8BD8FF` | `#0B1018` | 12.13:1 |
