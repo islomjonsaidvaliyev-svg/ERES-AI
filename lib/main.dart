@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'features/chat/ai_chat_page.dart';
+import 'features/settings/provider_settings_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,9 +48,9 @@ class _EresShellState extends State<EresShell> {
 
   final pages = const [
     HomePage(),
-    ChatPage(),
+    AiChatPage(),
     AgentsPage(),
-    SettingsPage(),
+    ProviderSettingsPage(),
   ];
 
   @override
