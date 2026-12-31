@@ -170,3 +170,18 @@ Useful upstream projects:
 ## ERES Productivity Hub (0.7.0)
 
 Includes manual Smart Clipboard access, Quick Actions for Android settings, App Shortcuts, user-started Voice Commands, locally stored Smart Notes, user-triggered Routines with optional one-time reminders, and an ERES-only Notification Center. Routines do not auto-launch apps from the background; the user starts them. Notification Center shows ERES reminders and activity, not notifications from other apps.
+
+
+## ERES v2 rebuild workspace
+
+The rebuild is being developed on the `rebuild/eres-v2-foundation` branch. The existing application source is being audited and migrated incrementally rather than deleted blindly.
+
+- [Rebuild blueprint](docs/ERES_REBUILD_BLUEPRINT.md)
+- [Reference library and sample projects](docs/ERES_REFERENCE_LIBRARY.md)
+- [Toolchain setup](docs/ERES_TOOLCHAIN_SETUP.md)
+- [Agent Skills index](docs/ERES_SKILL_INDEX.md)
+- [Phase 0 audit status](docs/ERES_REBUILD_STATUS.md)
+
+Check the local environment with `bash tool/eres_doctor.sh`. Run the configured local validation with `bash tool/verify.sh` when Flutter and the Android SDK are available.
+
+The project-local Agent Skills are stored in `.agents/skills/`. They are development playbooks, not runtime Android features.
