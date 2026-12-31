@@ -91,6 +91,16 @@ class EresNativeBridge {
     on MissingPluginException { }
   }
 
+  static Future<void> updateLiveIslandStatus(String status) async {
+    try {
+      await _channel.invokeMethod<void>('updateLiveIslandStatus', {'status': status});
+    } on PlatformException {
+      // Live Island is optional; app functions remain available without it.
+    } on MissingPluginException {
+      // Native bridge is unavailable on non-Android targets.
+    }
+  }
+
   static Future<String> requestNotifications() async {
     try {
       return await _channel.invokeMethod<String>('requestNotifications') ?? 'unavailable';
