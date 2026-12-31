@@ -72,8 +72,11 @@ class EresHome extends StatefulWidget {
 
 class _EresHomeState extends State<EresHome> {
   int tab = 0;
-  String route = 'Local';
+  late String route;
   final controller = TextEditingController();
+
+  @override
+  void initState() { super.initState(); route = widget.settings.preferredBrain == 'cloud' ? 'Cloud' : 'Local'; }
 
   @override
   void dispose() {
@@ -136,7 +139,7 @@ class _EresHomeState extends State<EresHome> {
               ButtonSegment(value: 'Cloud', label: Text('Cloud'), icon: Icon(Icons.cloud_outlined)),
             ],
             selected: {route},
-            onSelectionChanged: (v) => setState(() => route = v.first),
+            onSelectionChanged: (v) async { setState(() => route = v.first); await widget.settings.setPreferredBrain(v.first.toLowerCase()); },
           ),
           const SizedBox(height: 8),
           Text(route == 'Local'
@@ -287,7 +290,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
       const SizedBox(height: 12),
       FilledButton.icon(onPressed: refresh, icon: const Icon(Icons.refresh), label: const Text('Holatni qayta tekshirish')),
       const SizedBox(height: 8),
-      OutlinedButton.icon(onPressed: () async { await EresNativeBridge.openOverlaySettings(); }, icon: const Icon(Icons.open_in_new), label: const Text('Overlay ruxsat sozlamalari')),
+      FilledButton.icon(onPressed: () async { await EresNativeBridge.requestNotifications(); }, icon: const Icon(Icons.notifications_active_outlined), label: const Text('Bildirishnoma ruxsatini so‘rash')),
       const SizedBox(height: 8),
       OutlinedButton.icon(onPressed: () async { await EresNativeBridge.openAppSettings(); }, icon: const Icon(Icons.settings), label: const Text('Ilova sozlamalari')),
       const SizedBox(height: 14),
@@ -309,6 +312,8 @@ class _SettingsPageState extends State<_SettingsPage> {
     Text('Sozlamalar', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
     Card(child: SwitchListTile(title: const Text('Dark mode'), value: widget.settings.darkMode, onChanged: (v) async { await widget.settings.setDarkMode(v); widget.onThemeChanged(v); setState(() {}); })),
     Card(child: SwitchListTile(title: const Text('Live Island'), subtitle: const Text('Saqlanadigan afzallik; overlay hali native ulanmagan.'), value: widget.settings.liveIslandEnabled, onChanged: (v) async { await widget.settings.setLiveIslandEnabled(v); setState(() {}); })),
+    Card(child: SwitchListTile(title: const Text('Javob matnini ko‘rsatish'), subtitle: const Text('Live Island kengaytirilganda javob preview'), value: widget.settings.showResponsePreview, onChanged: (v) async { await widget.settings.setShowResponsePreview(v); setState(() {}); })),
+    Card(child: SwitchListTile(title: const Text('Ovoz animatsiyasi'), value: widget.settings.voiceAnimation, onChanged: (v) async { await widget.settings.setVoiceAnimation(v); setState(() {}); })),
     Card(child: ListTile(title: const Text('Ruxsatlar va diagnostika'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DiagnosticsPage())))),
     Card(child: ListTile(title: const Text('Maxfiylik'), subtitle: const Text('Cloud ulanishi faollashganda ma’lumot uzatilishi oldindan ko‘rsatiladi.'))),
   ]);
