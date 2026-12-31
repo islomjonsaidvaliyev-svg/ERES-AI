@@ -32,6 +32,8 @@ permissions = [
     "android.permission.WAKE_LOCK",
     "com.android.alarm.permission.SET_ALARM",
     "android.permission.READ_CONTACTS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.VIBRATE",
 ]
 for permission in permissions:
     if permission not in content:
@@ -103,6 +105,23 @@ service_declaration = f"""        <service
 """
 if "EresVoiceService" not in content:
     content = content.replace("</application>", service_declaration + "    </application>", 1)
+
+notification_receivers = """        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+"""
+if "ScheduledNotificationReceiver" not in content:
+    content = content.replace("</application>", notification_receivers + "    </application>", 1)
 MANIFEST.write_text(content, encoding="utf-8")
 
 gradle = APP_GRADLE if APP_GRADLE.exists() else APP_GRADLE_GROOVY
