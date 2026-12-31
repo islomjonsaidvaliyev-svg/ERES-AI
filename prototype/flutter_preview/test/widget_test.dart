@@ -28,6 +28,7 @@ void main() {
 
   testWidgets('AI capability center exposes voice, OCR, screen and cloud settings', (tester) async {
     await tester.pumpWidget(const EresPreviewApp());
+    await tester.ensureVisible(find.text('AI imkoniyatlari va Live Island'));
     await tester.tap(find.text('AI imkoniyatlari va Live Island'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('ERES diagnostikasi'), findsOneWidget);
@@ -43,7 +44,7 @@ void main() {
     await tester.pumpWidget(const EresPreviewApp());
     await tester.tap(find.text('AI imkoniyatlari va Live Island'));
     await tester.pump(const Duration(milliseconds: 400));
-    await tester.drag(find.byType(ListView), const Offset(0, -1200));
+    await tester.ensureVisible(find.text('Javob matnini ko‘rsatish'));
     await tester.pump(const Duration(milliseconds: 300));
     final responseSwitch = tester.widget<SwitchListTile>(
       find.widgetWithText(SwitchListTile, 'Javob matnini ko‘rsatish'),
