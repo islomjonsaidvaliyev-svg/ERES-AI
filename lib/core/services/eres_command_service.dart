@@ -14,6 +14,8 @@ class EresCommandService {
 
   final Random _random;
   int? _quizAnswer;
+  int _quizScore = 0;
+  int _quizCount = 0;
   DateTime? _focusUntil;
 
   EresCommandService({Random? random}) : _random = random ?? Random();
@@ -41,6 +43,8 @@ class EresCommandService {
       await _stopAll();
       _focusUntil = null;
       _quizAnswer = null;
+      _quizScore = 0;
+      _quizCount = 0;
       return 'Bajarildi. ERES avtomatik rejimlari o‘chirildi va fokus sessiyasi to‘xtatildi.';
     }
 
@@ -148,6 +152,13 @@ class EresCommandService {
       return 'Tanga natijasi: ${_random.nextBool() ? 'Gerb' : 'Raqam'}. Bu tasodifiy natija; muhim qarorni faqat qur’aga topshirmang.';
     }
 
+    if (input.contains('viktorinani qayta boshla')) {
+      _quizAnswer = null;
+      _quizScore = 0;
+      _quizCount = 0;
+      return 'Zakovat yangidan boshlandi. “Zakovat savoli ber” deb ayting.';
+    }
+
     if (_contains(input, [
       'zakovat savoli',
       "meni sinab ko'r",
@@ -160,6 +171,7 @@ class EresCommandService {
         (question: 'Quyosh qaysi tomondan chiqadi?', answer: 'Sharq', why: 'Quyosh sharqdan chiqadi.'),
         (question: 'Ingliz tilida “kitob” nima?', answer: 'Book', why: 'Book — kitob.'),
       ];
+      if (_quizCount == 0) _quizScore = 0;
       final item = questions[_random.nextInt(questions.length)];
       _quizAnswer = questions.indexOf(item);
       return 'Zakovat savoli: ${item.question} Javobingizni ayting yoki yozing.';
@@ -178,9 +190,11 @@ class EresCommandService {
       final correct =
           answer == answers[index].replaceAll(RegExp(r'[^a-z0-9]'), '');
       _quizAnswer = null;
+      _quizCount++;
+      if (correct) _quizScore++;
       return correct
-          ? 'To‘g‘ri! ${explanations[index]}'
-          : 'Bu safar to‘g‘ri emas. Javob: ${answers[index]}. ${explanations[index]}';
+          ? 'To‘g‘ri! ${explanations[index]} Ball: $_quizScore/$_quizCount.'
+          : 'Bu safar to‘g‘ri emas. Javob: ${answers[index]}. ${explanations[index]} Ball: $_quizScore/$_quizCount.';
     }
 
     if (_contains(input, [
