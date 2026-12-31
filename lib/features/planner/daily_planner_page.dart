@@ -112,8 +112,8 @@ class _DailyPlannerPageState extends State<DailyPlannerPage> {
     final now = DateTime.now();
     const months = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
     return Scaffold(
-      backgroundColor: const EresColors.obsidianBlack,
-      appBar: AppBar(backgroundColor: const EresColors.obsidianBlack, title: const Text('Daily Planner', style: TextStyle(fontWeight: FontWeight.w800))),
+      backgroundColor: EresColors.obsidianBlack,
+      appBar: AppBar(backgroundColor: EresColors.obsidianBlack, title: const Text('Daily Planner', style: TextStyle(fontWeight: FontWeight.w800))),
       floatingActionButton: FloatingActionButton.extended(onPressed: _addTask, icon: const Icon(Icons.add_rounded), label: const Text('Vazifa qo‘shish')),
       body: _loading ? const Center(child: CircularProgressIndicator()) : ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 100),
@@ -130,7 +130,7 @@ class _DailyPlannerPageState extends State<DailyPlannerPage> {
               const Text('Bugungi rejangiz', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: EresColors.pureWhite)),
               const SizedBox(height: 17),
               Row(children: [
-                Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(minHeight: 9, value: progress, backgroundColor: EresColors.charcoalSurface, color: const EresColors.electricViolet))),
+                Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(minHeight: 9, value: progress, backgroundColor: EresColors.charcoalSurface, color: EresColors.electricViolet))),
                 const SizedBox(width: 12),
                 Text(completed.toString() + '/' + _tasks.length.toString(), style: const TextStyle(fontWeight: FontWeight.w800, color: EresColors.electricViolet)),
               ]),
@@ -164,11 +164,11 @@ class _DailyPlannerPageState extends State<DailyPlannerPage> {
                 decoration: BoxDecoration(
                   color: EresColors.charcoalSurface,
                   borderRadius: BorderRadius.circular(17),
-                  border: Border.all(color: task.done ? const EresColors.slateBorder : const EresColors.slateBorder),
+                  border: Border.all(color: task.done ? EresColors.slateBorder : EresColors.slateBorder),
                 ),
                 child: ListTile(
-                  leading: Checkbox.adaptive(value: task.done, activeColor: const EresColors.success, onChanged: (value) => _toggleTask(task, value ?? false)),
-                  title: Text(task.title, style: TextStyle(fontWeight: FontWeight.w700, decoration: task.done ? TextDecoration.lineThrough : TextDecoration.none, color: task.done ? const EresColors.mutedGray : const EresColors.pureWhite)),
+                  leading: Checkbox.adaptive(value: task.done, activeColor: EresColors.success, onChanged: (value) => _toggleTask(task, value ?? false)),
+                  title: Text(task.title, style: TextStyle(fontWeight: FontWeight.w700, decoration: task.done ? TextDecoration.lineThrough : TextDecoration.none, color: task.done ? EresColors.mutedGray : EresColors.pureWhite)),
                   subtitle: Text(task.done ? 'Bajarildi' : 'Bajarilishi kutilmoqda', style: const TextStyle(color: EresColors.mutedGray, fontSize: 11)),
                   trailing: IconButton(tooltip: 'O‘chirish', onPressed: () => _deleteTask(task), icon: const Icon(Icons.delete_outline_rounded, color: EresColors.mutedGray)),
                 ),
