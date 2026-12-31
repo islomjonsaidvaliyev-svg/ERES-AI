@@ -7,23 +7,24 @@ ERES is an Android-first personal AI assistant built with Flutter and Dart.
 - Flutter / Material 3 application shell.
 - Animated ERES orb drawn with a Flutter custom painter.
 - Redesigned animated Home dashboard with direct access to AI Chat, Vision AI, App Control, Memory Timeline, local Reminders, Background Voice, Daily Planner, Focus Timer, and Quick Tools.
-- Google Gemini chat integration using the `google_generative_ai` package.
+- Legacy Gemini provider code is retained for migration review; it is not the approved default for the teen-facing ERES target.
 - Secure on-device API-key storage using `flutter_secure_storage`.
 - Local chat history persistence using `shared_preferences`.
-- Recent conversation turns are sent to Gemini for contextual replies.
+- Local-first AI provider architecture is being introduced; no cloud fallback is allowed without user choice.
 - Push-to-talk speech input using the Android speech recognition service.
 - Text-to-speech playback for individual ERES replies.
 - Local Android actions that do not need an AI API key: open supported apps, launch web search, prepare an alarm in Clock, schedule private ERES notifications, search contacts after runtime permission, open the phone dialer, and prepare an SMS draft.
 - GitHub Actions workflow for analysis, tests, and Android APK artifact generation.
 
-## Configure Gemini
+## Local AI (no cloud API key)
 
-1. Create a Gemini API key from Google's AI developer tooling.
-2. Run the app and open **Settings**.
-3. Paste the API key into the Gemini provider panel and save it.
-4. Open **Chat** and send a message.
+ERES is moving to a local-first AI setup. A local Ollama server can be called at `http://127.0.0.1:11434` without a cloud API key. The server and model must be installed and started by the device owner; model downloads consume storage, memory, battery and processing time.
 
-The key is stored on the device using Android secure storage. Do not commit API keys to Git, README files, source code, or build logs. API availability, quotas, and any charges depend on the provider account and its current terms.
+The app must show Local/Cloud status clearly and must never silently send a local conversation to a remote service. A small local model may respond more slowly or less accurately than a large hosted model.
+
+The previous Gemini integration is legacy migration code. Google Gemini API / AI Studio terms currently require API users to be 18+ and prohibit API clients directed to or likely accessed by under-18 users. It must not be enabled for the teen-facing ERES release. See the current [official terms](https://aistudio.google.com/docs/terms).
+
+No cloud image/video provider is enabled by default. Free website allowances are not the same as a supported, unlimited public API. Native 4K generation, AI upscaling and 4K file export are separate capabilities; ERES must label them accurately and must not promise unlimited free 4K generation.
 
 ## Run locally
 
