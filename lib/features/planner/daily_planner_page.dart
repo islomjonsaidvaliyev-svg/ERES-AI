@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../../core/theme/eres_colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _PlannerTask {
@@ -111,8 +112,8 @@ class _DailyPlannerPageState extends State<DailyPlannerPage> {
     final now = DateTime.now();
     const months = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F8FC),
-      appBar: AppBar(backgroundColor: const Color(0xFFF3F8FC), title: const Text('Daily Planner', style: TextStyle(fontWeight: FontWeight.w800))),
+      backgroundColor: const EresColors.obsidianBlack,
+      appBar: AppBar(backgroundColor: const EresColors.obsidianBlack, title: const Text('Daily Planner', style: TextStyle(fontWeight: FontWeight.w800))),
       floatingActionButton: FloatingActionButton.extended(onPressed: _addTask, icon: const Icon(Icons.add_rounded), label: const Text('Vazifa qo‘shish')),
       body: _loading ? const Center(child: CircularProgressIndicator()) : ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 100),
@@ -120,39 +121,39 @@ class _DailyPlannerPageState extends State<DailyPlannerPage> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFFE3F2FF), Color(0xFFEDEBFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+              gradient: const LinearGradient(colors: [EresColors.charcoalSurface, EresColors.subtleViolet], begin: Alignment.topLeft, end: Alignment.bottomRight),
               borderRadius: BorderRadius.circular(25),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(now.day.toString() + ' ' + months[now.month - 1] + ' ' + now.year.toString(), style: const TextStyle(color: Color(0xFF557797), fontWeight: FontWeight.w700)),
+              Text(now.day.toString() + ' ' + months[now.month - 1] + ' ' + now.year.toString(), style: const TextStyle(color: EresColors.mutedGray, fontWeight: FontWeight.w700)),
               const SizedBox(height: 9),
-              const Text('Bugungi rejangiz', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: Color(0xFF172B3A))),
+              const Text('Bugungi rejangiz', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: EresColors.pureWhite)),
               const SizedBox(height: 17),
               Row(children: [
-                Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(minHeight: 9, value: progress, backgroundColor: Colors.white, color: const Color(0xFF4E9BCB)))),
+                Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(minHeight: 9, value: progress, backgroundColor: EresColors.charcoalSurface, color: const EresColors.electricViolet))),
                 const SizedBox(width: 12),
-                Text(completed.toString() + '/' + _tasks.length.toString(), style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF345A91))),
+                Text(completed.toString() + '/' + _tasks.length.toString(), style: const TextStyle(fontWeight: FontWeight.w800, color: EresColors.electricViolet)),
               ]),
               const SizedBox(height: 7),
-              Text(_tasks.isEmpty ? 'Rejangizni tuzish uchun birinchi vazifani qo‘shing.' : completed == _tasks.length ? 'Ajoyib! Barcha vazifalar bajarildi.' : 'Har bir kichik qadam — oldinga siljish.', style: const TextStyle(color: Color(0xFF637F96), fontSize: 12)),
+              Text(_tasks.isEmpty ? 'Rejangizni tuzish uchun birinchi vazifani qo‘shing.' : completed == _tasks.length ? 'Ajoyib! Barcha vazifalar bajarildi.' : 'Har bir kichik qadam — oldinga siljish.', style: const TextStyle(color: EresColors.neutralStone, fontSize: 12)),
             ]),
           ),
           const SizedBox(height: 22),
           Row(children: [
-            const Expanded(child: Text('VAZIFALAR', style: TextStyle(color: Color(0xFF526C82), fontSize: 12, letterSpacing: 1.3, fontWeight: FontWeight.w900))),
-            Text((_tasks.length - completed).toString() + ' ta qoldi', style: const TextStyle(color: Color(0xFF7C91A2), fontSize: 11)),
+            const Expanded(child: Text('VAZIFALAR', style: TextStyle(color: EresColors.mutedGray, fontSize: 12, letterSpacing: 1.3, fontWeight: FontWeight.w900))),
+            Text((_tasks.length - completed).toString() + ' ta qoldi', style: const TextStyle(color: EresColors.mutedGray, fontSize: 11)),
           ]),
           const SizedBox(height: 10),
           if (_tasks.isEmpty)
             Container(
               padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+              decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(20)),
               child: const Column(children: [
-                Icon(Icons.event_note_rounded, size: 42, color: Color(0xFF82B5D5)),
+                Icon(Icons.event_note_rounded, size: 42, color: EresColors.electricViolet),
                 SizedBox(height: 10),
                 Text('Hozircha vazifa yo‘q', style: TextStyle(fontWeight: FontWeight.w800)),
                 SizedBox(height: 5),
-                Text('Pastdagi tugma orqali kunlik rejangizni yarating.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF7C91A2), fontSize: 12)),
+                Text('Pastdagi tugma orqali kunlik rejangizni yarating.', textAlign: TextAlign.center, style: TextStyle(color: EresColors.mutedGray, fontSize: 12)),
               ]),
             )
           else
@@ -161,15 +162,15 @@ class _DailyPlannerPageState extends State<DailyPlannerPage> {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 220),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: EresColors.charcoalSurface,
                   borderRadius: BorderRadius.circular(17),
-                  border: Border.all(color: task.done ? const Color(0xFFD7EEE5) : const Color(0xFFE5EEF4)),
+                  border: Border.all(color: task.done ? const EresColors.slateBorder : const EresColors.slateBorder),
                 ),
                 child: ListTile(
-                  leading: Checkbox.adaptive(value: task.done, activeColor: const Color(0xFF48A985), onChanged: (value) => _toggleTask(task, value ?? false)),
-                  title: Text(task.title, style: TextStyle(fontWeight: FontWeight.w700, decoration: task.done ? TextDecoration.lineThrough : TextDecoration.none, color: task.done ? const Color(0xFF91A2AE) : const Color(0xFF172B3A))),
-                  subtitle: Text(task.done ? 'Bajarildi' : 'Bajarilishi kutilmoqda', style: const TextStyle(color: Color(0xFF8A9BA8), fontSize: 11)),
-                  trailing: IconButton(tooltip: 'O‘chirish', onPressed: () => _deleteTask(task), icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFF9AAAB5))),
+                  leading: Checkbox.adaptive(value: task.done, activeColor: const EresColors.success, onChanged: (value) => _toggleTask(task, value ?? false)),
+                  title: Text(task.title, style: TextStyle(fontWeight: FontWeight.w700, decoration: task.done ? TextDecoration.lineThrough : TextDecoration.none, color: task.done ? const EresColors.mutedGray : const EresColors.pureWhite)),
+                  subtitle: Text(task.done ? 'Bajarildi' : 'Bajarilishi kutilmoqda', style: const TextStyle(color: EresColors.mutedGray, fontSize: 11)),
+                  trailing: IconButton(tooltip: 'O‘chirish', onPressed: () => _deleteTask(task), icon: const Icon(Icons.delete_outline_rounded, color: EresColors.mutedGray)),
                 ),
               ),
             )),
