@@ -277,7 +277,9 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
       child: SizedBox(
         width: widget.size,
         height: widget.size,
-        child: AnimatedBuilder(
+        child: TickerMode(
+          enabled: !reduced && active,
+          child: AnimatedBuilder(
           animation: _controller,
           builder: (context, _) => CustomPaint(
             painter: _OrbPainter(
@@ -286,6 +288,7 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
               state: widget.state,
               reduced: reduced,
             ),
+          ),
           ),
         ),
       ),
