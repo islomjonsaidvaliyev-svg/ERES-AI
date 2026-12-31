@@ -92,7 +92,7 @@ else:
     ]
     for marker, query_xml in extra_queries:
         if marker not in content:
-            content = content.replace("</queries>", query_xml + "\\n    </queries>", 1)
+            content = content.replace("</queries>", query_xml + "\n    </queries>", 1)
 
 service_declaration = f"""        <service
             android:name="{package}.voice.EresVoiceService"
