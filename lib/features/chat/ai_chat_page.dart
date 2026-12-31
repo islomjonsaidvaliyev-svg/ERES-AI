@@ -48,16 +48,24 @@ class _AiChatPageState extends State<AiChatPage> {
   }
 
   Future<void> _loadHistory() async {
-    final saved = await _history.load();
-    if (!mounted) return;
-    setState(() {
-      _messages.addAll(saved);
-      _loading = false;
-    });
-    final pendingCommand = await _backgroundVoice.takePendingCommand();
-    if (pendingCommand != null && pendingCommand.trim().isNotEmpty && mounted) {
-      _input.text = pendingCommand.trim();
-      await _send();
+    try {
+      final saved = await _history.load();
+      if (!mounted) return;
+      setState(() {
+        _messages.addAll(saved);
+        _loading = false;
+      });
+      final pendingCommand = await _backgroundVoice.takePendingCommand();
+      if (pendingCommand != null && pendingCommand.trim().isNotEmpty && mounted) {
+        _input.text = pendingCommand.trim();
+        await _send();
+      }
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = 'Suhbat tarixini yuklab bo‘lmadi: $error';
+      });
     }
   }
 
@@ -131,10 +139,10 @@ class _AiChatPageState extends State<AiChatPage> {
       _sending = true;
       _messages.add(ChatMessage(text: prompt, isUser: true, createdAt: DateTime.now()));
     });
-    await _history.save(_messages);
     _jumpToBottom();
 
     try {
+      await _history.save(_messages);
       if (!mounted) return;
       final localReply = await DeviceCommandService().handle(context, prompt);
       final reply = localReply ?? await _ai.generateReply(_messages);
