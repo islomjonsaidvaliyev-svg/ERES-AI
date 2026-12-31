@@ -109,3 +109,25 @@ The Chat screen checks a small set of common Uzbek commands before calling Gemin
 - “+998… raqamiga ‘Salom’ deb yubor” — asks you to review/edit the recipient and text, then opens the SMS app. ERES never sends the SMS automatically.
 
 These commands are handled locally by Android intents and do not require a Gemini key. Availability depends on the apps installed on the device. Contact-name lookup, calendar reminders, messaging through third-party apps, and more advanced actions are later milestones. AI chat and general reasoning still require the user to add their own provider API key; each installation stores its key locally in Android secure storage.
+
+
+## Free and open-source Android capability stack
+
+ERES prioritizes permissively licensed, free-to-use components and native Android intents. Review exact upstream licenses before redistributing third-party model assets.
+
+- Flutter speech input: [csdcorp/speech_to_text](https://github.com/csdcorp/speech_to_text) (BSD-3-Clause). It is intended for short command/dictation sessions, not continuous always-on wake listening.
+- Flutter speech output: [dlutton/flutter_tts](https://github.com/dlutton/flutter_tts).
+- Offline speech engine: [alphacep/vosk-api](https://github.com/alphacep/vosk-api) and Android artifact `com.alphacephei:vosk-android` (Apache-2.0).
+- Local notifications candidate: [MaikuB/flutter_local_notifications](https://github.com/MaikuB/flutter_local_notifications) (BSD-3-Clause). Integrate only after Android 13+ notification permission and Android 14+ exact-alarm behavior are tested.
+- Contact access: current implementation uses Android `ContactsContract` through the app's native MethodChannel and requests `READ_CONTACTS` only when a user invokes contact lookup.
+- Calendar reminders: current implementation opens the system Calendar insert screen; ERES does not write to a calendar silently.
+- Wake-word research: [msnilsen/openwakeword-android](https://github.com/msnilsen/openwakeword-android) has Apache-2.0 code, but the upstream pre-trained wake-word model assets have separate CC BY-NC-SA terms. Do not bundle those assets in a commercial build without checking rights. Its built-in examples also do not provide the custom “Hey ERES” model.
+- Offline assistant reference: [takeoutfm/takeout_assistant](https://github.com/takeoutfm/takeout_assistant) demonstrates Vosk and Android intent-based local actions.
+
+### Current safety and privacy boundaries
+
+- No microphone starts until the user enables voice mode and grants permission. Background listening must use a visible foreground-service notification and an in-app stop control.
+- Contacts are queried only after an explicit call/SMS command and runtime permission approval.
+- Calls open the Dialer; SMS opens a draft; Calendar opens an event form; alarms open the Clock form. The user confirms each action in Android.
+- AI chat requires the user's own provider API key. Local Android commands do not require an API key.
+- “Hey ERES” remains unverified on a physical phone. A wake phrase must not be advertised as working until a correctly licensed ERES-specific model and real-device tests are complete.
