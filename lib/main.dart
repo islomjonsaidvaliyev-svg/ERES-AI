@@ -254,6 +254,7 @@ class _CapabilityCenterPageState extends State<CapabilityCenterPage> {
                 await EresNativeBridge.stopLiveIsland();
                 await widget.settings.setLiveIslandEnabled(false);
               }
+              await Future<void>.delayed(const Duration(milliseconds: 350));
               await _refresh();
             },
           ),
