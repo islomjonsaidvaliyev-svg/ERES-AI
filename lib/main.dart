@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -6,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'pages/brain_settings_page.dart';
 import 'services/eres_ai_service.dart';
 import 'services/eres_native_bridge.dart';
+import 'services/eres_offline_voice_service.dart';
 import 'services/eres_settings.dart';
 
 Future<void> main() async {
@@ -78,35 +78,17 @@ class _EresHomeState extends State<EresHome> {
   late String route;
   final controller = TextEditingController();
   final aiService = EresAiService();
+  final voiceService = EresOfflineVoiceService();
   final List<Map<String, String>> conversation = [];
   bool sending = false;
-  StreamSubscription<Map<String, dynamic>>? voiceSubscription;
   bool listening = false;
+  bool preparingVoice = false;
+  double voiceDownloadProgress = 0;
 
   @override
   void initState() {
     super.initState();
     route = widget.settings.preferredBrain == 'cloud' ? 'Cloud' : 'Local';
-    voiceSubscription = EresNativeBridge.voiceEvents.listen((event) {
-      if (!mounted) return;
-      final type = event['type'];
-      if (type == 'partial' || type == 'final') {
-        final text = (event['text'] ?? '').toString();
-        if (text.isNotEmpty) controller.text = text;
-      }
-      if (type == 'final' || type == 'error') {
-        EresNativeBridge.updateLiveIslandStatus(type == 'final' ? 'Ovoz qabul qilindi' : 'Ovoz xatosi');
-        setState(() => listening = false);
-        if (type == 'error') {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text((event['message'] ?? 'Ovozni aniqlashda xato').toString())),
-          );
-        }
-      } else if (type == 'ready' || type == 'speech_start') {
-        EresNativeBridge.updateLiveIslandStatus('Tinglayapti');
-        setState(() => listening = true);
-      }
-    });
   }
 
   Future<void> _sendPrompt() async {
@@ -133,31 +115,54 @@ class _EresHomeState extends State<EresHome> {
   }
 
   Future<void> _startVoiceInput() async {
-    final permission = await EresNativeBridge.requestMicrophone();
-    if (!mounted) return;
-    if (permission != 'granted') {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Mikrofon ruxsatini bering, so‘ng mikrofon tugmasini qayta bosing.')),
-      );
+    if (preparingVoice) return;
+    if (listening) {
+      await _stopVoiceInput();
       return;
     }
-    final status = await EresNativeBridge.startSpeechRecognition();
-    if (!mounted) return;
-    if (status == 'listening') {
-      EresNativeBridge.updateLiveIslandStatus('Tinglayapti');
+    setState(() { preparingVoice = true; voiceDownloadProgress = 0; });
+    EresNativeBridge.updateLiveIslandStatus('Ovoz modeli tayyorlanmoqda');
+    try {
+      await voiceService.prepareModel(onProgress: (progress) {
+        if (mounted) setState(() => voiceDownloadProgress = progress.clamp(0, 100));
+      });
+      if (!mounted) return;
+      await voiceService.start(onPartial: (text) {
+        if (mounted) setState(() => controller.text = text);
+      });
+      if (!mounted) return;
       setState(() => listening = true);
-    } else {
+      EresNativeBridge.updateLiveIslandStatus('O‘zbekcha tinglayapti · Offline');
+    } catch (error) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(status == 'recognizer_unavailable'
-            ? 'Bu qurilmada Android nutq xizmati mavjud emas.'
-            : 'Ovoz xizmati ishga tushmadi: $status')),
+        SnackBar(content: Text('Ovoz tizimi: $error')),
+      );
+      EresNativeBridge.updateLiveIslandStatus('Ovoz tizimi xatosi');
+    } finally {
+      if (mounted) setState(() => preparingVoice = false);
+    }
+  }
+
+  Future<void> _stopVoiceInput() async {
+    try {
+      final text = await voiceService.stop();
+      if (!mounted) return;
+      if (text.isNotEmpty) controller.text = text;
+      setState(() => listening = false);
+      EresNativeBridge.updateLiveIslandStatus('Ovoz matnga aylantirildi');
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => listening = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Ovoz yozuvini yakunlashda xato: $error')),
       );
     }
   }
 
   @override
   void dispose() {
-    voiceSubscription?.cancel();
+    voiceService.dispose();
     controller.dispose();
     super.dispose();
   }
@@ -273,16 +278,24 @@ class _EresHomeState extends State<EresHome> {
         padding: EdgeInsets.all(12),
         child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)), SizedBox(width: 10), Text('ERES javob tayyorlamoqda…')]),
       ),
+      if (preparingVoice) Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('O‘zbekcha offline model yuklanmoqda · ${voiceDownloadProgress.toStringAsFixed(0)}%'),
+          const SizedBox(height: 5),
+          LinearProgressIndicator(value: voiceDownloadProgress > 0 ? voiceDownloadProgress / 100 : null),
+        ]),
+      ),
       Card(child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(children: [
           Expanded(child: TextField(controller: controller, minLines: 1, maxLines: 4, decoration: const InputDecoration(hintText: 'ERES’ga xabar yozing…', border: InputBorder.none))),
           IconButton(
             tooltip: listening ? 'Tinglashni to‘xtatish' : 'Ovoz orqali yozish',
-            onPressed: listening
-                ? () async { await EresNativeBridge.stopSpeechRecognition(); EresNativeBridge.updateLiveIslandStatus('Tayyor'); if (mounted) setState(() => listening = false); }
-                : _startVoiceInput,
-            icon: Icon(listening ? Icons.stop_circle : Icons.mic_none, color: listening ? Colors.redAccent : null),
+            onPressed: preparingVoice ? null : _startVoiceInput,
+            icon: preparingVoice
+                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                : Icon(listening ? Icons.stop_circle : Icons.mic_none, color: listening ? Colors.redAccent : null),
           ),
           IconButton(
             tooltip: 'Yuborish',
