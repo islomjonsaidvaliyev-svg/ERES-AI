@@ -79,11 +79,11 @@ void main() {
       final service = EresCommandService(random: Random(0));
       final question = await service.handle('ERES, zakovat savoli ber');
       expect(question, contains('Zakovat savoli'));
-      final answer = question!.contains('12 × 8')
+      final questionText = question ?? '';\n      final answer = questionText.contains('12 × 8')
           ? '96'
-          : question.contains('kimyoviy formulasi')
+          : questionText.contains('kimyoviy formulasi')
               ? 'H2O'
-              : question.contains('qaysi tomondan')
+              : questionText.contains('qaysi tomondan')
                   ? 'Sharq'
                   : 'Book';
       expect(await service.handle(answer), contains('To‘g‘ri'));
