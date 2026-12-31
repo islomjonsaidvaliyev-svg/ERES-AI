@@ -25,7 +25,7 @@ class DailyPlannerPage extends StatefulWidget {
 }
 
 class _DailyPlannerPageState extends State<DailyPlannerPage> {
-  static const _storageKey = 'eres_daily_planner_v1';
+  static const _plannerPrefsKey = 'eres_daily_planner_v1';
   final List<_PlannerTask> _tasks = [];
   bool _loading = true;
 
