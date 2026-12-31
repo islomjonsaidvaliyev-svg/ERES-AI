@@ -103,3 +103,11 @@ The floating surface is the primary compact interface for an active ERES session
 - When minimized, supported work can continue through a correctly declared Android foreground service and ongoing notification, subject to Android policy and runtime restrictions.
 - The optional overlay remains available only while its special access is granted and the process/service is alive.
 - Force stop, user-ended session, revoked permission, or system termination must stop capture and action execution. Relaunch must be user-initiated where Android requires it.
+
+
+## Live Island capability controls
+- Expanded Live Island reads the same AI capability registry as the full app and shows current verified status for microphone, GigaAM, CAM++ profile, Uzbek speech output, wake phrase, GTCRN, voice separation, Accessibility screen control, OCR, and online AI.
+- Provide compact quick actions for safe controls; complex setup opens the full ERES settings screen.
+- A setting changed in the app or Live Island must update the other surface from the shared state source.
+- Never show model readiness, permission grants, or voice enrollment as complete until verified at runtime.
+- Voice samples and provider credentials are never displayed in the overlay.
