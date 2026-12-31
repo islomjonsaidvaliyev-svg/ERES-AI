@@ -1,5 +1,6 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
+import 'package:google_generative_ai/google_generative_ai.dart';
 import '../../features/chat/models/chat_message.dart';
 
 class AiService {
@@ -22,6 +23,32 @@ class AiService {
   }
 
   Future<void> deleteApiKey() => _storage.delete(key: _apiKeyName);
+
+
+  Future<String> analyzeImage(List<int> bytes, {String mimeType = 'image/jpeg'}) async {
+    final apiKey = await _storage.read(key: _apiKeyName);
+    if (apiKey == null || apiKey.trim().isEmpty) {
+      throw StateError('Gemini API kaliti sozlamalarda kiritilmagan.');
+    }
+    final model = GenerativeModel(
+      model: modelName,
+      apiKey: apiKey,
+      systemInstruction: Content.system(
+        'Siz ERES Vision yordamchisisiz. Rasmni diqqat bilan tahlil qiling. Ko‘rinmaydigan narsalarni taxmin qilib fakt sifatida aytmang. O‘zbek tilida qisqa, aniq va foydali javob bering.',
+      ),
+    );
+    final response = await model.generateContent([
+      Content.multi([
+        TextPart('Ushbu rasmni tahlil qiling. Nimalar ko‘rinmoqda? Muhim detallarni tushuntiring.'),
+        DataPart(mimeType, bytes),
+      ]),
+    ]);
+    final result = response.text?.trim();
+    if (result == null || result.isEmpty) {
+      throw StateError('Vision tahlili javob qaytarmadi.');
+    }
+    return result;
+  }
 
   Future<String> generateReply(List<ChatMessage> conversation) async {
     final apiKey = await _storage.read(key: _apiKeyName);
