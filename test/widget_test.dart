@@ -21,16 +21,15 @@ void main() {
     final settings = EresSettings(await SharedPreferences.getInstance());
     await tester.pumpWidget(MaterialApp(home: CapabilityCenterPage(settings: settings)));
     await tester.pumpAndSettle();
-    final scrollable = find.byType(Scrollable).first;
-    await tester.scrollUntilVisible(find.textContaining('CAM++'), 260, scrollable: scrollable);
-    await tester.scrollUntilVisible(find.textContaining('ERES, eshit!'), 260, scrollable: scrollable);
-    await tester.scrollUntilVisible(find.textContaining('GTCRN'), 260, scrollable: scrollable);
-    await tester.scrollUntilVisible(find.textContaining('OCR'), 260, scrollable: scrollable);
     expect(find.text('Mikrofon'), findsOneWidget);
     expect(find.textContaining('GigaAM'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -720));
+    await tester.pumpAndSettle();
     expect(find.textContaining('CAM++'), findsOneWidget);
     expect(find.textContaining('ERES, eshit!'), findsOneWidget);
     expect(find.textContaining('GTCRN'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -720));
+    await tester.pumpAndSettle();
     expect(find.textContaining('OCR'), findsOneWidget);
   });
 
