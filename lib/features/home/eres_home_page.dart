@@ -448,7 +448,7 @@ class _SolarOrbState extends State<_SolarOrb> with SingleTickerProviderStateMixi
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (MediaQuery.of(context).disableAnimations) {
       _controller.stop();
       _controller.value = 0;
     } else if (!_controller.isAnimating) {
