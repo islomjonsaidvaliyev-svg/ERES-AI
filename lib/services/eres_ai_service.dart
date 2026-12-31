@@ -120,6 +120,9 @@ class EresAiService {
           ? 'Local URL http:// yoki https:// bilan boshlanishi kerak.'
           : 'Cloud provider xavfsizlik uchun HTTPS ishlatishi kerak.');
     }
+    if (allowHttp && uri.scheme == 'http' && !{'127.0.0.1', 'localhost', '[::1]'}.contains(uri.host)) {
+      throw const EresAiException('Xavfsizlik uchun Local HTTP faqat shu telefonning localhost manziliga ruxsat etiladi.');
+    }
     final cleanPath = uri.path.replaceFirst(RegExp(r'/+$'), '');
     return uri.replace(path: '$cleanPath$suffix', query: null, fragment: null);
   }
