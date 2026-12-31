@@ -69,7 +69,7 @@ class LocalReminderService {
     );
   }
 
-  Future<void> cancel(int id) => _plugin.cancel(id);
+  Future<void> cancel(int id) => _plugin.cancel(id: id);
 
   Future<List<PendingNotificationRequest>> pending() async {
     await initialize();
