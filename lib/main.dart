@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'features/chat/ai_chat_page.dart';
+import 'features/control/app_control_page.dart';
+import 'features/memory/memory_page.dart';
 import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
 
@@ -61,7 +63,8 @@ class _EresShellState extends State<EresShell> {
         onOpenSettings: () => setState(() => selected = 3),
       ),
       const AiChatPage(),
-      const AgentsPage(),
+      const AppControlPage(),
+      const MemoryPage(),
       const ProviderSettingsPage(),
     ];
     return Scaffold(
@@ -85,7 +88,8 @@ class _EresShellState extends State<EresShell> {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: 'Home'),
           NavigationDestination(icon: Icon(Icons.forum_outlined), label: 'Chat'),
-          NavigationDestination(icon: Icon(Icons.hub_outlined), label: 'Agents'),
+          NavigationDestination(icon: Icon(Icons.phone_android_rounded), label: 'Control'),
+          NavigationDestination(icon: Icon(Icons.bubble_chart_outlined), label: 'Memory'),
           NavigationDestination(icon: Icon(Icons.tune_rounded), label: 'Settings'),
         ],
       ),
@@ -202,7 +206,7 @@ class HomePage extends StatelessWidget {
         const SizedBox(height: 10),
         const Text('Your assistant is ready when you are.', style: TextStyle(color: muted, fontSize: 13)),
         const SizedBox(height: 14),
-        const Center(child: EresOrb()),
+        const Center(child: EresAvatar()),
         const SizedBox(height: 2),
         Center(
           child: Container(
@@ -274,6 +278,143 @@ class HomePage extends StatelessWidget {
       ],
     );
   }
+}
+
+
+class EresAvatar extends StatefulWidget {
+  const EresAvatar({super.key});
+
+  @override
+  State<EresAvatar> createState() => _EresAvatarState();
+}
+
+class _EresAvatarState extends State<EresAvatar> with SingleTickerProviderStateMixin {
+  late final AnimationController _motion = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 4200),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _motion.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 270,
+      height: 280,
+      child: AnimatedBuilder(
+        animation: _motion,
+        builder: (context, child) => Transform.translate(
+          offset: Offset(0, math.sin(_motion.value * math.pi * 2) * 4),
+          child: CustomPaint(
+            painter: _CartoonAvatarPainter(_motion.value),
+            child: const SizedBox.expand(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CartoonAvatarPainter extends CustomPainter {
+  _CartoonAvatarPainter(this.progress);
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = Offset(size.width / 2, size.height / 2);
+    final blink = (math.sin(progress * math.pi * 2 * 1.7) > .985) ? .12 : 1.0;
+    final shadow = Paint()..color = const Color(0x1F397FA9);
+    canvas.drawOval(Rect.fromCenter(center: Offset(c.dx, size.height - 16), width: 150, height: 18), shadow);
+
+    final glow = Paint()
+      ..shader = const RadialGradient(
+        colors: [Color(0xFFEAF8FF), Color(0x00B8E2F8)],
+      ).createShader(Rect.fromCircle(center: c, radius: 128));
+    canvas.drawCircle(c, 126, glow);
+
+    final body = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xFFB9E2F7), Color(0xFF4E9BCB)],
+      ).createShader(Rect.fromCenter(center: Offset(c.dx, c.dy + 78), width: 166, height: 115));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset(c.dx, c.dy + 85), width: 166, height: 112),
+        const Radius.circular(58),
+      ),
+      body,
+    );
+
+    final neck = Paint()..color = const Color(0xFFFFD8C8);
+    canvas.drawRRect(RRect.fromRectAndRadius(
+      Rect.fromCenter(center: Offset(c.dx, c.dy + 29), width: 35, height: 43),
+      const Radius.circular(12),
+    ), neck);
+
+    final hair = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFF344B70), Color(0xFF172B3A)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ).createShader(Rect.fromCircle(center: c, radius: 100));
+    canvas.drawOval(Rect.fromCenter(center: Offset(c.dx, c.dy - 15), width: 126, height: 145), hair);
+
+    final face = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFFFFE7D9), Color(0xFFF5C9B7)],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      ).createShader(Rect.fromCenter(center: Offset(c.dx, c.dy - 5), width: 92, height: 112));
+    canvas.drawRRect(RRect.fromRectAndRadius(
+      Rect.fromCenter(center: Offset(c.dx, c.dy - 5), width: 92, height: 112),
+      const Radius.circular(42),
+    ), face);
+
+    final bangs = Path()
+      ..moveTo(c.dx - 57, c.dy - 35)
+      ..quadraticBezierTo(c.dx - 44, c.dy - 108, c.dx + 5, c.dy - 88)
+      ..quadraticBezierTo(c.dx + 56, c.dy - 82, c.dx + 53, c.dy - 31)
+      ..quadraticBezierTo(c.dx + 26, c.dy - 59, c.dx + 6, c.dy - 47)
+      ..quadraticBezierTo(c.dx - 16, c.dy - 65, c.dx - 34, c.dy - 36)
+      ..close();
+    canvas.drawPath(bangs, hair);
+
+    final eye = Paint()..color = const Color(0xFF25394D);
+    for (final x in [-20.0, 20.0]) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: Offset(c.dx + x, c.dy - 3), width: 7, height: 13 * blink),
+          const Radius.circular(5),
+        ),
+        eye,
+      );
+      canvas.drawCircle(Offset(c.dx + x - 1, c.dy - 6), 1.7, Paint()..color = Colors.white);
+    }
+    canvas.drawCircle(Offset(c.dx - 33, c.dy + 14), 7, Paint()..color = const Color(0x33E98F91));
+    canvas.drawCircle(Offset(c.dx + 33, c.dy + 14), 7, Paint()..color = const Color(0x33E98F91));
+    final smile = Paint()
+      ..color = const Color(0xFFB66E72)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+    final mouth = Path()
+      ..moveTo(c.dx - 7, c.dy + 23)
+      ..quadraticBezierTo(c.dx, c.dy + 29, c.dx + 7, c.dy + 23);
+    canvas.drawPath(mouth, smile);
+
+    final shine = Paint()..color = Colors.white.withValues(alpha: .5);
+    canvas.drawCircle(Offset(c.dx - 49, c.dy - 45), 4, shine);
+    canvas.drawCircle(Offset(c.dx + 50, c.dy + 51), 3, shine);
+  }
+
+  @override
+  bool shouldRepaint(covariant _CartoonAvatarPainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }
 
 class EresOrb extends StatefulWidget {
