@@ -1,13 +1,30 @@
 # ERES — Personal AI Agent OS
 
-Android-first Flutter app. Uzbek Latin-first. Local-first by default.
+Android-first Flutter assistant. Uzbek Latin-first, local-first by default.
 
-## Product rules
-- One Agent Runtime with two selectable inference backends: Local Brain and Cloud Brain.
-- Never silently send local prompts or attachments to a cloud provider.
-- External side effects (send, publish, delete, spend, device-setting changes) require user approval.
-- Be honest about unavailable features, permissions, model capabilities, export dimensions and limits.
-- Respect Android privacy, accessibility and reduced-motion settings.
+## Implemented in the current Android build
+- Local and OpenAI-compatible Cloud chat routing; Cloud API key stored with Android secure storage.
+- Local Ollama server/model discovery and explicit Cloud connection test.
+- Local conversation history, clear-history control and copy-response action.
+- Local task manager: create, complete, filter and delete tasks.
+- Offline Uzbek speech recognition through Whisper after its first model download.
+- Android Text-to-Speech reply playback when an Uzbek voice is installed.
+- User-started Live Island notification and optional floating overlay.
+- Dark/light theme, animated orb, capability diagnostics and Android permission snapshot.
+
+## Setup requirements
+- Local AI requires Ollama running in Termux on the same phone and a downloaded model.
+- Cloud AI requires a provider endpoint, a compatible model and the user's own API key. Cloud requests leave the device.
+- Offline Whisper requires an initial model download and microphone permission.
+- Uzbek TTS depends on the voice packages installed on Android.
+- Live Island overlay requires the Android “Display over other apps” permission; notification-only mode is available without it.
+
+## Not yet implemented
+- Always-on wake phrase “ERES, eshit!”.
+- Full device-wide control or unrestricted Accessibility automation.
+- OCR, CAM++, GTCRN and source separation pipelines.
+- Bundled offline Uzbek TTS model.
+- Physical-device verification across Android versions and battery policies.
 
 ## Rebuild stages
 1. Creative Design & Design System
