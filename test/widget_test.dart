@@ -38,21 +38,21 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Daily Planner'), findsOneWidget);
-    await tester.pageBack();
+    await tester.binding.handlePopRoute();
     await tester.pump(const Duration(milliseconds: 500));
 
     await tester.scrollUntilVisible(find.text('Focus Timer'), 220);
     await tester.tap(find.text('Focus Timer'));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Focus Timer'), findsOneWidget);
-    await tester.pageBack();
+    await tester.binding.handlePopRoute();
     await tester.pump(const Duration(milliseconds: 500));
 
     await tester.scrollUntilVisible(find.text('Quick Tools'), 220);
     await tester.tap(find.text('Quick Tools'));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('HISOB-KITOB'), findsOneWidget);
-    await tester.pageBack();
+    await tester.binding.handlePopRoute();
     await tester.pump(const Duration(milliseconds: 500));
 
     await tester.scrollUntilVisible(find.text('ERES Productivity'), 220);
