@@ -34,10 +34,14 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
 
   Future<void> _refresh() async {
     final running = await _service.isRunning();
+    final pendingCommand = await _service.takePendingCommand();
     if (!mounted) return;
     setState(() {
       _running = running;
       _busy = false;
+      if (pendingCommand != null && pendingCommand.isNotEmpty) {
+        _lastCommand = pendingCommand;
+      }
       _status = running ? 'Fon xizmati ishlayapti.' : 'Hozir o‘chiq.';
     });
   }
