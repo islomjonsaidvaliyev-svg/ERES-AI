@@ -18,8 +18,8 @@ ERES keeps project-specific Agent Skills in .agents/skills/. The files in that d
 | MobSF | Private APK static/dynamic security analysis | GPL-3.0-only; use as a separate tool, do not copy its code into ERES |
 | OSV-Scanner | Dependency vulnerability scanning | Verify upstream license for the exact version used |
 | Gitleaks | Detect secrets in source and Git history | Verify upstream license and action provenance |
-| Flutter Local Notifications | Candidate for local reminders | Check package license and version compatibility before adding |
-| permission_handler | Runtime permission requests | Check package license and compatibility |
+| Flutter Local Notifications | Integrated for local ERES reminders and notification management | Check package license and version compatibility before upgrades |
+| flutter_timezone + timezone | Device-local timezone conversion for scheduled reminders | Check package licenses and platform compatibility |\n| permission_handler | Runtime permission requests | Check package license and compatibility |
 | speech_to_text | Foreground speech recognition | Check package license and platform limitations |
 | flutter_tts | Text-to-speech | Check package license and platform limitations |
 | Anthropic Skills | Agent Skills format and examples | Use as a format reference; respect individual skill licenses |
