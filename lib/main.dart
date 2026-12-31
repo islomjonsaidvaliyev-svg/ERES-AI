@@ -2,9 +2,15 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'features/chat/ai_chat_page.dart';
 import 'features/settings/provider_settings_page.dart';
+import 'core/services/local_reminder_service.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await LocalReminderService.instance.initialize();
+  } catch (_) {
+    // Reminder setup is retried when the user first creates a reminder.
+  }
   runApp(const EresApp());
 }
 
