@@ -52,15 +52,18 @@ class EresShell extends StatefulWidget {
 class _EresShellState extends State<EresShell> {
   int selected = 0;
 
-  final pages = const [
-    HomePage(),
-    AiChatPage(),
-    AgentsPage(),
-    ProviderSettingsPage(),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      HomePage(
+        onOpenChat: () => setState(() => selected = 1),
+        onOpenReminders: () => _showPendingReminders(context),
+        onOpenSettings: () => setState(() => selected = 3),
+      ),
+      const AiChatPage(),
+      const AgentsPage(),
+      const ProviderSettingsPage(),
+    ];
     return Scaffold(
       body: SafeArea(
         child: AnimatedSwitcher(
@@ -90,8 +93,68 @@ class _EresShellState extends State<EresShell> {
   }
 }
 
+Future<void> _showPendingReminders(BuildContext context) async {
+  try {
+    final reminders = await LocalReminderService.instance.pending();
+    if (!context.mounted) return;
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AlertDialog(
+          title: const Text('ERES eslatmalari'),
+          content: reminders.isEmpty
+              ? const Text('Hozircha rejalashtirilgan eslatma yo‘q.')
+              : SizedBox(
+                  width: double.maxFinite,
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: reminders.map((reminder) {
+                      return ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(reminder.title ?? 'ERES eslatmasi'),
+                        subtitle: Text(reminder.body ?? ''),
+                        trailing: IconButton(
+                          tooltip: 'Eslatmani bekor qilish',
+                          icon: const Icon(Icons.delete_outline_rounded),
+                          onPressed: () async {
+                            await LocalReminderService.instance.cancel(reminder.id);
+                            setDialogState(() {
+                              reminders.removeWhere((item) => item.id == reminder.id);
+                            });
+                          },
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Yopish'),
+            ),
+          ],
+        ),
+      ),
+    );
+  } catch (error) {
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Eslatmalarni yuklab bo‘lmadi: $error')),
+    );
+  }
+}
+
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  const HomePage({
+    super.key,
+    required this.onOpenChat,
+    required this.onOpenReminders,
+    required this.onOpenSettings,
+  });
+
+  final VoidCallback onOpenChat;
+  final VoidCallback onOpenReminders;
+  final VoidCallback onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +184,8 @@ class HomePage extends StatelessWidget {
               ),
             ),
             IconButton(
-              onPressed: () {},
+              tooltip: 'Eslatmalar',
+              onPressed: onOpenReminders,
               icon: const Icon(Icons.notifications_none_rounded, color: ink),
             ),
             const CircleAvatar(
@@ -167,17 +231,17 @@ class HomePage extends StatelessWidget {
         const SizedBox(height: 13),
         const Row(
           children: [
-            Expanded(child: ActionTile(icon: Icons.mic_none_rounded, title: 'Voice', subtitle: 'Talk to ERES')),
+            Expanded(child: ActionTile(icon: Icons.mic_none_rounded, title: 'Voice', subtitle: 'Talk to ERES', onTap: onOpenChat)),
             SizedBox(width: 11),
-            Expanded(child: ActionTile(icon: Icons.search_rounded, title: 'Search', subtitle: 'Find answers')),
+            Expanded(child: ActionTile(icon: Icons.search_rounded, title: 'Search', subtitle: 'Ask ERES to search', onTap: onOpenChat)),
           ],
         ),
         const SizedBox(height: 11),
         const Row(
           children: [
-            Expanded(child: ActionTile(icon: Icons.task_alt_rounded, title: 'Tasks', subtitle: 'Plan your day')),
+            Expanded(child: ActionTile(icon: Icons.notifications_active_outlined, title: 'Reminders', subtitle: 'Upcoming alerts', onTap: onOpenReminders)),
             SizedBox(width: 11),
-            Expanded(child: ActionTile(icon: Icons.memory_rounded, title: 'Memory', subtitle: 'Saved context')),
+            Expanded(child: ActionTile(icon: Icons.tune_rounded, title: 'Settings', subtitle: 'Provider & privacy', onTap: onOpenSettings)),
           ],
         ),
         const SizedBox(height: 24),
@@ -299,10 +363,17 @@ class OrbPainter extends CustomPainter {
 }
 
 class ActionTile extends StatelessWidget {
-  const ActionTile({super.key, required this.icon, required this.title, required this.subtitle});
+  const ActionTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
   final IconData icon;
   final String title;
   final String subtitle;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -311,7 +382,7 @@ class ActionTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(19),
       child: InkWell(
         borderRadius: BorderRadius.circular(19),
-        onTap: () {},
+        onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
