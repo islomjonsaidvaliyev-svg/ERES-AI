@@ -43,12 +43,12 @@ class EresCompanionService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
-                stopForeground(STOP_FOREGROUND_REMOVE)
+                stopForeground(true)
                 stopSelf()
                 return START_NOT_STICKY
             }
             ACTION_REFRESH -> {
-                if (Settings.canDrawOverlays(this)) showIsland()
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)) showIsland()
                 return START_STICKY
             }
         }
