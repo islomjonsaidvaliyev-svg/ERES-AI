@@ -1,0 +1,41 @@
+name: ERES Stage 2 Android Foundation
+on:
+  push:
+    branches: [rebuild/eres-v2-zero]
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - 'analysis_options.yaml'
+      - 'platform/android/**'
+      - 'tool/**'
+      - '.github/workflows/eres-stage2-android.yml'
+  pull_request:
+    branches: [rebuild/eres-v2-zero]
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - 'analysis_options.yaml'
+      - 'platform/android/**'
+      - 'tool/**'
+      - '.github/workflows/eres-stage2-android.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter create --platforms=android --org ai.eres .
+      - run: python tool/prepare_android.py
+      - run: flutter pub get
+      - run: dart format --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --debug
