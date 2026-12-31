@@ -110,7 +110,7 @@ The following is the user's initial example state, not a hard-coded claim about 
 2. Speech recognition (GigaAM) — offline model marked ready; verify model files and runtime before showing Ready.
 3. Owner voice profile (CAM++) — voice sample enrollment required.
 4. Speech output (“Gapiring”) — Uzbek offline output marked ready; verify installed voice/model and successful playback.
-5. Wake phrase (“Yujin eshit”) — voice adaptation/calibration required; do not show active until setup and explicit enablement are complete.
+5. Wake phrase (“ERES, eshit”) — voice adaptation/calibration required; do not show active until setup and explicit enablement are complete.
 6. Noise suppression (GTCRN) — currently disabled; enable only after model availability and audio pipeline checks.
 7. Voice separation — owner sample/enrollment required; do not claim speaker separation until tested.
 8. Screen control — Android Accessibility service must be manually enabled by the user; explain scope and limitations.
