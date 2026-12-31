@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../core/services/ai_service.dart';
-import '../chat/data/chat_history_store.dart';
-import '../chat/models/chat_message.dart';
+import '../../core/services/ai_service.dart';
+import 'data/chat_history_store.dart';
+import 'models/chat_message.dart';
 
 const _ink = Color(0xFF172B3A);
 const _muted = Color(0xFF718797);
