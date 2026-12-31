@@ -50,6 +50,7 @@ class EresAiService {
   Future<String> send({
     required String brain,
     required String prompt,
+    List<Map<String, String>> history = const [],
   }) async {
     if (prompt.trim().isEmpty) throw const EresAiException('Xabar bo‘sh.');
     final config = await loadConfig();
@@ -63,7 +64,11 @@ class EresAiService {
               'model': config.localModel,
               'stream': false,
               'messages': [
-                {'role': 'user', 'content': prompt.trim()}
+                {
+                  'role': 'system',
+                  'content': 'Siz ERES yordamchisisiz. Har doim o‘zbek tilida, lotin yozuvida, aniq va foydali javob bering. Texnik nomlar, API, Flutter, Android, Termux kabi atamalarni asl shaklida qoldiring. Bilmagan narsangizni to‘qimang.'
+                },
+                ...history.where((item) => item['role'] == 'user' || item['role'] == 'assistant').toList().take(20),
               ],
             }),
           )
@@ -94,7 +99,11 @@ class EresAiService {
           body: jsonEncode({
             'model': config.cloudModel,
             'messages': [
-              {'role': 'user', 'content': prompt.trim()}
+              {
+                'role': 'system',
+                'content': 'You are ERES, an assistant fluent in Uzbek. Always answer in Uzbek Latin script unless the user explicitly requests another language. Keep technical names such as API, Flutter, Android, and Termux unchanged. Never invent facts.'
+              },
+              ...history.where((item) => item['role'] == 'user' || item['role'] == 'assistant').toList().take(20),
             ],
           }),
         )
