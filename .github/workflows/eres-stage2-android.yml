@@ -32,7 +32,7 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: flutter create --platforms=android --org ai.eres .
+      - run: flutter create --project-name eres --platforms=android --org ai.eres .
       - run: python tool/prepare_android.py
       - run: flutter pub get
       - run: dart format --set-exit-if-changed lib test
