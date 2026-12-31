@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/eres_colors.dart';
 import 'package:flutter/services.dart';
 
 class QuickToolsPage extends StatefulWidget {
@@ -95,10 +96,10 @@ class _QuickToolsPageState extends State<QuickToolsPage> {
       child: FilledButton(
         onPressed: onTap,
         style: FilledButton.styleFrom(
-          backgroundColor: accent ? const Color(0xFF397FA9) : isOperator ? const Color(0xFFE2F0FA) : Colors.white,
-          foregroundColor: accent ? Colors.white : const Color(0xFF27445A),
+          backgroundColor: accent ? const EresColors.electricViolet : isOperator ? const EresColors.elevatedSurface : EresColors.charcoalSurface,
+          foregroundColor: accent ? EresColors.pureWhite : const EresColors.neutralStone,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: accent ? const Color(0xFF397FA9) : const Color(0xFFE5EEF4))),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: accent ? const EresColors.electricViolet : const EresColors.slateBorder)),
         ),
         child: Text(label, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
       ),
@@ -129,9 +130,9 @@ class _QuickToolsPageState extends State<QuickToolsPage> {
       _key('=', onTap: _equals, accent: true),
     ];
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F8FC),
+      backgroundColor: const EresColors.obsidianBlack,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF3F8FC),
+        backgroundColor: const EresColors.obsidianBlack,
         title: const Text('Quick Tools', style: TextStyle(fontWeight: FontWeight.w800)),
         actions: [IconButton(tooltip: 'Natijani nusxalash', onPressed: _copyResult, icon: const Icon(Icons.copy_rounded))],
       ),
@@ -140,25 +141,25 @@ class _QuickToolsPageState extends State<QuickToolsPage> {
         children: [
           Container(
             padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
-            decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFFE4F2FF), Color(0xFFEDEAFF)], begin: Alignment.topLeft, end: Alignment.bottomRight), borderRadius: BorderRadius.circular(25)),
+            decoration: BoxDecoration(gradient: const LinearGradient(colors: [EresColors.charcoalSurface, EresColors.subtleViolet], begin: Alignment.topLeft, end: Alignment.bottomRight), borderRadius: BorderRadius.circular(25)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              const Text('HISOB-KITOB', style: TextStyle(color: Color(0xFF66849B), letterSpacing: 1.5, fontSize: 10, fontWeight: FontWeight.w800)),
+              const Text('HISOB-KITOB', style: TextStyle(color: EresColors.mutedGray, letterSpacing: 1.5, fontSize: 10, fontWeight: FontWeight.w800)),
               const SizedBox(height: 17),
               SizedBox(width: double.infinity, child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerRight,
-                child: AnimatedSwitcher(duration: const Duration(milliseconds: 160), child: Text(_display, key: ValueKey(_display), style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: Color(0xFF172B3A)))),
+                child: AnimatedSwitcher(duration: const Duration(milliseconds: 160), child: Text(_display, key: ValueKey(_display), style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: EresColors.pureWhite))),
               )),
               if (_pendingOperator != null) ...[
                 const SizedBox(height: 7),
-                Text(_format(_storedValue ?? 0) + ' ' + _pendingOperator!, style: const TextStyle(color: Color(0xFF66849B), fontWeight: FontWeight.w700)),
+                Text(_format(_storedValue ?? 0) + ' ' + _pendingOperator!, style: const TextStyle(color: EresColors.mutedGray, fontWeight: FontWeight.w700)),
               ],
             ]),
           ),
           const SizedBox(height: 17),
           GridView.count(crossAxisCount: 4, mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 1.12, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), children: keys),
           const SizedBox(height: 14),
-          const Text('Hisob-kitob qurilmangizda bajariladi. Natijani yuqoridagi nusxalash tugmasi bilan oling.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF8093A1), fontSize: 11, height: 1.45)),
+          const Text('Hisob-kitob qurilmangizda bajariladi. Natijani yuqoridagi nusxalash tugmasi bilan oling.', textAlign: TextAlign.center, style: TextStyle(color: EresColors.mutedGray, fontSize: 11, height: 1.45)),
         ],
       ),
     );
