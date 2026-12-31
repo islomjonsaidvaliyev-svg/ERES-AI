@@ -239,7 +239,7 @@ class _CoreHero extends StatelessWidget {
           Text(
             'Tinch holat',
             style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w750,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 5),

@@ -39,8 +39,8 @@ void main() {
       final semantics = tester.ensureSemantics();
       addTearDown(semantics.dispose);
       await tester.pumpWidget(
-        MaterialApp(
-          home: MediaQuery(
+        const MaterialApp(
+          home: const MediaQuery(
             data: const MediaQueryData(disableAnimations: true),
             child: const EresCoreOrb(),
           ),
