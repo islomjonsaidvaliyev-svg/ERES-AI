@@ -60,8 +60,6 @@ void main() {
     await memory.clear();
     expect(await memory.load(), isEmpty);
   });
-}
-
 
   test('local tasks can be added, completed and deleted', () async {
     final service = EresTaskService();
@@ -72,3 +70,4 @@ void main() {
     await service.delete(task.id);
     expect(await service.load(), isEmpty);
   });
+}
