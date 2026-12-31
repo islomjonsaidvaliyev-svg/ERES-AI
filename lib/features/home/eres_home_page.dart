@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/theme/eres_theme.dart';
 
 class EresHomePage extends StatefulWidget {
@@ -27,6 +28,91 @@ class EresHomePage extends StatefulWidget {
 
 class _EresHomePageState extends State<EresHomePage> {
   final _command = TextEditingController();
+  final Set<String> _visibleModules = {'chat', 'control', 'web', 'vision', 'tasks', 'security'};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDashboardModules();
+  }
+
+  Future<void> _loadDashboardModules() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getStringList('eres_home_modules');
+    if (!mounted || saved == null) return;
+    setState(() {
+      _visibleModules
+        ..clear()
+        ..addAll(saved);
+    });
+  }
+
+  Future<void> _setModuleVisible(String key, bool visible) async {
+    setState(() {
+      if (visible) {
+        _visibleModules.add(key);
+      } else {
+        _visibleModules.remove(key);
+      }
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('eres_home_modules', _visibleModules.toList());
+  }
+
+  void _editDashboard() {
+    const options = <(String, String)>[
+      ('chat', 'AI Chat'),
+      ('control', 'Phone Control'),
+      ('web', 'Web Intelligence'),
+      ('vision', 'Vision AI'),
+      ('tasks', 'Tasks & Reminders'),
+      ('security', 'Security'),
+    ];
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (sheetContext, setSheetState) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(width: 38, height: 4, decoration: BoxDecoration(color: _muted.withValues(alpha: .4), borderRadius: BorderRadius.circular(8))),
+                const SizedBox(height: 16),
+                Row(children: [
+                  Expanded(child: Text('Home vidjetlari', style: TextStyle(color: _text, fontSize: 18, fontWeight: FontWeight.w800))),
+                  Text('${_visibleModules.length}/${options.length}', style: TextStyle(color: EresColors.iceBlue, fontWeight: FontWeight.w800)),
+                ]),
+                const SizedBox(height: 8),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: options.map((option) => CheckboxListTile(
+                      value: _visibleModules.contains(option.$1),
+                      activeColor: EresColors.iceBlue,
+                      checkColor: EresColors.deep,
+                      title: Text(option.$2, style: TextStyle(color: _text, fontWeight: FontWeight.w600)),
+                      onChanged: (value) {
+                        _setModuleVisible(option.$1, value ?? false);
+                        setSheetState(() {});
+                      },
+                    )).toList(),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(width: double.infinity, child: FilledButton(onPressed: () => Navigator.pop(sheetContext), child: const Text('Tayyor'))),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   void dispose() {
@@ -141,7 +227,12 @@ class _EresHomePageState extends State<EresHomePage> {
         Row(
           children: [
             Expanded(child: Text('ISH MAYDONI', style: TextStyle(color: _text, fontSize: 12, letterSpacing: 1.3, fontWeight: FontWeight.w900))),
-            Text('MOSLASHTIRILADI', style: TextStyle(color: EresColors.iceBlue, fontSize: 9, letterSpacing: .8, fontWeight: FontWeight.w800)),
+            TextButton.icon(
+              onPressed: _editDashboard,
+              icon: const Icon(Icons.tune_rounded, size: 15),
+              label: const Text('Moslash'),
+              style: TextButton.styleFrom(foregroundColor: EresColors.iceBlue, visualDensity: VisualDensity.compact),
+            ),
           ],
         ),
         const SizedBox(height: 12),
@@ -153,12 +244,12 @@ class _EresHomePageState extends State<EresHomePage> {
           mainAxisSpacing: 10,
           childAspectRatio: 1.48,
           children: [
-            _ModuleCard(icon: Icons.forum_outlined, title: 'AI Chat', detail: 'Suhbat va yordam', accent: EresColors.frost, onTap: widget.onOpenChat),
-            _ModuleCard(icon: Icons.phone_android_rounded, title: 'Phone Control', detail: 'Android amallari', accent: const Color(0xFF8BD8FF), onTap: widget.onOpenControl),
-            _ModuleCard(icon: Icons.travel_explore_rounded, title: 'Web Intelligence', detail: 'Qidiruv va tahlil', accent: const Color(0xFF73B9D8), onTap: widget.onOpenChat),
-            _ModuleCard(icon: Icons.visibility_outlined, title: 'Vision AI', detail: 'Rasmni tushunish', accent: const Color(0xFFB2DDF4), onTap: widget.onOpenChat),
-            _ModuleCard(icon: Icons.calendar_month_outlined, title: 'Tasks & Reminders', detail: 'Reja va eslatmalar', accent: const Color(0xFF9BCBE7), onTap: widget.onOpenReminders),
-            _ModuleCard(icon: Icons.shield_outlined, title: 'Security', detail: 'Ruxsat va maxfiylik', accent: const Color(0xFF8BD8FF), onTap: widget.onOpenSettings),
+            if (_visibleModules.contains('chat')) _ModuleCard(icon: Icons.forum_outlined, title: 'AI Chat', detail: 'Suhbat va yordam', accent: EresColors.frost, onTap: widget.onOpenChat),
+            if (_visibleModules.contains('control')) _ModuleCard(icon: Icons.phone_android_rounded, title: 'Phone Control', detail: 'Android amallari', accent: const Color(0xFF8BD8FF), onTap: widget.onOpenControl),
+            if (_visibleModules.contains('web')) _ModuleCard(icon: Icons.travel_explore_rounded, title: 'Web Intelligence', detail: 'Qidiruv va tahlil', accent: const Color(0xFF73B9D8), onTap: widget.onOpenChat),
+            if (_visibleModules.contains('vision')) _ModuleCard(icon: Icons.visibility_outlined, title: 'Vision AI', detail: 'Rasmni tushunish', accent: const Color(0xFFB2DDF4), onTap: widget.onOpenChat),
+            if (_visibleModules.contains('tasks')) _ModuleCard(icon: Icons.calendar_month_outlined, title: 'Tasks & Reminders', detail: 'Reja va eslatmalar', accent: const Color(0xFF9BCBE7), onTap: widget.onOpenReminders),
+            if (_visibleModules.contains('security')) _ModuleCard(icon: Icons.shield_outlined, title: 'Security', detail: 'Ruxsat va maxfiylik', accent: const Color(0xFF8BD8FF), onTap: widget.onOpenSettings),
           ],
         ),
         const SizedBox(height: 16),
