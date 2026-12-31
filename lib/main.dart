@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'features/chat/ai_chat_page.dart';
 import 'features/control/app_control_page.dart';
 import 'features/memory/memory_page.dart';
+import 'features/vision/vision_page.dart';
+import 'features/voice/background_voice_card.dart';
 import 'features/settings/provider_settings_page.dart';
 import 'core/services/local_reminder_service.dart';
 
@@ -61,6 +63,8 @@ class _EresShellState extends State<EresShell> {
         onOpenChat: () => setState(() => selected = 1),
         onOpenReminders: () => _showPendingReminders(context),
         onOpenSettings: () => setState(() => selected = 4),
+        onOpenControl: () => setState(() => selected = 2),
+        onOpenMemory: () => setState(() => selected = 3),
       ),
       const AiChatPage(),
       const AppControlPage(),
@@ -155,124 +159,160 @@ class HomePage extends StatelessWidget {
     required this.onOpenChat,
     required this.onOpenReminders,
     required this.onOpenSettings,
+    required this.onOpenControl,
+    required this.onOpenMemory,
   });
 
   final VoidCallback onOpenChat;
   final VoidCallback onOpenReminders;
   final VoidCallback onOpenSettings;
+  final VoidCallback onOpenControl;
+  final VoidCallback onOpenMemory;
+
+  void _openVision(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const VisionPage()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(22, 18, 22, 28),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 30),
       children: [
-        Row(
-          children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
-                boxShadow: softShadow,
-              ),
-              child: const Icon(Icons.auto_awesome_rounded, color: blue),
-            ),
-            const SizedBox(width: 12),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('ERES', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, letterSpacing: 2.2, color: ink)),
-                  Text('PERSONAL INTELLIGENCE', style: TextStyle(fontSize: 9, letterSpacing: 1.5, color: muted)),
-                ],
-              ),
-            ),
-            IconButton(
-              tooltip: 'Eslatmalar',
-              onPressed: onOpenReminders,
-              icon: const Icon(Icons.notifications_none_rounded, color: ink),
-            ),
-            const CircleAvatar(
-              radius: 19,
-              backgroundColor: Color(0xFFDDEFFA),
-              child: Icon(Icons.person_outline_rounded, color: ink),
-            ),
-          ],
-        ),
-        const SizedBox(height: 30),
-        const Text('Good day,', style: TextStyle(color: muted, fontSize: 16)),
-        const Text('What can I do for you?', style: TextStyle(color: ink, fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -.7)),
-        const SizedBox(height: 10),
-        const Text('Your assistant is ready when you are.', style: TextStyle(color: muted, fontSize: 13)),
-        const SizedBox(height: 14),
-        const Center(child: EresAvatar()),
-        const SizedBox(height: 2),
-        Center(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+        Row(children: [
+          Container(
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .8),
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: const Color(0xFFDCEAF2)),
+              gradient: const LinearGradient(
+                colors: [Color(0xFFB9DDF8), Color(0xFFD8D8FF)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: softShadow,
             ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
+            child: const Icon(Icons.auto_awesome_rounded, color: Color(0xFF345A91)),
+          ),
+          const SizedBox(width: 12),
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.circle, size: 7, color: Color(0xFF54B88A)),
-                SizedBox(width: 7),
-                Text('ERES IS READY', style: TextStyle(fontSize: 10, letterSpacing: 1.4, fontWeight: FontWeight.w700, color: ink)),
+                Text('ERES', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, letterSpacing: 2.4, color: ink)),
+                Text('PERSONAL AI COMPANION', style: TextStyle(fontSize: 9, letterSpacing: 1.4, color: muted)),
               ],
             ),
           ),
+          IconButton(
+            tooltip: 'Eslatmalar',
+            onPressed: onOpenReminders,
+            icon: const Icon(Icons.notifications_none_rounded, color: ink),
+          ),
+        ]),
+        const SizedBox(height: 22),
+        Container(
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFFE9F4FF), Color(0xFFF0EEFF), Color(0xFFF8FBFF)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: Colors.white, width: 1.4),
+            boxShadow: softShadow,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('SALOM!', style: TextStyle(color: Color(0xFF5B78A5), fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 5),
+              const Text('Nima yordam kerak?', style: TextStyle(color: ink, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -.6)),
+              const SizedBox(height: 2),
+              const Text('ERES sizning buyruqlaringizni kutmoqda.', style: TextStyle(color: muted, fontSize: 12)),
+              const Center(child: EresAvatar()),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: .82),
+                    borderRadius: BorderRadius.circular(30),
+                    border: Border.all(color: const Color(0xFFD9E7F6)),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.circle, size: 7, color: Color(0xFF54B88A)),
+                      SizedBox(width: 7),
+                      Text('ERES TAYYOR', style: TextStyle(fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800, color: ink)),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 18),
+        const BackgroundVoiceCard(),
+        const SizedBox(height: 22),
         Row(
           children: [
-            const Expanded(child: Text('Quick actions', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: ink))),
-            Text('EXPLORE', style: TextStyle(fontSize: 10, letterSpacing: 1.2, color: blue, fontWeight: FontWeight.w700)),
+            const Expanded(child: Text('TEZKOR FUNKSIYALAR', style: TextStyle(fontSize: 13, letterSpacing: 1.1, fontWeight: FontWeight.w900, color: ink))),
+            Text('5 TA ASOSIY MODUL', style: TextStyle(fontSize: 9, letterSpacing: .8, color: blue, fontWeight: FontWeight.w800)),
           ],
         ),
-        const SizedBox(height: 13),
+        const SizedBox(height: 12),
         Row(
           children: [
-            Expanded(child: ActionTile(icon: Icons.mic_none_rounded, title: 'Voice', subtitle: 'Talk to ERES', onTap: onOpenChat)),
-            SizedBox(width: 11),
-            Expanded(child: ActionTile(icon: Icons.search_rounded, title: 'Search', subtitle: 'Ask ERES to search', onTap: onOpenChat)),
+            Expanded(child: ActionTile(icon: Icons.visibility_rounded, title: 'Vision AI', subtitle: 'Rasmni tahlil qilish', onTap: () => _openVision(context))),
+            const SizedBox(width: 11),
+            Expanded(child: ActionTile(icon: Icons.apps_rounded, title: 'Ilovalar', subtitle: 'Android ilovalarini ochish', onTap: onOpenControl)),
           ],
         ),
         const SizedBox(height: 11),
         Row(
           children: [
-            Expanded(child: ActionTile(icon: Icons.notifications_active_outlined, title: 'Reminders', subtitle: 'Upcoming alerts', onTap: onOpenReminders)),
-            SizedBox(width: 11),
-            Expanded(child: ActionTile(icon: Icons.tune_rounded, title: 'Settings', subtitle: 'Provider & privacy', onTap: onOpenSettings)),
+            Expanded(child: ActionTile(icon: Icons.memory_rounded, title: 'Xotira', subtitle: 'Eslatmalar va timeline', onTap: onOpenMemory)),
+            const SizedBox(width: 11),
+            Expanded(child: ActionTile(icon: Icons.notifications_active_rounded, title: 'Eslatmalar', subtitle: 'Mahalliy bildirishnomalar', onTap: onOpenReminders)),
           ],
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 11),
+        ActionTile(icon: Icons.forum_rounded, title: 'AI Chat', subtitle: 'ERES bilan suhbatni boshlash', onTap: onOpenChat),
+        const SizedBox(height: 20),
         Container(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [Color(0xFFE5F3FB), Color(0xFFF7FBFE)]),
+            color: Colors.white.withValues(alpha: .9),
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: Colors.white),
+            border: Border.all(color: const Color(0xFFE2EAF5)),
           ),
           child: const Row(
             children: [
-              Icon(Icons.auto_awesome, color: blue, size: 25),
-              SizedBox(width: 13),
+              Icon(Icons.shield_moon_rounded, color: blue, size: 25),
+              SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('A new beginning', style: TextStyle(color: ink, fontWeight: FontWeight.w700)),
+                    Text('Maxfiylik birinchi o‘rinda', style: TextStyle(color: ink, fontWeight: FontWeight.w800, fontSize: 13)),
                     SizedBox(height: 4),
-                    Text('Connect an AI provider to bring ERES to life.', style: TextStyle(color: muted, fontSize: 12)),
+                    Text('Fon ovoz faqat o‘zingiz yoqqaningizda ishlaydi. Uni bildirishnomadan to‘xtatishingiz mumkin.', style: TextStyle(color: muted, fontSize: 11, height: 1.4)),
                   ],
                 ),
               ),
-              Icon(Icons.arrow_forward_ios_rounded, size: 14, color: muted),
             ],
+          ),
+        ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: onOpenSettings,
+            icon: const Icon(Icons.settings_rounded, size: 16),
+            label: const Text('Sozlamalar'),
           ),
         ),
       ],
