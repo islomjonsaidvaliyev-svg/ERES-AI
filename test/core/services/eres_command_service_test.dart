@@ -46,7 +46,7 @@ void main() {
       expect(result, anyOf(contains('Gerb'), contains('Raqam')));
     });
 
-    test('mood command returns a relevant music suggestion', () async {
+    test('dice command returns a value from one through six', () async {\n      final service = EresCommandService(random: Random(2));\n      final result = await service.handle('ERES, zar tashla');\n      expect(result, matches(RegExp(r'Zar natijasi: [1-6]\\.')));\n    });\n\n    test('generic object lookup searches saved notes', () async {\n      final service = EresCommandService(random: Random(1));\n      await service.handle('Eslab qol: Hujjat ish stoli tortmasida');\n      expect(await service.handle('Hujjat qayerda?'), contains('Hujjat ish stoli tortmasida'));\n    });\n\n    test('mood command returns a relevant music suggestion', () async {
       final service = EresCommandService(random: Random(1));
       expect(await service.handle('ERES, kayfiyatim tinch'), contains('ambient'));
     });
@@ -61,7 +61,7 @@ void main() {
       expect(await service.handle(answer), contains('To‘g‘ri'));
     });
 
-    test('stop command disables all stored automation preferences', () async {
+    test('automation voice command stores mode preference', () async {\n      final service = EresCommandService(random: Random(1));\n      expect(await service.handle('ERES, uyqu rejimini yoq'), contains('uyqu rejimi sozlamasi yoqildi'));\n      final prefs = await SharedPreferences.getInstance();\n      expect(prefs.getString('eres_automation_settings_v1'), contains('"sleep":true'));\n    });\n\n    test('stop command disables all stored automation preferences', () async {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('eres_automation_settings_v1', '{"enabled":true,"modes":{"battery":true}}');
       final service = EresCommandService(random: Random(1));
