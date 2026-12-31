@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -344,7 +345,7 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
       animation: controller,
       builder: (context, _) {
         final phase = reduced ? 0.0 : controller.value * 6.283;
-        final pulse = reduced ? 1.0 : 1 + .025 * (0.5 + .5 * (phase == 0 ? 0 : phase.sin()));
+        final pulse = reduced ? 1.0 : 1 + .025 * (0.5 + .5 * (phase == 0 ? 0 : math.sin(phase)));
         return CustomPaint(painter: _OrbPainter(phase, pulse));
       },
     ));
