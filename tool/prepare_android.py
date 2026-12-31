@@ -191,17 +191,21 @@ else:
         "    implementation 'com.alphacephei:vosk-android:0.3.75'",
     ]
 
-if not re.search(r"dependencies\s*\{", gradle_text):
-    raise SystemExit("Gradle dependencies block not found.")
-for dependency in required_dependencies:
-    marker = "coreLibraryDesugaring" if "coreLibraryDesugaring" in dependency else "com.alphacephei:vosk-android"
-    if marker not in gradle_text:
-        gradle_text = re.sub(
-            r"(dependencies\s*\{)",
-            lambda match: match.group(1) + "\n" + dependency,
-            gradle_text,
-            count=1,
-        )
+dependency_block = re.search(r"dependencies\s*\{", gradle_text)
+if dependency_block is None:
+    # Flutter's generated Kotlin DSL template may omit this block entirely.
+    dependency_lines = "\n".join(required_dependencies)
+    gradle_text = gradle_text.rstrip() + "\n\ndependencies {\n" + dependency_lines + "\n}\n"
+else:
+    for dependency in required_dependencies:
+        marker = "coreLibraryDesugaring" if "coreLibraryDesugaring" in dependency else "com.alphacephei:vosk-android"
+        if marker not in gradle_text:
+            gradle_text = re.sub(
+                r"(dependencies\s*\{)",
+                lambda match: match.group(1) + "\n" + dependency,
+                gradle_text,
+                count=1,
+            )
 
 if "coreLibraryDesugaring" not in gradle_text or "desugar_jdk_libs" not in gradle_text:
     raise SystemExit("Core library desugaring dependency was not configured.")
