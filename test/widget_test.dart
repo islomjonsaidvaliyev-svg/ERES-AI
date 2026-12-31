@@ -32,11 +32,11 @@ void main() {
     await tester.scrollUntilVisible(find.text('ERES Productivity'), 220);
     expect(find.text('ERES Productivity'), findsOneWidget);
     await tester.tap(find.text('ERES Productivity'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Smart Clipboard'), findsOneWidget);
     expect(find.text('Routine Automation'), findsOneWidget);
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     await tester.scrollUntilVisible(find.text('KUNLIK YORDAMCHILAR'), 220);
     expect(find.text('Daily Planner'), findsOneWidget);
@@ -44,21 +44,21 @@ void main() {
     expect(find.text('Quick Tools'), findsOneWidget);
 
     await tester.tap(find.text('Daily Planner'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Bugungi rejangiz'), findsOneWidget);
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     await tester.scrollUntilVisible(find.text('Focus Timer'), 220);
     await tester.tap(find.text('Focus Timer'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Boshlash'), findsOneWidget);
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     await tester.scrollUntilVisible(find.text('Quick Tools'), 220);
     await tester.tap(find.text('Quick Tools'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('HISOB-KITOB'), findsOneWidget);
   });
 }
