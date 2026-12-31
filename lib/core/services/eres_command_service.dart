@@ -22,7 +22,7 @@ class EresCommandService {
       .replaceAll('‘', "'")
       .replaceAll('ʻ', "'")
       .replaceAll('ʼ', "'")
-      .replaceAll(RegExp(r'\\s+'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
       .trim();
 
   Future<String?> handle(String rawInput) async {
@@ -48,7 +48,7 @@ class EresCommandService {
     }
 
     if (_contains(input, ['fokusni boshla', 'diqqat rejimini yoq', 'diqqatni jamla', '25 daqiqalik fokus', 'fokus taymer'])) {
-      final minutesMatch = RegExp(r'(\\d{1,3})\\s*(daqiqa|minut)').firstMatch(input);
+      final minutesMatch = RegExp(r'(\d{1,3})\s*(daqiqa|minut)').firstMatch(input);
       final minutes = (minutesMatch == null ? 25 : int.tryParse(minutesMatch.group(1)!)) ?? 25;
       if (minutes < 1 || minutes > 180) return 'Fokus davomiyligi 1 dan 180 daqiqagacha bo‘lishi kerak.';
       _focusUntil = DateTime.now().add(Duration(minutes: minutes));
@@ -170,7 +170,7 @@ class EresCommandService {
       return terms.isEmpty || terms.any(note.contains);
     }).take(5).toList();
     if (matches.isEmpty) return 'Bu haqda saqlangan eslatma topilmadi. Avval “ERES, eslab qol: ...” deb ayting.';
-    return 'Xotiradan topdim:\\n${matches.map((item) => '• ${item['note']}').join('\\n')}';
+    return 'Xotiradan topdim:\n${matches.map((item) => '• ${item['note']}').join('\n')}';
   }
 
   Future<String> _setAutomationPreference(String key, bool enabled) async {
