@@ -74,3 +74,32 @@ Provide a compact, glanceable ERES surface while the main app is minimized, so u
 - Swiped away from Recents: behavior is device/vendor-dependent; ongoing foreground work may continue, but must be tested.
 - Force stop: Android stops app work; Live Agent, microphone and overlay actions stop until the user launches ERES again.
 - Process reclaimed / battery saver: the system may stop work; restore only through permitted user-visible flows and report the interruption honestly.
+
+
+## Full Live Island agent experience
+
+The floating surface is the primary compact interface for an active ERES session, not merely a notification badge.
+
+### Collapsed and expanded layouts
+- Collapsed: ERES orb, truthful state animation, microphone/session indicator when applicable, and a concise status.
+- Expanded: conversation response preview, user input control, voice mute/pause/end controls, current task and progress, and shortcuts to the relevant full ERES screen.
+- The user can drag or reposition the overlay where Android permits, collapse it, dismiss it, or open the full app.
+- Keep controls away from system gesture areas, display cutouts, and important controls in other apps. Do not obstruct other apps or impersonate Android system UI.
+
+### Live conversation
+- Text responses stream into the expanded panel only when the connected model actually provides them.
+- Voice output displays Speaking only while audio output is active; Listening only while an explicitly started microphone session is active.
+- Users can interrupt generation, mute audio, pause, end the session, or return to the full conversation.
+- If the app loses connectivity or the process is stopped, show Offline/Interrupted/Stopped instead of a fake live state.
+
+### Screen context and control
+- “See my screen” is an explicit user-started screen-sharing session using Android MediaProjection consent. Display a persistent sharing indicator and a stop action in Live Island.
+- “Help me operate this screen” uses the Android Accessibility service only after the user manually enables it in Settings and understands its purpose. Provide an in-app explanation, a link to the relevant settings page, a verified enabled/disabled state, and a clear way to turn it off.
+- Use only screen content and actions that Android exposes and the user has authorized. Do not attempt to bypass secure windows, lock screens, authentication, protected media, or app security restrictions.
+- Before a consequential action, show a confirmation card with the exact target and action. Require a separate user confirmation before sending, posting, deleting, purchasing, or changing security/privacy settings.
+- Do not claim “full control of the entire phone”; actual capabilities vary by Android version, device, target app, and granted access.
+
+### Background session lifecycle
+- When minimized, supported work can continue through a correctly declared Android foreground service and ongoing notification, subject to Android policy and runtime restrictions.
+- The optional overlay remains available only while its special access is granted and the process/service is alive.
+- Force stop, user-ended session, revoked permission, or system termination must stop capture and action execution. Relaunch must be user-initiated where Android requires it.
