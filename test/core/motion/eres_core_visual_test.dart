@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:eres_ai/core/motion/eres_core_visual.dart';
+
+void main() {
+  group('ERES Core visual contract', () {
+    test('exposes the agreed state names for the Rive View Model', () {
+      expect(
+        EresCoreState.values.map((state) => state.name).toList(),
+        ['idle', 'listening', 'thinking', 'working', 'success', 'error', 'paused'],
+      );
+    });
+
+    testWidgets('uses the accessible fallback when reduced motion is enabled', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: const Scaffold(
+              body: EresCoreVisual(fallback: Text('Core fallback')),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Core fallback'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+}

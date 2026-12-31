@@ -14,6 +14,7 @@ import 'core/services/local_reminder_service.dart';
 import 'core/theme/eres_colors.dart';
 import 'core/theme/eres_theme.dart';
 import 'core/motion/eres_motion.dart';
+import 'core/motion/eres_core_visual.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -243,7 +244,12 @@ class HomePage extends StatelessWidget {
               const Text('Nima yordam kerak?', style: TextStyle(color: ink, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -.6)),
               const SizedBox(height: 2),
               const Text('ERES sizning buyruqlaringizni kutmoqda.', style: TextStyle(color: muted, fontSize: 12)),
-              const Center(child: EresOrb()),
+              Center(
+                child: EresCoreVisual(
+                  state: EresCoreState.idle,
+                  fallback: const EresOrb(),
+                ),
+              ),
               Center(
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 12),
