@@ -238,7 +238,28 @@ class _EresHomeState extends State<EresHome> {
                   : null,
           child: Padding(
             padding: const EdgeInsets.all(12),
-            child: Text(message['text'] ?? ''),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: Text(message['text'] ?? '')),
+                if (message['role'] == 'assistant')
+                  IconButton(
+                    tooltip: 'Javobni ovoz chiqarib o‘qish',
+                    onPressed: () async {
+                      final status = await EresNativeBridge.speakText(message['text'] ?? '');
+                      if (!mounted) return;
+                      if (status != 'speaking') {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(status == 'uzbek_voice_unavailable'
+                              ? 'Qurilmada o‘zbekcha TTS ovozi yo‘q.'
+                              : 'Ovoz chiqarish holati: $status')),
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.volume_up_outlined),
+                  ),
+              ],
+            ),
           ),
         ),
       )),
