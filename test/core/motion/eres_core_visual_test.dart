@@ -13,45 +13,49 @@ void main() {
 
     testWidgets('announces the current Core state accessibly', (tester) async {
       final semantics = tester.ensureSemantics();
-      addTearDown(semantics.dispose);
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: MediaQuery(
-            data: const MediaQueryData(disableAnimations: true),
-            child: const Scaffold(
-              body: EresCoreVisual(
-                state: EresCoreState.listening,
-                fallback: Text('Core fallback'),
+      try {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: const Scaffold(
+                body: EresCoreVisual(
+                  state: EresCoreState.listening,
+                  fallback: Text('Core fallback'),
+                ),
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(find.bySemanticsLabel('ERES Core: listening'), findsOneWidget);
-      expect(find.text('Core fallback'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+        expect(find.bySemanticsLabel('ERES Core: listening'), findsOneWidget);
+        expect(find.text('Core fallback'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      } finally {
+        semantics.dispose();
+      }
     });
 
     testWidgets('uses the accessible fallback when reduced motion is enabled', (tester) async {
       final semantics = tester.ensureSemantics();
-      addTearDown(semantics.dispose);
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: MediaQuery(
-            data: const MediaQueryData(disableAnimations: true),
-            child: const Scaffold(
-              body: EresCoreVisual(fallback: Text('Core fallback')),
+      try {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: const Scaffold(
+                body: EresCoreVisual(fallback: Text('Core fallback')),
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('Core fallback'), findsOneWidget);
-      expect(find.bySemanticsLabel('ERES Core: idle'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+        expect(find.text('Core fallback'), findsOneWidget);
+        expect(find.bySemanticsLabel('ERES Core: idle'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      } finally {
+        semantics.dispose();
+      }
     });
   });
 }
