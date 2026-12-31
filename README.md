@@ -5,7 +5,8 @@ ERES is an Android-first personal AI assistant built with Flutter and Dart.
 ## Implemented foundation
 
 - Flutter / Material 3 application shell.
-- Animated ERES orb drawn with a Flutter custom painter.
+- Rive runtime integration with a documented state contract; Lottie runtime registered for authored finite motion assets.
+- ERES Core Rive runtime adapter with a reduced-motion fallback to the existing Flutter orb; the authored `.riv` asset is still pending.
 - Redesigned animated Home dashboard with direct access to AI Chat, Vision AI, App Control, Memory Timeline, local Reminders, Background Voice, Daily Planner, Focus Timer, and Quick Tools.
 - Google Gemini chat integration using the `google_generative_ai` package.
 - Secure on-device API-key storage using `flutter_secure_storage`.
