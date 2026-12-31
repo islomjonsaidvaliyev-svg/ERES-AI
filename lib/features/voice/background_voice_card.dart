@@ -74,7 +74,11 @@ class _BackgroundVoiceCardState extends State<BackgroundVoiceCard> {
       widget.onCoreStateChanged?.call(EresCoreState.error);
     } else if (type == 'stopped') {
       widget.onCoreStateChanged?.call(EresCoreState.paused);
-
+    } else if (type == 'status') {
+      widget.onCoreStateChanged?.call(
+        _running ? EresCoreState.listening : EresCoreState.idle,
+      );
+    }
   }
 
   Future<void> _toggle(bool value) async {
