@@ -7,6 +7,10 @@ import 'local_reminder_service.dart';
 class DeviceCommandService {
   static const MethodChannel _channel = MethodChannel('eres/device_actions');
 
+  static Future<void> openPackage(String packageName) async {
+    await _channel.invokeMethod<bool>('openApp', {'packageName': packageName});
+  }
+
   static const Map<String, String> _apps = {
     'telegram': 'org.telegram.messenger',
     'youtube': 'com.google.android.youtube',
