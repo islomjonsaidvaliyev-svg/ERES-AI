@@ -13,7 +13,7 @@ void main() {
   testWidgets('Orb state controls update the visible state label', (tester) async {
     await tester.pumpWidget(const EresPreviewApp());
     await tester.tap(find.text('Tinglayapti').last);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Tinglayapti'), findsWidgets);
   });
 
@@ -21,7 +21,7 @@ void main() {
     await tester.pumpWidget(const EresPreviewApp());
     expect(find.byTooltip('Light rejim'), findsOneWidget);
     await tester.tap(find.byTooltip('Light rejim'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.byTooltip('Dark rejim'), findsOneWidget);
   });
 }
