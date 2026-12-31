@@ -15,7 +15,8 @@ Turn the Stage 1 visual direction into a complete, navigable, accessible Flutter
 7. Memory and Integrations screens.
 8. Settings, accessibility and diagnostics.
 9. Empty/loading/offline/error/success state coverage.
-10. Widget, golden and Android integration tests.
+10. Android Live Island: ongoing notification, optional overlay, lifecycle handling, and privacy controls.
+11. Widget, golden and Android integration tests.
 
 ## Quality gates
 - No placeholder route presented as a finished feature.
