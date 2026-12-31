@@ -39,10 +39,13 @@ class LocalReminderService {
     required String body,
     required DateTime scheduledAt,
   }) async {
-    await initialize();
     if (!scheduledAt.isAfter(DateTime.now())) {
       throw ArgumentError('Eslatma vaqti kelajakda bo‘lishi kerak.');
     }
+    if (title.trim().isEmpty) {
+      throw ArgumentError('Eslatma sarlavhasi bo‘sh bo‘lmasligi kerak.');
+    }
+    await initialize();
 
     final android = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
