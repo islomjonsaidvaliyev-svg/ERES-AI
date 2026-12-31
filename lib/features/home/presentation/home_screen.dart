@@ -54,11 +54,6 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    IconButton(
-                      tooltip: 'Sozlamalar',
-                      onPressed: null,
-                      icon: const Icon(Icons.tune_rounded),
-                    ),
                   ],
                 ),
                 const SizedBox(height: 28),
