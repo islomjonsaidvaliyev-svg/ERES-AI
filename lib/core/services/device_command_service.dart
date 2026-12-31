@@ -213,9 +213,9 @@ class DeviceCommandService {
     final controller = TextEditingController(
       text: numberMatch?.group(1)?.trim() ?? contactNumber ?? '',
     );
-    if (controller.text.isEmpty && !context.mounted) {
+    if (!context.mounted) {
       controller.dispose();
-      return 'Kontakt topilmadi yoki ruxsat berilmadi.';
+      return 'Oyna yopildi. Qo‘ng‘iroq bekor qilindi.';
     }
     final number = await showDialog<String>(
       context: context,
