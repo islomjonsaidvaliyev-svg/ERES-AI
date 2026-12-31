@@ -54,4 +54,10 @@ The following focused skills are installed under `.agents/skills/<skill-name>/SK
 | eres-ui-performance | Rendering, startup, animation, and battery performance |
 | eres-ui-content-voice | Uzbek interface language and truthful status copy |
 
+
+| eres-ui-micro-interactions | Motion and state feedback for every interactive element |
+| eres-ui-buttons | Button and icon-button behavior, including async send actions |
+| eres-ui-inputs-composer | Chat composer, text fields, attachments, and voice input |
+| eres-ui-feedback-states | Loading, success, error, offline, and empty-state motion |
+
 These are original ERES-specific instructions informed by the public Flutter and UI skill projects reviewed during this work. They do not bundle upstream code or assets. A skill guides the coding agent; it does not itself implement a runtime feature.
