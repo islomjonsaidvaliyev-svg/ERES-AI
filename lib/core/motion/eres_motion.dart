@@ -69,33 +69,34 @@ class _EresPressableState extends State<EresPressable> {
         onShowFocusHighlight: (value) {
           if (mounted) setState(() => _focused = value);
         },
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapDown: _enabled ? (_) => _setPressed(true) : null,
-          onTapUp: _enabled ? (_) => _setPressed(false) : null,
-          onTapCancel: _enabled ? () => _setPressed(false) : null,
-          onTap: _enabled ? widget.onTap : null,
-          child: AnimatedScale(
-            scale: _pressed && !reduced ? widget.pressedScale : 1,
-            duration: duration,
-            curve: EresMotion.exit,
-            child: AnimatedContainer(
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: widget.borderRadius,
+            onTap: _enabled ? widget.onTap : null,
+            onHighlightChanged: _enabled ? _setPressed : null,
+            child: AnimatedScale(
+              scale: _pressed && !reduced ? widget.pressedScale : 1,
               duration: duration,
-              curve: EresMotion.enter,
-              decoration: BoxDecoration(
-                borderRadius: widget.borderRadius,
-                border: _focused
-                    ? Border.all(color: Theme.of(context).colorScheme.primary, width: 1.5)
-                    : null,
-              ),
-              child: AnimatedOpacity(
+              curve: EresMotion.exit,
+              child: AnimatedContainer(
                 duration: duration,
-                opacity: _enabled ? 1 : 0.48,
-                child: widget.child,
+                curve: EresMotion.enter,
+                decoration: BoxDecoration(
+                  borderRadius: widget.borderRadius,
+                  border: _focused
+                      ? Border.all(color: Theme.of(context).colorScheme.primary, width: 1.5)
+                      : null,
+                ),
+                child: AnimatedOpacity(
+                  duration: duration,
+                  opacity: _enabled ? 1 : 0.48,
+                  child: widget.child,
+                ),
               ),
             ),
           ),
-        ),
+        )
       ),
     );
   }
