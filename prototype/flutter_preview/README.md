@@ -2,6 +2,9 @@
 
 This is an isolated design-review package, not the production app architecture and not a Stage 2 completion claim.
 
+## Verification
+The repository workflow runs formatting, static analysis, and widget tests on changes to this preview package.
+
 ## Run
 ```sh
 cd prototype/flutter_preview
