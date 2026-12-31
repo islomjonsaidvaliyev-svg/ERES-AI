@@ -1,0 +1,32 @@
+# ERES Open-source Skills and Tools
+
+ERES keeps project-specific Agent Skills in .agents/skills/. The files in that directory are original ERES workflows written in the Agent Skills folder format. They are informed by public upstream documentation; they are not copied source code or bundled binaries.
+
+## Added project skills
+
+| Skill | Purpose |
+|---|---|
+| eres-android-security | Authorized Android security review and remediation workflow |
+| eres-flutter-android-tools | Safe Flutter-to-Android device action integration |
+| eres-local-reminders | On-device reminders and notification implementation |
+| eres-flutter-release-qa | Flutter analysis, tests, APK build, and release verification |
+
+## Upstream open-source projects reviewed
+
+| Project | Intended use in ERES | License note |
+|---|---|---|
+| MobSF | Private APK static/dynamic security analysis | GPL-3.0-only; use as a separate tool, do not copy its code into ERES |
+| OSV-Scanner | Dependency vulnerability scanning | Verify upstream license for the exact version used |
+| Gitleaks | Detect secrets in source and Git history | Verify upstream license and action provenance |
+| Flutter Local Notifications | Candidate for local reminders | Check package license and version compatibility before adding |
+| permission_handler | Runtime permission requests | Check package license and compatibility |
+| speech_to_text | Foreground speech recognition | Check package license and platform limitations |
+| flutter_tts | Text-to-speech | Check package license and platform limitations |
+| Anthropic Skills | Agent Skills format and examples | Use as a format reference; respect individual skill licenses |
+
+## Integration policy
+- Prefer maintained, versioned packages and official documentation.
+- Review license, transitive dependencies, maintenance status, Android SDK requirements, and privacy behavior before adding a package.
+- Pin or constrain dependency versions and run OSV-Scanner after changes.
+- Do not add binaries, model weights, or third-party skill bundles without reviewing their licenses.
+- A skill file is instructions for an AI coding agent; it does not itself add a runtime capability to the Android app.
