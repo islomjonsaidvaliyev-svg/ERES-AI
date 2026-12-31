@@ -440,7 +440,21 @@ class _SolarOrb extends StatefulWidget {
 }
 
 class _SolarOrbState extends State<_SolarOrb> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(vsync: this, duration: const Duration(seconds: 7))..repeat();
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 9),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.stop();
+      _controller.value = 0;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
 
   @override
   void dispose() {
@@ -450,61 +464,136 @@ class _SolarOrbState extends State<_SolarOrb> with SingleTickerProviderStateMixi
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 226,
-      height: 218,
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          final t = _controller.value * math.pi * 2;
-          return CustomPaint(painter: _OrbPainter(t), child: Center(
-            child: Transform.scale(
-              scale: 1 + math.sin(t) * .025,
-              child: Container(
-                width: 92,
-                height: 92,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: const RadialGradient(colors: [Color(0xFFEAF7FF), EresColors.frost, EresColors.iceBlue, Color(0xFF315D7B)], stops: [0, .28, .68, 1]),
-                  boxShadow: [
-                    BoxShadow(color: EresColors.iceBlue.withValues(alpha: .38), blurRadius: 35, spreadRadius: 7),
-                    BoxShadow(color: EresColors.frost.withValues(alpha: .22), blurRadius: 12, spreadRadius: 1),
-                  ],
-                ),
-                child: const Icon(Icons.auto_awesome_rounded, color: EresColors.deep, size: 34),
-              ),
-            ),
-          ));
-        },
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return RepaintBoundary(
+      child: SizedBox(
+        width: 236,
+        height: 224,
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) => CustomPaint(
+            painter: _OrbPainter(_controller.value * math.pi * 2, dark),
+          ),
+        ),
       ),
     );
   }
 }
 
 class _OrbPainter extends CustomPainter {
-  _OrbPainter(this.time);
+  _OrbPainter(this.time, this.dark);
   final double time;
+  final bool dark;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final c = Offset(size.width / 2, size.height / 2);
-    final ring = Paint()..style = PaintingStyle.stroke;
+    final center = Offset(size.width / 2, size.height / 2);
+    final glowRect = Rect.fromCircle(center: center, radius: 108);
+    final glow = Paint()
+      ..shader = RadialGradient(
+        colors: [
+          EresColors.iceBlue.withValues(alpha: dark ? .24 : .17),
+          EresColors.iceBlue.withValues(alpha: .055),
+          Colors.transparent,
+        ],
+        stops: const [0, .56, 1],
+      ).createShader(glowRect);
+    canvas.drawCircle(center, 108, glow);
+
+    // Fine orbital paths create the spatial, floating-core silhouette.
     for (var i = 0; i < 4; i++) {
-      ring
-        ..strokeWidth = i == 0 ? 2 : 1
-        ..color = EresColors.iceBlue.withValues(alpha: .42 - i * .075);
-      canvas.drawOval(Rect.fromCenter(center: c, width: 112 + i * 24, height: 45 + i * 13), ring);
+      final orbit = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = i == 0 ? 1.5 : .8
+        ..color = EresColors.iceBlue.withValues(alpha: .34 - i * .055);
+      canvas.save();
+      canvas.translate(center.dx, center.dy);
+      canvas.rotate((i.isEven ? 1 : -1) * time * (.10 + i * .025));
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset.zero,
+          width: 112 + i * 23,
+          height: 42 + i * 17,
+        ),
+        orbit,
+      );
+      canvas.restore();
     }
-    final glow = Paint()..shader = const RadialGradient(colors: [Color(0x668BD8FF), Color(0x008BD8FF)]).createShader(Rect.fromCircle(center: c, radius: 108));
-    canvas.drawCircle(c, 108, glow);
-    final dot = Paint()..color = EresColors.frost;
-    for (var i = 0; i < 12; i++) {
-      final a = time * .38 + i * math.pi * 2 / 12;
-      final r = 91 + math.sin(time + i) * 5;
-      canvas.drawCircle(c + Offset(math.cos(a) * r, math.sin(a) * r), i % 3 == 0 ? 2.8 : 1.5, dot);
+
+    // Soft liquid silhouette. Its contour subtly changes with the motion phase.
+    final pulse = math.sin(time * 1.7);
+    final radius = 48.0 + pulse * 2.2;
+    final blob = Path()
+      ..moveTo(center.dx, center.dy - radius)
+      ..cubicTo(
+        center.dx + radius * (1.08 + pulse * .025),
+        center.dy - radius * .98,
+        center.dx + radius * 1.12,
+        center.dy + radius * .40,
+        center.dx + radius * .30,
+        center.dy + radius * .94,
+      )
+      ..cubicTo(
+        center.dx - radius * .56,
+        center.dy + radius * 1.08,
+        center.dx - radius * 1.12,
+        center.dy + radius * .35,
+        center.dx - radius * .91,
+        center.dy - radius * .42,
+      )
+      ..cubicTo(
+        center.dx - radius * .75,
+        center.dy - radius * 1.05,
+        center.dx - radius * .22,
+        center.dy - radius * 1.10,
+        center.dx,
+        center.dy - radius,
+      )
+      ..close();
+
+    canvas.save();
+    canvas.rotate(pulse * .045, center);
+    final corePaint = Paint()
+      ..shader = const RadialGradient(
+        center: Alignment(-.34, -.42),
+        radius: 1.15,
+        colors: [
+          Color(0xFFFFFFFF),
+          Color(0xFFEAF8FF),
+          EresColors.frost,
+          EresColors.iceBlue,
+          Color(0xFF315D7B),
+        ],
+        stops: [0, .18, .42, .76, 1],
+      ).createShader(Rect.fromCircle(center: center, radius: 58))
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, .35);
+    canvas.drawPath(blob, corePaint);
+    final highlight = Paint()
+      ..color = Colors.white.withValues(alpha: .55)
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+    canvas.drawArc(
+      Rect.fromCircle(center: center.translate(-8, -7), radius: 31),
+      math.pi * 1.08,
+      math.pi * .76,
+      false,
+      highlight,
+    );
+    canvas.restore();
+
+    // Small light particles orbit at different speeds and depths.
+    for (var i = 0; i < 16; i++) {
+      final angle = time * (i.isEven ? .34 : -.25) + i * math.pi * 2 / 16;
+      final orbitRadius = 83 + math.sin(time * .8 + i) * 7;
+      final point = center +
+          Offset(math.cos(angle) * orbitRadius, math.sin(angle) * orbitRadius * .55);
+      final particle = Paint()
+        ..color = EresColors.frost.withValues(alpha: i % 4 == 0 ? .95 : .58);
+      canvas.drawCircle(point, i % 4 == 0 ? 2.5 : 1.25, particle);
     }
   }
 
   @override
-  bool shouldRepaint(covariant _OrbPainter oldDelegate) => oldDelegate.time != time;
+  bool shouldRepaint(covariant _OrbPainter oldDelegate) =>
+      oldDelegate.time != time || oldDelegate.dark != dark;
 }
