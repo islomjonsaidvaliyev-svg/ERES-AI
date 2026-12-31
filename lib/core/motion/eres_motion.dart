@@ -253,3 +253,46 @@ class _EresCoreOrbState extends State<EresCoreOrb>
     );
   }
 }
+
+
+/// Adds immediate, low-amplitude press feedback without replacing the child's
+/// own InkWell, button semantics, or tap callback.
+class EresPressScale extends StatefulWidget {
+  const EresPressScale({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  State<EresPressScale> createState() => _EresPressScaleState();
+}
+
+class _EresPressScaleState extends State<EresPressScale> {
+  bool _pressed = false;
+  bool _reduceMotion = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.of(context).disableAnimations;
+  }
+
+  void _setPressed(bool value) {
+    if (_pressed == value || !mounted) return;
+    setState(() => _pressed = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Listener(
+      onPointerDown: (_) => _setPressed(true),
+      onPointerUp: (_) => _setPressed(false),
+      onPointerCancel: (_) => _setPressed(false),
+      child: AnimatedScale(
+        scale: !_reduceMotion && _pressed ? 0.985 : 1,
+        duration: EresMotion.micro,
+        curve: EresMotion.springCurve,
+        child: widget.child,
+      ),
+    );
+  }
+}
