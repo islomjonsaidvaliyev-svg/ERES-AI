@@ -611,29 +611,27 @@ class ActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
+    return EresPressable(
+      onTap: onTap,
+      semanticLabel: '$title. $subtitle',
       borderRadius: BorderRadius.circular(19),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(19),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(19),
-            border: Border.all(color: const Color(0xFFE7F0F5)),
-            boxShadow: softShadow,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, color: blue, size: 23),
-              const SizedBox(height: 13),
-              Text(title, style: const TextStyle(color: ink, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 3),
-              Text(subtitle, style: const TextStyle(color: muted, fontSize: 11)),
-            ],
-          ),
+      child: Container(
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(19),
+          border: Border.all(color: const Color(0xFFE7F0F5)),
+          boxShadow: softShadow,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: blue, size: 23),
+            const SizedBox(height: 13),
+            Text(title, style: const TextStyle(color: ink, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 3),
+            Text(subtitle, style: const TextStyle(color: muted, fontSize: 11)),
+          ],
         ),
       ),
     );
