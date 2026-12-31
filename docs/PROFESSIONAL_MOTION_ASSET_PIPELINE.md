@@ -1,0 +1,74 @@
+# ERES Professional Motion & 3D Asset Pipeline
+
+## Goal
+
+Replace hand-drawn placeholder motion with authored, reusable assets. This phase establishes the toolchain and production rules; it does not pretend that placeholder files are finished artwork.
+
+## Runtime choices
+
+- **Rive (`rive: ^0.14.11`)** — primary runtime for interactive vector motion, state-driven Core visuals, and animated iconography. Author state machines in Rive Editor; expose stable inputs to Flutter.
+- **Lottie (`lottie: ^3.2.0`)** — secondary runtime for authored After Effects / Bodymovin motion such as short success, loading, and onboarding sequences. Prefer finite playback over infinite loops.
+- **3D models** — author in Blender and export optimized GLB/glTF. Choose the renderer only after an Android device benchmark. A WebView-based GLB viewer is a possible option, but it adds a platform view and local HTTP configuration; do not add it blindly to every screen.
+- **Icons** — use one coherent icon family for static UI; use Rive for animated stateful icons. Do not mix emoji, random icon packs, and unrelated stroke weights.
+
+## ERES Core state contract
+
+The Core visual must support these named states:
+
+| State | Visual direction | Playback |
+|---|---|---|
+| idle | calm, restrained breathing | low-frequency loop |
+| listening | focused listening response | only while microphone session is active |
+| thinking | layered internal motion | only while a request is processing |
+| working | directional progress / activity | while a tool task is running |
+| success | brief confirmation accent | once, then settle |
+| error | clear non-alarming error signal | once, then settle |
+| paused | still, low-energy state | no continuous animation |
+
+State transitions must be driven by actual app state, not timers that merely simulate AI activity.
+
+## Asset structure
+
+When authored assets are ready, place them here:
+
+- `assets/animations/rive/` — `.riv` files
+- `assets/animations/lottie/` — `.json` / `.lottie` files
+- `assets/models/` — optimized `.glb` files
+- `assets/icons/` — source SVG and icon exports
+
+Keep source project files (Rive source, Blender `.blend`, After Effects project) in a design-source folder or a separately versioned asset repository. Ship only optimized runtime assets in the APK.
+
+## 3D production requirements
+
+- Use GLB/glTF with baked or carefully limited materials.
+- Keep polygon count, texture resolution, draw calls, and animation tracks appropriate for mid-range Android.
+- Avoid large transparent layers and expensive post-processing.
+- Provide a static poster/fallback for reduced-motion, low-memory, and renderer-failure cases.
+- Do not keep a 3D scene active when its screen is not visible.
+- Validate every GLB with a glTF validator before integrating it.
+
+## Motion and accessibility rules
+
+- Respect Android/Flutter reduced-motion settings.
+- No perpetual decorative animation when a component is off-screen.
+- Dispose controllers and release model resources.
+- Use finite, purposeful transitions for success and error.
+- Keep touch feedback, focus states, semantic labels, and minimum touch targets intact.
+- Profile on a physical Android device before claiming 60 FPS.
+
+## Licensing and provenance
+
+Every shipped animation, icon, and model must have a recorded source, license, and attribution requirement. Do not download random assets from search results or ship assets with unclear redistribution rights.
+
+## Integration sequence
+
+1. Add runtime dependencies and establish this asset contract.
+2. Author the ERES Core Rive state machine and animated icon set.
+3. Integrate the Core with real app states and reduced-motion fallback.
+4. Add a single optimized GLB hero model behind a renderer abstraction.
+5. Add Lottie for short, non-interactive feedback sequences.
+6. Test startup, memory, thermal behavior, and frame pacing on Android before expanding to more 3D scenes.
+
+## Current phase boundary
+
+This commit adds the runtime packages and pipeline specification only. It does not include fabricated `.riv`, Lottie, or `.glb` assets, and it does not claim a completed 3D scene.
