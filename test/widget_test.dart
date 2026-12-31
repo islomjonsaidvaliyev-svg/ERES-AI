@@ -20,9 +20,12 @@ void main() {
   testWidgets('Capability center lists ten capability areas', (tester) async {
     final settings = EresSettings(await SharedPreferences.getInstance());
     await tester.pumpWidget(MaterialApp(home: CapabilityCenterPage(settings: settings)));
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.ensureVisible(find.textContaining('CAM++'));
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
+    final scrollable = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.textContaining('CAM++'), 260, scrollable: scrollable);
+    await tester.scrollUntilVisible(find.textContaining('ERES, eshit!'), 260, scrollable: scrollable);
+    await tester.scrollUntilVisible(find.textContaining('GTCRN'), 260, scrollable: scrollable);
+    await tester.scrollUntilVisible(find.textContaining('OCR'), 260, scrollable: scrollable);
     expect(find.text('Mikrofon'), findsOneWidget);
     expect(find.textContaining('GigaAM'), findsOneWidget);
     expect(find.textContaining('CAM++'), findsOneWidget);
