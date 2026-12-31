@@ -13,6 +13,7 @@ ERES is an Android-first personal AI assistant built with Flutter and Dart.
 - Recent conversation turns are sent to Gemini for contextual replies.
 - Push-to-talk speech input using the Android speech recognition service.
 - Text-to-speech playback for individual ERES replies.
+- Local Android actions that do not need an AI API key: open supported apps, launch web search, prepare an alarm in the system Clock app, open the phone dialer, and prepare an SMS in the user's messaging app.
 - GitHub Actions workflow for analysis, tests, and Android APK artifact generation.
 
 ## Configure Gemini
@@ -45,7 +46,7 @@ flutter build apk --release
 
 ## Current limitations
 
-The Gemini text-chat and basic voice input/output paths are implemented in source but still need a successful build and real-device verification. Speech recognition uses the device's available speech service; supported languages and offline availability depend on Android and installed speech services. Voice capture starts only after the user taps the microphone. Always-on wake-word detection, persistent cross-session assistant memory, web search, agent tools, and Android device actions are not implemented. The current Agents screen is a UI preview, not an active autonomous agent system.
+The Gemini text-chat, basic voice input/output, and local Android action paths are implemented in source but still need a successful build and real-device verification. Speech recognition uses the device's available speech service; supported languages and offline availability depend on Android and installed speech services. Voice capture starts only after the user taps the microphone. Persistent cross-session assistant memory, web-connected answer retrieval, advanced agent tools, contact-name resolution, and full Android device automation are not implemented. The current Agents screen is a UI preview, not an active autonomous agent system.
 
 ## Voice setup and privacy
 
@@ -95,3 +96,16 @@ flutter build apk --release
 ```
 
 The Android service and activity templates live under `tool/android/`.
+
+
+## Local phone commands (no AI key required)
+
+The Chat screen checks a small set of common Uzbek commands before calling Gemini:
+
+- “Soat 7:30 ga budilnik qo‘y” — opens the Android Clock alarm setup screen; review and save the alarm there. If no time is spoken, ERES asks you to choose one.
+- “YouTube’ni och”, “Telegramni och”, “Chrome’ni och”, “Maps’ni och”, “Sozlamalarni och”, “Kalkulyatorni och”, or “Gmail’ni och” — opens the matching installed app.
+- “Toshkent ob-havosini qidir” — opens a web search for the query.
+- “+998… raqamiga telefon qil” — asks you to confirm the number and opens the dialer. ERES does not place the call itself.
+- “+998… raqamiga ‘Salom’ deb yubor” — asks you to review/edit the recipient and text, then opens the SMS app. ERES never sends the SMS automatically.
+
+These commands are handled locally by Android intents and do not require a Gemini key. Availability depends on the apps installed on the device. Contact-name lookup, calendar reminders, messaging through third-party apps, and more advanced actions are later milestones. AI chat and general reasoning still require the user to add their own provider API key; each installation stores its key locally in Android secure storage.
