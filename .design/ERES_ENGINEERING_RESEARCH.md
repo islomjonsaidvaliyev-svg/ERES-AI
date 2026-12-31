@@ -50,3 +50,30 @@ This document records public GitHub references reviewed for ERES. References are
 ## Important scope boundary
 
 “App closed” means ERES moved to the background or swiped from Recents while its user-started foreground service remains allowed to run. It does not mean hidden microphone capture, bypassing Android's Force Stop, or silently restarting after the operating system has stopped the app.
+
+## Additional Siri-style assistant references reviewed (2026-12-31)
+
+- [Wasilewsk/siri-droid](https://github.com/Wasilewsk/siri-droid): Android-native Siri-style assistant. Its public README documents an on-device Vosk wake-phrase grammar, offline speech capture, Android TextToSpeech, and a user-started foreground service. Its implementation separates the microphone audio loop, Vosk recognizer, model downloader, and service lifecycle. This is useful as a second architecture reference, not code to copy without reviewing the full license and dependency tree.
+- [SiriDroid VoskEngine.kt](https://github.com/Wasilewsk/siri-droid/blob/master/app/src/main/java/com/siridroid/speech/VoskEngine.kt): shows why wake-phrase detection and full command recognition should use separate recognizer modes and why native recognizer operations need serialized access.
+- [SiriDroid AssistantService.kt](https://github.com/Wasilewsk/siri-droid/blob/master/app/src/main/java/com/siridroid/service/AssistantService.kt): reference for an explicit microphone foreground service, ongoing notification, start/stop actions, and command session lifecycle.
+- [msnilsen/openwakeword-android](https://github.com/msnilsen/openwakeword-android): Kotlin Android port of openWakeWord using ONNX Runtime. It includes some built-in phrases (for example “Hey Jarvis”), but those are not “Hey ERES”; a separate compatible trained model is required.
+- [Hark WakeWordService.kt](https://github.com/OpenAppCapabilityProtocol/hark/blob/main/android/app/src/main/kotlin/com/oacp/hark/WakeWordService.kt), [WakeWordDetector.kt](https://github.com/OpenAppCapabilityProtocol/hark/blob/main/packages/hark_platform/android/src/main/kotlin/com/oacp/hark_platform/WakeWordDetector.kt), and [Android manifest](https://github.com/OpenAppCapabilityProtocol/hark/blob/main/android/app/src/main/AndroidManifest.xml): concrete examples of notification Stop, microphone foreground-service type, ONNX detector lifecycle, and mic release before speech-to-text.
+
+## ERES implementation decision
+
+ERES will keep its existing Flutter UI and Gemini chat, and use a small Android-native bridge for the long-running microphone/wake-word layer. The first candidate detector is on-device openWakeWord/ONNX because it avoids a continuous cloud speech request and can use a compact custom wake-word classifier. Vosk remains a fallback to evaluate if custom wake-word training or model compatibility becomes a blocker. Do not substitute a “Hey Jarvis” or “Hey Hark” model and label it “Hey ERES”.
+
+The native service must have explicit Start/Stop commands from the visible app, a persistent notification with Stop, microphone foreground-service declarations, and an Android method/event channel to Flutter. The wake-word model must be paused/released before speech recognition captures a command, then resumed only after command capture/TTS has completed. The existing VoiceService remains the short-session STT/TTS layer until this orchestration is verified.
+
+## Delivery gates (no feature is marked complete before all applicable gates pass)
+
+- [ ] Android manifest and Gradle configuration generated consistently in local setup and CI.
+- [ ] User opt-in and microphone/notification permissions handled with clear denial states.
+- [ ] Foreground service starts only from an allowed, visible user action; notification Stop reliably releases the microphone.
+- [ ] Real on-device wake-word model for “Hey ERES” included with a documented license and checksum.
+- [ ] Wake-word detection works with the screen locked and app swiped from Recents, while the service is allowed by Android.
+- [ ] Force Stop stops the feature; no attempt is made to bypass this system behavior.
+- [ ] STT, wake-word detection, and TTS do not fight for the microphone; repeated sessions do not leak AudioRecord/native resources.
+- [ ] Sensitive phone actions require explicit confirmation and use Android-supported intents/APIs.
+- [ ] Physical-device battery, thermal, false-trigger, and Uzbek command recognition tests recorded.
+- [ ] GitHub Actions analysis, unit tests, and release APK build all pass; a generated artifact alone is not proof that runtime behavior works.
