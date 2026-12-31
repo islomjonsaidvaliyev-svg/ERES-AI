@@ -23,6 +23,16 @@ Status: planning specification; not implemented or accepted as production UI.
 11. Settings: appearance, language, accessibility, model routing, privacy, permissions, data export and diagnostics.
 12. Diagnostics: model connectivity, storage, permissions, logs and safe troubleshooting.
 
+
+13. Live Island: optional Android floating companion and persistent activity notification for minimized-app responses and running tasks.
+
+## Background companion journey
+- Start an assistant response or task -> explain background behavior -> show ongoing notification while active.
+- User may optionally enable floating Live Island -> explain overlay access -> open Android special access settings -> verify grant -> show compact/expanded panel.
+- Overlay denied or disabled -> continue with notification and Activity screen; no feature lockout.
+- Pause/Stop/Dismiss -> immediately update service, notification, and overlay state.
+- Force stop or revoked access -> report stopped/unavailable honestly; never imply continuous operation.
+
 ## Core journeys
 - First launch -> language/theme -> privacy explanation -> optional permissions -> Home.
 - Ask assistant -> choose Local/Cloud route -> show route and data disclosure -> response.
