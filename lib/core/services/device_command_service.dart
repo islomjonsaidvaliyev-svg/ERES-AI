@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 /// Executes basic phone actions locally through Android intents.
 /// No Gemini API key is needed for these commands.
@@ -27,6 +28,9 @@ class DeviceCommandService {
     final text = rawText.trim();
     final lower = text.toLowerCase();
 
+    if (_containsAny(lower, ['eslatma', 'taqvimga', 'calendar event', 'reja tuz'])) {
+      return _createReminder(context, text);
+    }
     if (_containsAny(lower, ['budilnik', 'alarm', 'uyg‘ot', 'uygot'])) {
       return _setAlarm(context, text);
     }
@@ -40,7 +44,7 @@ class DeviceCommandService {
       final app = _findApp(lower);
       if (app == null) return 'Qaysi ilovani ochay? Hozircha Telegram, YouTube, Chrome, Maps, Sozlamalar, Kalkulyator va Gmail qo‘llab-quvvatlanadi.';
       await _channel.invokeMethod<bool>('openApp', {'packageName': app.value});
-      return app.key + ' ochildi.';
+      return '${app.key} ochildi.';
     }
     if (_containsAny(lower, ['qo‘ng‘iroq qil', 'qongiroq qil', 'tel qil', 'telefon qil', 'raqamga qo‘ng‘iroq'])) {
       return _dial(context, text);
@@ -91,7 +95,94 @@ class DeviceCommandService {
       'minute': minute,
       'label': 'ERES budilnik',
     });
-    return 'Soat ' + hour.toString().padLeft(2, '0') + ':' + minute.toString().padLeft(2, '0') + ' uchun budilnik sozlash oynasi ochildi. Yakunlash uchun Clock ilovasida Save tugmasini bosing.';
+    return 'Soat ${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')} uchun budilnik sozlash oynasi ochildi. Yakunlash uchun Clock ilovasida Save tugmasini bosing.';
+  }
+
+  Future<String?> _pickContactNumber(BuildContext context) async {
+    final nameController = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Kontaktni topish'),
+        content: TextField(
+          controller: nameController,
+          autofocus: true,
+          decoration: const InputDecoration(labelText: 'Kontakt ismi'),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Bekor qilish')),
+          FilledButton(onPressed: () => Navigator.pop(dialogContext, nameController.text.trim()), child: const Text('Qidirish')),
+        ],
+      ),
+    );
+    nameController.dispose();
+    if (name == null || name.trim().isEmpty) return null;
+
+    final permission = await Permission.contacts.request();
+    if (!permission.isGranted) {
+      return null;
+    }
+    final contacts = await _channel.invokeMethod<List<dynamic>>('findContacts', {'query': name.trim()}) ?? [];
+    if (contacts.isEmpty) return null;
+    if (!context.mounted) return null;
+    if (contacts.length == 1) {
+      final contact = Map<String, dynamic>.from(contacts.first as Map);
+      return contact['number']?.toString();
+    }
+    return showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Kontaktni tanlang'),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView(
+            shrinkWrap: true,
+            children: contacts.map((item) {
+              final contact = Map<String, dynamic>.from(item as Map);
+              final display = contact['name']?.toString() ?? 'Nomsiz';
+              final number = contact['number']?.toString() ?? '';
+              return ListTile(
+                title: Text(display),
+                subtitle: Text(number),
+                onTap: () => Navigator.pop(dialogContext, number),
+              );
+            }).toList(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<String> _createReminder(BuildContext context, String text) async {
+    var title = text
+        .replaceFirst(RegExp(r'^(eslatma|taqvimga|calendar event|reja tuz)\\s*', caseSensitive: false), '')
+        .trim();
+    if (title.isEmpty) title = 'ERES eslatmasi';
+    final now = DateTime.now();
+    final date = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: DateTime(now.year, now.month, now.day),
+      lastDate: DateTime(now.year + 5),
+      helpText: 'Eslatma sanasini tanlang',
+    );
+    if (date == null) return 'Eslatma yaratish bekor qilindi.';
+    if (!context.mounted) return 'Eslatma oynasi yopildi.';
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(now.add(const Duration(minutes: 10))),
+      helpText: 'Eslatma vaqtini tanlang',
+    );
+    if (time == null) return 'Eslatma yaratish bekor qilindi.';
+    final start = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    final end = start.add(const Duration(hours: 1));
+    await _channel.invokeMethod<bool>('createCalendarEvent', {
+      'title': title,
+      'description': 'ERES orqali yaratilgan eslatma',
+      'beginMillis': start.millisecondsSinceEpoch,
+      'endMillis': end.millisecondsSinceEpoch,
+    });
+    return '“$title” uchun Calendar tadbir oynasi ochildi. Saqlashni Calendar ilovasida tasdiqlang.';
   }
 
   Future<String> _dial(BuildContext context, String text) async {
@@ -122,7 +213,7 @@ class DeviceCommandService {
   Future<String> _composeSms(BuildContext context, String text) async {
     final numberMatch = RegExp(r'(\+?\d[\d\s()\-]{5,}\d)').firstMatch(text);
     final bodyMatch = RegExp(r'(.+?)\s+deb yubor', caseSensitive: false).firstMatch(text);
-    final numberController = TextEditingController(text: numberMatch?.group(1)?.trim() ?? '');
+    final numberController = TextEditingController(text: numberMatch?.group(1)?.trim() ?? selectedContact ?? '');
     final bodyController = TextEditingController(text: bodyMatch?.group(1)?.trim() ?? '');
     final details = await showDialog<Map<String, String>>(
       context: context,
