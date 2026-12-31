@@ -99,9 +99,9 @@ class _MemoryPageState extends State<MemoryPage> {
             Container(padding: const EdgeInsets.all(24), decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(20), border: Border.all(color: EresColors.slateBorder)), child: const Column(children: [
               Icon(Icons.bubble_chart_rounded, size: 42, color: EresColors.electricViolet),
               SizedBox(height: 10),
-              Text('Hozircha xotira yo‘q', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF172B3A))),
+              Text('Hozircha xotira yo‘q', style: TextStyle(fontWeight: FontWeight.w700, color: EresColors.pureWhite)),
               SizedBox(height: 5),
-              Text('Muhim reja yoki eslatmani + tugmasi orqali saqlang.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF718797), fontSize: 12)),
+              Text('Muhim reja yoki eslatmani + tugmasi orqali saqlang.', textAlign: TextAlign.center, style: TextStyle(color: EresColors.mutedGray, fontSize: 12)),
             ]))
           else
             ..._items.map((item) => Padding(
@@ -109,19 +109,19 @@ class _MemoryPageState extends State<MemoryPage> {
               child: AnimatedOpacity(opacity: 1, duration: const Duration(milliseconds: 240), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Column(children: [
                   Container(width: 12, height: 12, decoration: const BoxDecoration(color: EresColors.electricViolet, shape: BoxShape.circle)),
-                  Container(width: 2, height: 86, color: const Color(0xFFD4E7F2)),
+                  Container(width: 2, height: 86, color: EresColors.slateBorder),
                 ]),
                 const SizedBox(width: 12),
                 Expanded(child: Container(
                   padding: const EdgeInsets.all(15),
                   decoration: BoxDecoration(color: EresColors.charcoalSurface, borderRadius: BorderRadius.circular(18), border: Border.all(color: EresColors.slateBorder), boxShadow: const [BoxShadow(color: Color(0x1F000000), blurRadius: 16, offset: Offset(0, 6))]),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(item.title, style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF172B3A))),
+                    Text(item.title, style: const TextStyle(fontWeight: FontWeight.w700, color: EresColors.pureWhite)),
                     if (item.note.isNotEmpty) ...[const SizedBox(height: 5), Text(item.note, style: const TextStyle(color: EresColors.neutralStone, height: 1.4))],
                     const SizedBox(height: 9),
                     Row(children: [
                       Expanded(child: Text('${item.createdAt.day.toString().padLeft(2, '0')}.${item.createdAt.month.toString().padLeft(2, '0')}.${item.createdAt.year}', style: const TextStyle(fontSize: 11, color: EresColors.mutedGray))),
-                      IconButton(visualDensity: VisualDensity.compact, onPressed: () => _delete(item), icon: const Icon(Icons.delete_outline_rounded, size: 19, color: Color(0xFF8AA0AE))),
+                      IconButton(visualDensity: VisualDensity.compact, onPressed: () => _delete(item), icon: const Icon(Icons.delete_outline_rounded, size: 19, color: EresColors.mutedGray)),
                     ]),
                   ]),
                 )),
