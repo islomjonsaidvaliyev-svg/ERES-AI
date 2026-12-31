@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:eres/main.dart';
 import 'package:eres/services/eres_settings.dart';
+import 'package:eres/services/eres_memory_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -22,7 +23,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: CapabilityCenterPage(settings: settings)));
     await tester.pumpAndSettle();
     expect(find.text('Mikrofon'), findsOneWidget);
-    expect(find.textContaining('GigaAM'), findsOneWidget);
+    expect(find.textContaining('Whisper'), findsOneWidget);
     await tester.drag(find.byType(ListView), const Offset(0, -720));
     await tester.pumpAndSettle();
     expect(find.textContaining('CAM++'), findsOneWidget);
@@ -45,3 +46,17 @@ void main() {
     expect(settings.preferredBrain, 'cloud');
   });
 }
+
+  test('conversation memory persists and clears locally', () async {
+    final memory = EresMemoryService();
+    await memory.save([
+      {'role': 'user', 'text': 'Salom'},
+      {'role': 'assistant', 'text': 'Va alaykum assalom'},
+      {'role': 'error', 'text': 'This should not persist'},
+    ]);
+    final loaded = await memory.load();
+    expect(loaded, hasLength(2));
+    expect(loaded.first['text'], 'Salom');
+    await memory.clear();
+    expect(await memory.load(), isEmpty);
+  });
