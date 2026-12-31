@@ -32,24 +32,24 @@ class _QuickToolsPageState extends State<QuickToolsPage> {
     });
   }
 
-  void _chooseOperator(String operator) {
+  void _chooseOperator(String op) {
     setState(() {
       if (_storedValue != null && _pendingOperator != null && !_replaceNext) {
         _applyOperation();
       }
       _storedValue = _currentValue;
-      _pendingOperator = operator;
+      _pendingOperator = op;
       _replaceNext = true;
     });
   }
 
   void _applyOperation() {
     final left = _storedValue;
-    final operator = _pendingOperator;
-    if (left == null || operator == null) return;
+    final op = _pendingOperator;
+    if (left == null || op == null) return;
     final right = _currentValue;
     late final double result;
-    switch (operator) {
+    switch (op) {
       case '+': result = left + right; break;
       case '−': result = left - right; break;
       case '×': result = left * right; break;
@@ -89,13 +89,13 @@ class _QuickToolsPageState extends State<QuickToolsPage> {
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Natija nusxalandi')));
   }
 
-  Widget _key(String label, {VoidCallback? onTap, bool accent = false, bool operator = false}) {
+  Widget _key(String label, {VoidCallback? onTap, bool accent = false, bool isOperator = false}) {
     return SizedBox(
       height: 64,
       child: FilledButton(
         onPressed: onTap,
         style: FilledButton.styleFrom(
-          backgroundColor: accent ? const Color(0xFF397FA9) : operator ? const Color(0xFFE2F0FA) : Colors.white,
+          backgroundColor: accent ? const Color(0xFF397FA9) : isOperator ? const Color(0xFFE2F0FA) : Colors.white,
           foregroundColor: accent ? Colors.white : const Color(0xFF27445A),
           elevation: 0,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: accent ? const Color(0xFF397FA9) : const Color(0xFFE5EEF4))),
@@ -108,22 +108,22 @@ class _QuickToolsPageState extends State<QuickToolsPage> {
   @override
   Widget build(BuildContext context) {
     final keys = <Widget>[
-      _key('AC', onTap: _clear, operator: true),
-      _key('±', onTap: _toggleSign, operator: true),
-      _key('%', onTap: _percent, operator: true),
-      _key('÷', onTap: () => _chooseOperator('÷'), operator: true),
+      _key('AC', onTap: _clear, isOperator: true),
+      _key('±', onTap: _toggleSign, isOperator: true),
+      _key('%', onTap: _percent, isOperator: true),
+      _key('÷', onTap: () => _chooseOperator('÷'), isOperator: true),
       _key('7', onTap: () => _input('7')),
       _key('8', onTap: () => _input('8')),
       _key('9', onTap: () => _input('9')),
-      _key('×', onTap: () => _chooseOperator('×'), operator: true),
+      _key('×', onTap: () => _chooseOperator('×'), isOperator: true),
       _key('4', onTap: () => _input('4')),
       _key('5', onTap: () => _input('5')),
       _key('6', onTap: () => _input('6')),
-      _key('−', onTap: () => _chooseOperator('−'), operator: true),
+      _key('−', onTap: () => _chooseOperator('−'), isOperator: true),
       _key('1', onTap: () => _input('1')),
       _key('2', onTap: () => _input('2')),
       _key('3', onTap: () => _input('3')),
-      _key('+', onTap: () => _chooseOperator('+'), operator: true),
+      _key('+', onTap: () => _chooseOperator('+'), isOperator: true),
       _key('0', onTap: () => _input('0')),
       _key('.', onTap: () => _input('.')),
       _key('=', onTap: _equals, accent: true),
