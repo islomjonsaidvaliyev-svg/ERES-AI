@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -162,7 +163,7 @@ class _EresHomeState extends State<EresHome> {
 
   @override
   void dispose() {
-    voiceService.dispose();
+    unawaited(voiceService.dispose());
     controller.dispose();
     super.dispose();
   }
