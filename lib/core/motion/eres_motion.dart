@@ -127,11 +127,12 @@ class EresReveal extends StatelessWidget {
       curve: EresMotion.enter,
       child: child,
       builder: (context, value, child) {
-        final progress = delay == Duration.zero
+        final double progress = delay == Duration.zero
             ? value
             : ((value * (duration + delay).inMicroseconds - delay.inMicroseconds) /
                     duration.inMicroseconds)
-                .clamp(0.0, 1.0);
+                .clamp(0.0, 1.0)
+                .toDouble();
         return Opacity(
           opacity: progress,
           child: Transform.translate(
