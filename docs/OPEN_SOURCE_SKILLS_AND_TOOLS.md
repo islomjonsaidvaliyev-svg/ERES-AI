@@ -32,3 +32,26 @@ ERES keeps project-specific Agent Skills in .agents/skills/. The files in that d
 - Pin or constrain dependency versions and run OSV-Scanner after changes.
 - Do not add binaries, model weights, or third-party skill bundles without reviewing their licenses.
 - A skill file is instructions for an AI coding agent; it does not itself add a runtime capability to the Android app.
+
+## Dedicated ERES skills
+
+The following focused skills are installed under `.agents/skills/<skill-name>/SKILL.md`:
+
+| Skill | Responsibility |
+|---|---|
+| eres-ui-design | Product visual direction and screen design |
+| eres-ui-animation | Core animation, transitions, and motion states |
+| eres-ui-icons | Icon family, sizing, semantics, and consistency |
+| eres-ui-color-system | Light/dark palettes and semantic color tokens |
+| eres-ui-typography | Type scale, Uzbek text rendering, and hierarchy |
+| eres-ui-layout | Responsive Android layout and safe areas |
+| eres-ui-navigation | Routes, back behavior, and navigation state |
+| eres-ui-accessibility | TalkBack, semantics, contrast, and reduced motion |
+| eres-voice-interaction | Voice UX, privacy, confirmations, and speech states |
+| eres-android-background-voice | Microphone foreground service and wake-word lifecycle |
+| eres-ai-integration | AI providers, tool routing, memory, and approvals |
+| eres-ui-visual-qa | Screenshot-based visual and interaction review |
+| eres-ui-performance | Rendering, startup, animation, and battery performance |
+| eres-ui-content-voice | Uzbek interface language and truthful status copy |
+
+These are original ERES-specific instructions informed by the public Flutter and UI skill projects reviewed during this work. They do not bundle upstream code or assets. A skill guides the coding agent; it does not itself implement a runtime feature.
