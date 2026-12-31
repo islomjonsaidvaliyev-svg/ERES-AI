@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/services/ai_service.dart';
+import '../../core/services/ai_service.dart';
 
 class ProviderSettingsPage extends StatefulWidget {
   const ProviderSettingsPage({super.key});
