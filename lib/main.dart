@@ -1,0 +1,515 @@
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const EresApp());
+}
+
+const Color ink = Color(0xFF172B3A);
+const Color muted = Color(0xFF718797);
+const Color blue = Color(0xFF4E9BCB);
+const Color pale = Color(0xFFF2F8FC);
+
+class EresApp extends StatelessWidget {
+  const EresApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'ERES AI',
+      theme: ThemeData(
+        useMaterial3: true,
+        scaffoldBackgroundColor: pale,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: blue,
+          brightness: Brightness.light,
+          surface: Colors.white,
+        ),
+        fontFamily: 'Roboto',
+      ),
+      home: const EresShell(),
+    );
+  }
+}
+
+class EresShell extends StatefulWidget {
+  const EresShell({super.key});
+
+  @override
+  State<EresShell> createState() => _EresShellState();
+}
+
+class _EresShellState extends State<EresShell> {
+  int selected = 0;
+
+  final pages = const [
+    HomePage(),
+    ChatPage(),
+    AgentsPage(),
+    SettingsPage(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 320),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          child: KeyedSubtree(
+            key: ValueKey(selected),
+            child: pages[selected],
+          ),
+        ),
+      ),
+      bottomNavigationBar: NavigationBar(
+        height: 72,
+        selectedIndex: selected,
+        backgroundColor: Colors.white.withValues(alpha: .94),
+        indicatorColor: const Color(0xFFDDEFFA),
+        onDestinationSelected: (value) => setState(() => selected = value),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.forum_outlined), label: 'Chat'),
+          NavigationDestination(icon: Icon(Icons.hub_outlined), label: 'Agents'),
+          NavigationDestination(icon: Icon(Icons.tune_rounded), label: 'Settings'),
+        ],
+      ),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 28),
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(15),
+                boxShadow: softShadow,
+              ),
+              child: const Icon(Icons.auto_awesome_rounded, color: blue),
+            ),
+            const SizedBox(width: 12),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('ERES', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, letterSpacing: 2.2, color: ink)),
+                  Text('PERSONAL INTELLIGENCE', style: TextStyle(fontSize: 9, letterSpacing: 1.5, color: muted)),
+                ],
+              ),
+            ),
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(Icons.notifications_none_rounded, color: ink),
+            ),
+            const CircleAvatar(
+              radius: 19,
+              backgroundColor: Color(0xFFDDEFFA),
+              child: Icon(Icons.person_outline_rounded, color: ink),
+            ),
+          ],
+        ),
+        const SizedBox(height: 30),
+        const Text('Good day,', style: TextStyle(color: muted, fontSize: 16)),
+        const Text('What can I do for you?', style: TextStyle(color: ink, fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -.7)),
+        const SizedBox(height: 10),
+        const Text('Your assistant is ready when you are.', style: TextStyle(color: muted, fontSize: 13)),
+        const SizedBox(height: 14),
+        const Center(child: EresOrb()),
+        const SizedBox(height: 2),
+        Center(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: .8),
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(color: const Color(0xFFDCEAF2)),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.circle, size: 7, color: Color(0xFF54B88A)),
+                SizedBox(width: 7),
+                Text('ERES IS READY', style: TextStyle(fontSize: 10, letterSpacing: 1.4, fontWeight: FontWeight.w700, color: ink)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 28),
+        Row(
+          children: [
+            const Expanded(child: Text('Quick actions', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: ink))),
+            Text('EXPLORE', style: TextStyle(fontSize: 10, letterSpacing: 1.2, color: blue, fontWeight: FontWeight.w700)),
+          ],
+        ),
+        const SizedBox(height: 13),
+        const Row(
+          children: [
+            Expanded(child: ActionTile(icon: Icons.mic_none_rounded, title: 'Voice', subtitle: 'Talk to ERES')),
+            SizedBox(width: 11),
+            Expanded(child: ActionTile(icon: Icons.search_rounded, title: 'Search', subtitle: 'Find answers')),
+          ],
+        ),
+        const SizedBox(height: 11),
+        const Row(
+          children: [
+            Expanded(child: ActionTile(icon: Icons.task_alt_rounded, title: 'Tasks', subtitle: 'Plan your day')),
+            SizedBox(width: 11),
+            Expanded(child: ActionTile(icon: Icons.memory_rounded, title: 'Memory', subtitle: 'Saved context')),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(colors: [Color(0xFFE5F3FB), Color(0xFFF7FBFE)]),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: Colors.white),
+          ),
+          child: const Row(
+            children: [
+              Icon(Icons.auto_awesome, color: blue, size: 25),
+              SizedBox(width: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('A new beginning', style: TextStyle(color: ink, fontWeight: FontWeight.w700)),
+                    SizedBox(height: 4),
+                    Text('Connect an AI provider to bring ERES to life.', style: TextStyle(color: muted, fontSize: 12)),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_forward_ios_rounded, size: 14, color: muted),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class EresOrb extends StatefulWidget {
+  const EresOrb({super.key});
+
+  @override
+  State<EresOrb> createState() => _EresOrbState();
+}
+
+class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
+  late final AnimationController controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 5200),
+  )..repeat();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 270,
+      height: 270,
+      child: AnimatedBuilder(
+        animation: controller,
+        builder: (context, child) {
+          final t = controller.value * math.pi * 2;
+          final scale = 1 + math.sin(t) * .025;
+          return Transform.scale(
+            scale: scale,
+            child: CustomPaint(
+              painter: OrbPainter(t),
+              child: Center(
+                child: Container(
+                  width: 112,
+                  height: 112,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const RadialGradient(
+                      colors: [Color(0xFFFFFFFF), Color(0xFFB9E2F7), Color(0xFF6DAFD5)],
+                      stops: [0, .48, 1],
+                    ),
+                    boxShadow: [
+                      BoxShadow(color: blue.withValues(alpha: .25), blurRadius: 38, spreadRadius: 5),
+                      const BoxShadow(color: Colors.white, blurRadius: 12, spreadRadius: -2),
+                    ],
+                  ),
+                  child: const Icon(Icons.auto_awesome_rounded, size: 37, color: Color(0xFF397FA9)),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class OrbPainter extends CustomPainter {
+  OrbPainter(this.time);
+  final double time;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final paint = Paint()..style = PaintingStyle.stroke;
+    for (var i = 0; i < 4; i++) {
+      final radius = 75.0 + i * 19;
+      paint
+        ..strokeWidth = i == 0 ? 1.5 : 1
+        ..color = blue.withValues(alpha: .22 - i * .035);
+      canvas.drawCircle(center, radius + math.sin(time + i) * 3, paint);
+    }
+    final dotPaint = Paint()..color = const Color(0xFF73B7DD);
+    for (var i = 0; i < 9; i++) {
+      final angle = time * .35 + i * math.pi * 2 / 9;
+      final radius = 112.0 + math.sin(time + i) * 5;
+      final point = center + Offset(math.cos(angle) * radius, math.sin(angle) * radius);
+      canvas.drawCircle(point, i % 3 == 0 ? 3 : 1.8, dotPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant OrbPainter oldDelegate) => oldDelegate.time != time;
+}
+
+class ActionTile extends StatelessWidget {
+  const ActionTile({super.key, required this.icon, required this.title, required this.subtitle});
+  final IconData icon;
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(19),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(19),
+        onTap: () {},
+        child: Container(
+          padding: const EdgeInsets.all(15),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(19),
+            border: Border.all(color: const Color(0xFFE7F0F5)),
+            boxShadow: softShadow,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, color: blue, size: 23),
+              const SizedBox(height: 13),
+              Text(title, style: const TextStyle(color: ink, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 3),
+              Text(subtitle, style: const TextStyle(color: muted, fontSize: 11)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class ChatPage extends StatefulWidget {
+  const ChatPage({super.key});
+  @override
+  State<ChatPage> createState() => _ChatPageState();
+}
+
+class _ChatPageState extends State<ChatPage> {
+  final controller = TextEditingController();
+  final messages = <String>['Hello! I am ERES. My interface is ready; connect an AI provider to enable intelligent replies.'];
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  void send() {
+    final value = controller.text.trim();
+    if (value.isEmpty) return;
+    setState(() {
+      messages.add(value);
+      controller.clear();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        const PageHeader(title: 'Chat', subtitle: 'A space for your thoughts'),
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.all(20),
+            itemCount: messages.length,
+            itemBuilder: (context, index) => Align(
+              alignment: index == 0 ? Alignment.centerLeft : Alignment.centerRight,
+              child: Container(
+                constraints: const BoxConstraints(maxWidth: 300),
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  color: index == 0 ? Colors.white : const Color(0xFFDDEFFA),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Text(messages[index], style: const TextStyle(color: ink, height: 1.45)),
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  onSubmitted: (_) => send(),
+                  decoration: InputDecoration(
+                    hintText: 'Message ERES...',
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 9),
+              IconButton.filled(
+                onPressed: send,
+                style: IconButton.styleFrom(backgroundColor: blue, foregroundColor: Colors.white, minimumSize: const Size(52, 52)),
+                icon: const Icon(Icons.arrow_upward_rounded),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class AgentsPage extends StatelessWidget {
+  const AgentsPage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(22),
+      children: const [
+        PageHeader(title: 'Agents', subtitle: 'Your specialized assistants'),
+        SizedBox(height: 20),
+        AgentTile(icon: Icons.code_rounded, title: 'Developer', detail: 'Code and technical tasks', status: 'Setup required'),
+        AgentTile(icon: Icons.search_rounded, title: 'Researcher', detail: 'Research and summarize information', status: 'Setup required'),
+        AgentTile(icon: Icons.calendar_month_rounded, title: 'Planner', detail: 'Organize tasks and routines', status: 'Local preview'),
+      ],
+    );
+  }
+}
+
+class AgentTile extends StatelessWidget {
+  const AgentTile({super.key, required this.icon, required this.title, required this.detail, required this.status});
+  final IconData icon;
+  final String title;
+  final String detail;
+  final String status;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(17),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE7F0F5))),
+      child: Row(
+        children: [
+          Container(width: 46, height: 46, decoration: BoxDecoration(color: const Color(0xFFEAF5FB), borderRadius: BorderRadius.circular(15)), child: Icon(icon, color: blue)),
+          const SizedBox(width: 13),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w700, color: ink)),
+            const SizedBox(height: 4),
+            Text(detail, style: const TextStyle(color: muted, fontSize: 11)),
+            const SizedBox(height: 7),
+            Text(status.toUpperCase(), style: const TextStyle(color: blue, fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w700)),
+          ])),
+          const Icon(Icons.chevron_right_rounded, color: muted),
+        ],
+      ),
+    );
+  }
+}
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(22),
+      children: const [
+        PageHeader(title: 'Settings', subtitle: 'Make ERES work your way'),
+        SizedBox(height: 20),
+        SettingTile(icon: Icons.psychology_outlined, title: 'AI provider', subtitle: 'Not connected'),
+        SettingTile(icon: Icons.memory_outlined, title: 'Memory', subtitle: 'Local storage setup pending'),
+        SettingTile(icon: Icons.mic_none_rounded, title: 'Voice', subtitle: 'Permissions and speech setup pending'),
+        SettingTile(icon: Icons.palette_outlined, title: 'Appearance', subtitle: 'Light theme'),
+        SettingTile(icon: Icons.shield_outlined, title: 'Privacy & security', subtitle: 'Review permissions and data'),
+        SettingTile(icon: Icons.info_outline_rounded, title: 'About ERES', subtitle: 'Version 0.1.0'),
+      ],
+    );
+  }
+}
+
+class SettingTile extends StatelessWidget {
+  const SettingTile({super.key, required this.icon, required this.title, required this.subtitle});
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+      leading: Icon(icon, color: blue),
+      title: Text(title, style: const TextStyle(color: ink, fontWeight: FontWeight.w600)),
+      subtitle: Text(subtitle, style: const TextStyle(color: muted, fontSize: 11)),
+      trailing: const Icon(Icons.chevron_right_rounded, color: muted),
+      tileColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
+      minLeadingWidth: 28,
+    );
+  }
+}
+
+class PageHeader extends StatelessWidget {
+  const PageHeader({super.key, required this.title, required this.subtitle});
+  final String title;
+  final String subtitle;
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(22, 24, 22, 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w800, color: ink)),
+        const SizedBox(height: 5),
+        Text(subtitle, style: const TextStyle(color: muted, fontSize: 13)),
+      ]),
+    );
+  }
+}
+
+const softShadow = [
+  BoxShadow(color: Color(0x0B31536A), blurRadius: 18, offset: Offset(0, 7)),
+];
