@@ -105,3 +105,20 @@ The 3D renderer remains intentionally unselected. A WebView-backed GLB viewer ad
 - Wrapped the Core visual in a live-region semantic label (for example, `ERES Core: listening`) so assistive technology can announce state changes.
 - Added a widget test for the Core live-region label and extended the reduced-motion fallback test to check semantics.
 - This is source-level work only until CI and a real Android build complete. The Rive artwork and Blender GLB are still not present.
+
+
+## Phase 10 — State-aware Core fallback
+
+The Home Core now has a purpose-built Flutter fallback while the authored Rive asset is unavailable:
+
+- Idle: slow, restrained orbital motion.
+- Listening: expanded listening rings and a waveform glyph.
+- Thinking: faster orbital movement and a thinking glyph.
+- Working: active motion and a bolt glyph.
+- Success: success accent and confirmation glyph.
+- Error: coral-red accent and warning glyph.
+- Paused: static neutral presentation.
+
+The fallback respects Android's reduced-motion setting, stops its controller while paused, and isolates its custom painter with a repaint boundary. Widget tests cover all seven states and the reduced-motion rendering path.
+
+This is a native Flutter 2D fallback, not a Rive file and not a 3D model. The authored `.riv`, Blender `.blend`, and GLB export remain separate production asset work.
