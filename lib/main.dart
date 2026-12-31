@@ -37,16 +37,7 @@ class EresApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'ERES AI',
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: pale,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: blue,
-          brightness: Brightness.light,
-          surface: Colors.white,
-        ),
-        fontFamily: 'Roboto',
-      ),
+      theme: EresTheme.dark,
       home: const EresShell(),
     );
   }
@@ -529,7 +520,7 @@ class _EresOrbState extends State<EresOrb> with SingleTickerProviderStateMixin {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const RadialGradient(
-                      colors: [Color(0xFFFFFFFF), Color(0xFFB9E2F7), Color(0xFF6DAFD5)],
+                      colors: [Color(0xFFFFFFFF), EresColors.electricViolet, EresColors.deepIndigoViolet],
                       stops: [0, .48, 1],
                     ),
                     boxShadow: [
@@ -592,7 +583,7 @@ class ActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: EresColors.charcoalSurface,
       borderRadius: BorderRadius.circular(19),
       child: InkWell(
         borderRadius: BorderRadius.circular(19),
