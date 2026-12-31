@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/services/ai_service.dart';
+import '../voice/background_voice_card.dart';
 
 class ProviderSettingsPage extends StatefulWidget {
   const ProviderSettingsPage({super.key});
@@ -148,6 +149,8 @@ class _ProviderSettingsPageState extends State<ProviderSettingsPage> {
             ],
           ),
         ),
+        const SizedBox(height: 18),
+        const BackgroundVoiceCard(),
         const SizedBox(height: 14),
         const Text('API kaliti ERES ichida kodga yozilmaydi; Android secure storage orqali qurilmada saqlanadi. API foydalanish limitlari va to‘lov shartlari provider hisobiga bog‘liq.', style: TextStyle(color: Color(0xFF718797), fontSize: 12, height: 1.5)),
       ],
