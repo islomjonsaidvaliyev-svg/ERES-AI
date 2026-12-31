@@ -122,6 +122,16 @@ class _EresHomeState extends State<EresHome> {
                   Text('Bugun nimani amalga oshiramiz?', style: TextStyle(color: colors.onSurfaceVariant)),
                   const SizedBox(height: 20),
                   _brainCard(context, colors),
+                  const SizedBox(height: 10),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.tune),
+                      title: const Text('AI imkoniyatlari va Live Island'),
+                      subtitle: const Text('Ovoz, ekran, ruxsatlar va Live Island sozlamalari'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CapabilityCenterPage())),
+                    ),
+                  ),
                   const SizedBox(height: 18),
                   Center(child: Column(children: [
                     EresOrb(state: state, size: wide ? 206 : 184),
@@ -327,4 +337,159 @@ class _OrbPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _OrbPainter old) => old.phase != phase || old.color != color || old.state != state || old.reduced != reduced;
+}
+
+
+enum CapabilityStatus { ready, setup, off, unavailable, error }
+
+class CapabilityItem {
+  const CapabilityItem(this.name, this.description, this.status, this.icon, this.action);
+  final String name;
+  final String description;
+  final CapabilityStatus status;
+  final IconData icon;
+  final String action;
+}
+
+class CapabilityCenterPage extends StatefulWidget {
+  const CapabilityCenterPage({super.key});
+  @override
+  State<CapabilityCenterPage> createState() => _CapabilityCenterPageState();
+}
+
+class _CapabilityCenterPageState extends State<CapabilityCenterPage> {
+  bool islandEnabled = true;
+  bool expandedByDefault = false;
+  bool showResponsePreview = true;
+  bool animateVoice = true;
+  bool keepNotification = true;
+  String islandPosition = 'Yuqori markaz';
+
+  final List<CapabilityItem> capabilities = const [
+    CapabilityItem('Mikrofon', 'ERES bilan ovozli suhbat va buyruqlar.', CapabilityStatus.setup, Icons.mic, 'Android mikrofon ruxsatini so‘rash'),
+    CapabilityItem('Nutqni tanish · GigaAM', 'O‘zbekcha nutqni oflayn matnga aylantirish.', CapabilityStatus.ready, Icons.graphic_eq, 'Model fayllari va runtime tekshiruvi'),
+    CapabilityItem('Egasi ovozi · CAM++', 'Ovoz profilingizni yaratish va boshqarish.', CapabilityStatus.setup, Icons.record_voice_over, 'Ovoz namunasini yozish'),
+    CapabilityItem('Ovozli javob · Gapiring', 'O‘zbekcha oflayn ovozli javob.', CapabilityStatus.ready, Icons.volume_up, 'Ovoz modelini tekshirish'),
+    CapabilityItem('Uyg‘otish so‘zi · “ERES, eshit”', 'Ovozga moslash va uyg‘otish iborasini sozlash.', CapabilityStatus.setup, Icons.hearing, 'Ovozga moslashni boshlash'),
+    CapabilityItem('Shovqin filtri · GTCRN', 'Mikrofon shovqinini kamaytirish.', CapabilityStatus.off, Icons.graphic_eq_outlined, 'Model mavjudligini tekshirish va yoqish'),
+    CapabilityItem('Ovozni ajratish', 'Ovoz oqimida egasining ovozini ajratishga yordam beradi.', CapabilityStatus.setup, Icons.spatial_audio, 'Ovoz profilini sozlash'),
+    CapabilityItem('Ekran boshqaruvi', 'Accessibility orqali ruxsat etilgan UI amallari.', CapabilityStatus.setup, Icons.accessibility_new, 'Android Maxsus imkoniyatlar sozlamalari'),
+    CapabilityItem('Ekrandagi matn · OCR', 'Rasmlar va ekrandagi matnni aniqlash.', CapabilityStatus.ready, Icons.document_scanner, 'OCR engine tekshiruvi'),
+    CapabilityItem('Onlayn AI', 'Cloud model bilan ishlash; ma’lumot uzatishdan oldin ogohlantirish.', CapabilityStatus.off, Icons.cloud, 'Provider va modelni sozlash'),
+  ];
+
+  String statusLabel(CapabilityStatus status) => switch (status) {
+    CapabilityStatus.ready => 'Tayyor · demo holat',
+    CapabilityStatus.setup => 'Sozlash kerak',
+    CapabilityStatus.off => 'O‘chirilgan',
+    CapabilityStatus.unavailable => 'Mavjud emas',
+    CapabilityStatus.error => 'Xatolik',
+  };
+
+  Color statusColor(BuildContext context, CapabilityStatus status) => switch (status) {
+    CapabilityStatus.ready => Colors.green,
+    CapabilityStatus.setup => Colors.orange,
+    CapabilityStatus.off => Theme.of(context).colorScheme.onSurfaceVariant,
+    CapabilityStatus.unavailable => Colors.blueGrey,
+    CapabilityStatus.error => Colors.red,
+  };
+
+  void showCapability(CapabilityItem item) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [Icon(item.icon), const SizedBox(width: 10), Expanded(child: Text(item.name, style: Theme.of(context).textTheme.titleLarge))]),
+          const SizedBox(height: 10),
+          Text(item.description),
+          const SizedBox(height: 12),
+          Text('Keyingi qadam: ${item.action}', style: const TextStyle(fontWeight: FontWeight.w600)),
+          const SizedBox(height: 10),
+          const Text('Bu Flutter preview. Haqiqiy Android ruxsati, model va audio integratsiyasi hali ulanmagan; bu tugma tizim ruxsatini bermaydi.', style: TextStyle(fontSize: 12)),
+          const SizedBox(height: 14),
+          SizedBox(width: double.infinity, child: FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Tushunarli'))),
+        ]),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ready = capabilities.where((e) => e.status == CapabilityStatus.ready).length;
+    final setup = capabilities.where((e) => e.status == CapabilityStatus.setup).length;
+    final off = capabilities.where((e) => e.status == CapabilityStatus.off).length;
+    return Scaffold(
+      appBar: AppBar(title: const Text('AI imkoniyatlari')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+        children: [
+          Card(child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('ERES diagnostikasi', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+              const SizedBox(height: 12),
+              Row(children: [
+                _StatusCount(value: ready, label: 'Tayyor', color: Colors.green),
+                _StatusCount(value: setup, label: 'Sozlash', color: Colors.orange),
+                _StatusCount(value: off, label: 'O‘chiq', color: Colors.blueGrey),
+              ]),
+              const SizedBox(height: 10),
+              const Text('Ko‘rsatilgan qiymatlar dizayn prototipi uchun boshlang‘ich holat. Haqiqiy status Android va model tekshiruvlari ulangandan keyin aniqlanadi.', style: TextStyle(fontSize: 12)),
+            ]),
+          )),
+          const SizedBox(height: 18),
+          Text('OVOZ VA AI', style: Theme.of(context).textTheme.labelLarge),
+          const SizedBox(height: 8),
+          ...capabilities.map((item) => Card(
+            child: ListTile(
+              leading: Icon(item.icon, color: statusColor(context, item.status)),
+              title: Text(item.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+              subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(item.description),
+                const SizedBox(height: 4),
+                Text(statusLabel(item.status), style: TextStyle(color: statusColor(context, item.status), fontWeight: FontWeight.w600, fontSize: 12)),
+              ]),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => showCapability(item),
+            ),
+          )),
+          const SizedBox(height: 18),
+          Text('ERES LIVE ISLAND', style: Theme.of(context).textTheme.labelLarge),
+          const SizedBox(height: 8),
+          Card(child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(children: [
+              SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Live Island'), subtitle: const Text('Boshqa ilovalar ustida suzuvchi panel'), value: islandEnabled, onChanged: (v) => setState(() => islandEnabled = v)),
+              SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Kengaytirilgan panel'), subtitle: const Text('Javob va vazifalarni keng ko‘rinishda ochish'), value: expandedByDefault, onChanged: (v) => setState(() => expandedByDefault = v)),
+              SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Javob matnini ko‘rsatish'), subtitle: const Text('Maxfiy ma’lumotlar lock screen’da yashiriladi'), value: showResponsePreview, onChanged: (v) => setState(() => showResponsePreview = v)),
+              SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Ovoz animatsiyasi'), subtitle: const Text('Tinglash va gapirish holatlarini animatsiya qilish'), value: animateVoice, onChanged: (v) => setState(() => animateVoice = v)),
+              SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Faoliyat bildirishnomasi'), subtitle: const Text('Fon rejimidagi ish holatini ko‘rsatish'), value: keepNotification, onChanged: (v) => setState(() => keepNotification = v)),
+              const Divider(),
+              ListTile(contentPadding: EdgeInsets.zero, title: const Text('Panel joylashuvi'), subtitle: Text(islandPosition), trailing: const Icon(Icons.expand_more), onTap: () async {
+                final choice = await showModalBottomSheet<String>(context: context, builder: (context) => SafeArea(child: Column(mainAxisSize: MainAxisSize.min, children: ['Yuqori markaz', 'Yuqori chap', 'Yuqori o‘ng'].map((v) => ListTile(title: Text(v), onTap: () => Navigator.pop(context, v))).toList())));
+                if (choice != null) setState(() => islandPosition = choice);
+              }),
+            ]),
+          )),
+          const SizedBox(height: 12),
+          Card(child: ListTile(leading: const Icon(Icons.info_outline), title: const Text('Android ruxsatlari'), subtitle: const Text('Mikrofon, overlay, bildirishnoma, Accessibility va ekran ulashish ruxsatlari Android tizimi orqali alohida beriladi.'), onTap: () => showCapability(const CapabilityItem('Android ruxsatlari', 'Ruxsatlar foydalanuvchi tomonidan Android tizimida beriladi.', CapabilityStatus.setup, Icons.security, 'Ilovaning App info sozlamalarini ochish')))),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatusCount extends StatelessWidget {
+  const _StatusCount({required this.value, required this.label, required this.color});
+  final int value;
+  final String label;
+  final Color color;
+  @override
+  Widget build(BuildContext context) => Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    Text('$value', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800, color: color)),
+    Text(label, style: const TextStyle(fontSize: 12)),
+  ]));
 }
