@@ -107,7 +107,7 @@ class EresReveal extends StatelessWidget {
     super.key,
     required this.child,
     this.delay = Duration.zero,
-    this.offsetY = 0.035,
+    this.offsetY = 12,
     this.duration = EresMotion.emphasized,
   });
 
@@ -134,7 +134,7 @@ class EresReveal extends StatelessWidget {
         return Opacity(
           opacity: progress,
           child: Transform.translate(
-            offset: Offset(0, (1 - progress) * 24 * offsetY * 28),
+            offset: Offset(0, (1 - progress) * offsetY),
             child: child,
           ),
         );
@@ -165,7 +165,29 @@ class _EresStatusPulseState extends State<EresStatusPulse>
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1250),
-  )..repeat(reverse: true);
+  );
+
+  void _syncMotion() {
+    final shouldAnimate = widget.animate && !EresMotion.reduced(context);
+    if (shouldAnimate && !_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    } else if (!shouldAnimate && _controller.isAnimating) {
+      _controller.stop();
+      _controller.value = 0;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncMotion();
+  }
+
+  @override
+  void didUpdateWidget(covariant EresStatusPulse oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncMotion();
+  }
 
   @override
   void dispose() {
