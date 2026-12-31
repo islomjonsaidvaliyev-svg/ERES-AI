@@ -11,6 +11,22 @@ void main() {
       );
     });
 
+    testWidgets('announces the current Core state to assistive technology', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: EresCoreVisual(
+              state: EresCoreState.listening,
+              fallback: Text('Core fallback'),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.bySemanticsLabel('ERES Core: listening'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('uses the accessible fallback when reduced motion is enabled', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -24,6 +40,7 @@ void main() {
       );
 
       expect(find.text('Core fallback'), findsOneWidget);
+      expect(find.bySemanticsLabel('ERES Core: idle'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
