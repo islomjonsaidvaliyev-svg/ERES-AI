@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/services/ai_service.dart';
+import '../../core/theme/eres_colors.dart';
 import '../voice/background_voice_card.dart';
 
 class ProviderSettingsPage extends StatefulWidget {
@@ -75,33 +76,34 @@ class _ProviderSettingsPageState extends State<ProviderSettingsPage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(22, 24, 22, 30),
       children: [
-        const Text('Settings', style: TextStyle(fontSize: 27, fontWeight: FontWeight.w800, color: Color(0xFF172B3A))),
+        const Text('Settings', style: TextStyle(fontSize: 27, fontWeight: FontWeight.w800, color: EresColors.pureWhite)),
         const SizedBox(height: 5),
-        const Text('AI provider va xavfsizlik sozlamalari', style: TextStyle(color: Color(0xFF718797), fontSize: 13)),
+        const Text('AI provider va xavfsizlik sozlamalari', style: TextStyle(color: EresColors.mutedGray, fontSize: 13)),
         const SizedBox(height: 25),
         Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: EresColors.charcoalSurface,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFFE1EDF3)),
+            border: Border.all(color: EresColors.slateBorder),
+            boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 20, offset: Offset(0, 8))],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Row(
                 children: [
-                  Icon(Icons.auto_awesome_rounded, color: Color(0xFF4E9BCB)),
+                  Icon(Icons.auto_awesome_rounded, color: EresColors.electricViolet),
                   SizedBox(width: 10),
                   Text('Google Gemini', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 ],
               ),
               const SizedBox(height: 8),
-              const Text('Model: gemini-2.5-flash', style: TextStyle(color: Color(0xFF718797), fontSize: 12)),
+              const Text('Model: gemini-2.5-flash', style: TextStyle(color: EresColors.mutedGray, fontSize: 12)),
               const SizedBox(height: 13),
               Row(
                 children: [
-                  Icon(_configured ? Icons.check_circle : Icons.warning_amber_rounded, size: 17, color: _configured ? Colors.green : Colors.orange),
+                  Icon(_configured ? Icons.check_circle : Icons.warning_amber_rounded, size: 17, color: _configured ? EresColors.success : EresColors.coralRed),
                   const SizedBox(width: 7),
                   Text(_configured ? 'API kaliti sozlangan' : 'API kaliti ulanmagan', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                 ],
@@ -128,7 +130,7 @@ class _ProviderSettingsPageState extends State<ProviderSettingsPage> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: _saving || _keyController.text.trim().isEmpty ? null : _save,
-                  style: FilledButton.styleFrom(backgroundColor: const Color(0xFF4E9BCB), minimumSize: const Size.fromHeight(48)),
+                  style: FilledButton.styleFrom(backgroundColor: EresColors.electricViolet, minimumSize: const Size.fromHeight(48)),
                   child: _saving ? const CircularProgressIndicator(color: Colors.white) : const Text('Kalitni xavfsiz saqlash'),
                 ),
               ),
@@ -144,7 +146,7 @@ class _ProviderSettingsPageState extends State<ProviderSettingsPage> {
               ],
               if (_status != null) ...[
                 const SizedBox(height: 8),
-                Text(_status!, style: const TextStyle(fontSize: 12, color: Color(0xFF526B7A))),
+                Text(_status!, style: const TextStyle(fontSize: 12, color: EresColors.neutralStone)),
               ],
             ],
           ),
@@ -152,7 +154,7 @@ class _ProviderSettingsPageState extends State<ProviderSettingsPage> {
         const SizedBox(height: 18),
         const BackgroundVoiceCard(),
         const SizedBox(height: 14),
-        const Text('API kaliti ERES ichida kodga yozilmaydi; Android secure storage orqali qurilmada saqlanadi. API foydalanish limitlari va to‘lov shartlari provider hisobiga bog‘liq.', style: TextStyle(color: Color(0xFF718797), fontSize: 12, height: 1.5)),
+        const Text('API kaliti ERES ichida kodga yozilmaydi; Android secure storage orqali qurilmada saqlanadi. API foydalanish limitlari va to‘lov shartlari provider hisobiga bog‘liq.', style: TextStyle(color: EresColors.mutedGray, fontSize: 12, height: 1.5)),
       ],
     );
   }

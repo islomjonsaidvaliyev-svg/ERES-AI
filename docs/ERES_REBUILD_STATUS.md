@@ -1,30 +1,27 @@
-# ERES v2 Rebuild — Phase 1 App Foundation
+# ERES v2 Rebuild — Phase 2 Chat and Settings
 
 Date: 2026-12-31
-Branch: rebuild/phase-1-app-foundation
-Base: rebuild/eres-v2-foundation
+Branch: rebuild/phase-2-chat-settings
+Base: rebuild/phase-1-app-foundation
 
 ## Implemented
-- Added the Obsidian Violet color tokens in lib/core/theme/eres_colors.dart.
-- Added a Material 3 dark ThemeData in lib/core/theme/eres_theme.dart.
-- Switched the app shell to the shared dark theme.
-- Updated the Home dashboard's core surfaces and ERES orb accent to the approved black/violet direction.
-- Kept magenta out of the main shell's primary visual hierarchy.
-- Updated the canonical design brief to supersede the previous light-blue direction.
-- Added palette and theme smoke tests.
+- Migrated Chat screen text, message bubbles, input composer, microphone state, send action, typing/loading indicators, and error presentation to the Obsidian Violet tokens.
+- Migrated Settings screen heading, Gemini provider panel, model/status labels, secure API-key field, save action, status feedback, and privacy note to the same dark visual system.
+- Kept chat history loading/saving, AI generation, voice input/output, background voice command handling, and API-key secure-storage calls unchanged.
+- Expanded palette assertions to cover the user-approved color values.
+- No new runtime dependencies.
 
-## Important scope boundary
-This is the first vertical slice of the new design system, not a completed app-wide visual migration. Several feature screens still contain legacy light surfaces and hard-coded colors; they must be migrated feature-by-feature with regression tests in the next implementation slices. Existing feature logic, permissions, local data, AI provider behavior, and Android integrations were not intentionally changed.
+## Scope boundary
+This phase covers Chat and Provider Settings only. It does not add new provider integrations or change API behavior. Other feature screens may still have legacy styling and are not considered migrated.
 
 ## Verification
-- GitHub source writes completed and returned commit SHAs.
-- Flutter/Dart SDK execution was not available through this GitHub-only operation.
+- GitHub source writes completed and were re-fetched for review.
+- A source scan found no remaining hard-coded legacy hex palette values in the Chat screen.
+- Flutter/Dart execution was not available through this GitHub-only operation.
 - dart format, flutter analyze, flutter test, APK build, screenshot review, and physical-device checks are NOT VERIFIED.
-- Do not treat the theme test as passed until it runs in CI or a Flutter environment.
+- Added tests must not be described as passed until executed in a Flutter environment or CI.
 
 ## Next gate
-1. Run the project verification workflow in a Flutter-capable environment.
-2. Fix any format/analyzer/test failures before expanding changes.
-3. Migrate Chat and Settings to shared tokens as the next feature slice.
-4. Continue with Voice, Vision, Control, Memory, Planner, and Productivity.
-5. Add reduced-motion support and roll out the complete motion state matrix only after behavior and layout checks.
+1. Run formatter, analyzer, and test suite.
+2. Review Chat and Settings screenshots at 320dp, 360dp, 393dp, and 440dp, including keyboard-open state.
+3. Fix any regressions before migrating Voice, Vision, Memory, Planner, and Android Control.

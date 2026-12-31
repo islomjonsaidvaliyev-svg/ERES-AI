@@ -4,12 +4,13 @@ import '../../core/services/ai_service.dart';
 import '../../core/services/voice_service.dart';
 import '../../core/services/background_voice_service.dart';
 import '../../core/services/device_command_service.dart';
+import '../../core/theme/eres_colors.dart';
 import 'data/chat_history_store.dart';
 import 'models/chat_message.dart';
 
-const _ink = Color(0xFF172B3A);
-const _muted = Color(0xFF718797);
-const _blue = Color(0xFF4E9BCB);
+const _ink = EresColors.pureWhite;
+const _muted = EresColors.mutedGray;
+const _blue = EresColors.electricViolet;
 
 class AiChatPage extends StatefulWidget {
   const AiChatPage({super.key});
@@ -244,10 +245,10 @@ class _AiChatPageState extends State<AiChatPage> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF3E8),
+                color: EresColors.elevatedSurface,
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: Text(_error!, style: const TextStyle(color: Color(0xFF8A4D20), fontSize: 12)),
+              child: Text(_error!, style: const TextStyle(color: EresColors.coralRed, fontSize: 12)),
             ),
           ),
         if (_listening)
@@ -272,15 +273,19 @@ class _AiChatPageState extends State<AiChatPage> {
                     decoration: InputDecoration(
                       hintText: 'ERES’dan so‘rang...',
                       filled: true,
-                      fillColor: Colors.white,
+                      fillColor: EresColors.charcoalSurface,
                       contentPadding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(20),
-                        borderSide: const BorderSide(color: Color(0xFFE1EDF3)),
+                        borderSide: const BorderSide(color: EresColors.slateBorder),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(20),
-                        borderSide: const BorderSide(color: Color(0xFFE1EDF3)),
+                        borderSide: const BorderSide(color: EresColors.slateBorder),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        borderSide: const BorderSide(color: EresColors.electricViolet, width: 1.5),
                       ),
                     ),
                   ),
@@ -293,8 +298,8 @@ class _AiChatPageState extends State<AiChatPage> {
                     tooltip: _listening ? 'Tinglashni to‘xtatish' : 'Ovoz orqali yozish',
                     onPressed: _sending ? null : _toggleListening,
                     style: IconButton.styleFrom(
-                      backgroundColor: _listening ? const Color(0xFFFFE8E5) : const Color(0xFFE5F2F9),
-                      foregroundColor: _listening ? const Color(0xFFC65B50) : _blue,
+                      backgroundColor: _listening ? EresColors.subtleViolet : EresColors.charcoalSurface,
+                      foregroundColor: _listening ? EresColors.electricViolet : _blue,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                     ),
                     icon: Icon(_listening ? Icons.mic_rounded : Icons.mic_none_rounded),
@@ -312,7 +317,7 @@ class _AiChatPageState extends State<AiChatPage> {
                       padding: EdgeInsets.zero,
                     ),
                     child: _sending
-                        ? const SizedBox(width: 19, height: 19, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                        ? const SizedBox(width: 19, height: 19, child: CircularProgressIndicator(strokeWidth: 2, color: EresColors.pureWhite))
                         : const Icon(Icons.arrow_upward_rounded),
                   ),
                 ),
@@ -363,7 +368,7 @@ class _MessageBubble extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 11),
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
         decoration: BoxDecoration(
-          color: user ? const Color(0xFFDDEFFA) : Colors.white,
+          color: user ? EresColors.subtleViolet : EresColors.charcoalSurface,
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(18),
             topRight: const Radius.circular(18),
